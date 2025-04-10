@@ -1,0 +1,750 @@
+
+import React, { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
+import { Separator } from "@/components/ui/separator";
+import { AlertCircle } from "lucide-react";
+import { useToast } from "@/components/ui/use-toast";
+import ValuationResult from "./ValuationResult";
+import { 
+  carMakes, 
+  getModelsByMake, 
+  states, 
+  getCitiesByState, 
+  getTrimsByModel,
+  getVariantsByTrim,
+  fuelTypes,
+  transmissionTypes,
+  bodyTypes
+} from "@/utils/carData";
+import { calculateValuation, VehicleCondition } from "@/utils/valuationCalculator";
+
+const currentYear = new Date().getFullYear();
+const years = Array.from({ length: 25 }, (_, i) => currentYear - i);
+
+const CarValuationForm = () => {
+  const { toast } = useToast();
+  const [step, setStep] = useState<number>(1);
+  
+  // Basic details
+  const [selectedMake, setSelectedMake] = useState<string>("");
+  const [selectedModel, setSelectedModel] = useState<string>("");
+  const [selectedTrim, setSelectedTrim] = useState<string>("");
+  const [selectedVariant, setSelectedVariant] = useState<string>("");
+  const [year, setYear] = useState<number | null>(null);
+  const [fuelType, setFuelType] = useState<string>("");
+  const [transmission, setTransmission] = useState<string>("");
+  const [bodyType, setBodyType] = useState<string>("");
+  
+  // Usage and condition
+  const [kilometers, setKilometers] = useState<string>("");
+  const [ownerNumber, setOwnerNumber] = useState<number>(1);
+  const [condition, setCondition] = useState<VehicleCondition>("good");
+  const [usageType, setUsageType] = useState<string>("daily");
+  
+  // Vehicle condition
+  const [accidentHistory, setAccidentHistory] = useState<boolean>(false);
+  const [serviceRecords, setServiceRecords] = useState<boolean>(false);
+  const [mechanicalIssues, setMechanicalIssues] = useState<boolean>(false);
+  const [paintWork, setPaintWork] = useState<boolean>(false);
+  const [dents, setDents] = useState<boolean>(false);
+  const [additionalNotes, setAdditionalNotes] = useState<string>("");
+  
+  // Registration details
+  const [registrationState, setRegistrationState] = useState<string>("");
+  const [registrationCity, setRegistrationCity] = useState<string>("");
+  const [registrationNumber, setRegistrationNumber] = useState<string>("");
+  const [challanPending, setChallanPending] = useState<boolean>(false);
+  
+  // Filtered options for selects
+  const [modelOptions, setModelOptions] = useState<any[]>([]);
+  const [trimOptions, setTrimOptions] = useState<any[]>([]);
+  const [variantOptions, setVariantOptions] = useState<any[]>([]);
+  const [cityOptions, setCityOptions] = useState<any[]>([]);
+  
+  // Validation
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  
+  // Valuation result
+  const [valuationResult, setValuationResult] = useState<any>(null);
+  
+  // Update models when make changes
+  useEffect(() => {
+    if (selectedMake) {
+      setModelOptions(getModelsByMake(selectedMake));
+      setSelectedModel("");
+      setSelectedTrim("");
+      setSelectedVariant("");
+    } else {
+      setModelOptions([]);
+    }
+  }, [selectedMake]);
+  
+  // Update trims when model changes
+  useEffect(() => {
+    if (selectedModel) {
+      setTrimOptions(getTrimsByModel(selectedModel));
+      setSelectedTrim("");
+      setSelectedVariant("");
+    } else {
+      setTrimOptions([]);
+    }
+  }, [selectedModel]);
+  
+  // Update variants when trim changes
+  useEffect(() => {
+    if (selectedTrim) {
+      setVariantOptions(getVariantsByTrim(selectedTrim));
+      setSelectedVariant("");
+    } else {
+      setVariantOptions([]);
+    }
+  }, [selectedTrim]);
+  
+  // Update cities when state changes
+  useEffect(() => {
+    if (registrationState) {
+      setCityOptions(getCitiesByState(registrationState));
+      setRegistrationCity("");
+    } else {
+      setCityOptions([]);
+    }
+  }, [registrationState]);
+
+  // Format the registration number
+  const handleRegistrationNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    
+    // Enforce format like "PB 91 AA 1234"
+    let formattedValue = '';
+    if (value.length > 0) {
+      // State code (first 2 letters)
+      formattedValue = value.substring(0, 2);
+      
+      // Add space and district number (2 digits)
+      if (value.length > 2) {
+        formattedValue += ' ' + value.substring(2, 4);
+      }
+      
+      // Add space and series letters (2 letters)
+      if (value.length > 4) {
+        formattedValue += ' ' + value.substring(4, 6);
+      }
+      
+      // Add space and number (4 digits)
+      if (value.length > 6) {
+        formattedValue += ' ' + value.substring(6, 10);
+      }
+    }
+    
+    setRegistrationNumber(formattedValue);
+  };
+  
+  const validateStep = (currentStep: number): boolean => {
+    const newErrors: Record<string, string> = {};
+    
+    if (currentStep === 1) {
+      if (!selectedMake) newErrors.make = "Please select a car make";
+      if (!selectedModel) newErrors.model = "Please select a car model";
+      if (!year) newErrors.year = "Please select year of manufacture";
+      if (!fuelType) newErrors.fuelType = "Please select fuel type";
+      if (!transmission) newErrors.transmission = "Please select transmission type";
+      if (!bodyType) newErrors.bodyType = "Please select body type";
+    } else if (currentStep === 2) {
+      if (!kilometers) {
+        newErrors.kilometers = "Please enter kilometers driven";
+      } else if (isNaN(Number(kilometers)) || Number(kilometers) < 0) {
+        newErrors.kilometers = "Please enter a valid number for kilometers";
+      }
+      if (!ownerNumber) newErrors.ownerNumber = "Please select number of owners";
+      if (!condition) newErrors.condition = "Please select vehicle condition";
+    } else if (currentStep === 3) {
+      if (!registrationState) newErrors.registrationState = "Please select registration state";
+      if (!registrationCity) newErrors.registrationCity = "Please select registration city";
+      if (!registrationNumber) {
+        newErrors.registrationNumber = "Please enter registration number";
+      } else if (registrationNumber.length < 10) {
+        newErrors.registrationNumber = "Please enter a complete registration number";
+      }
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+  
+  const nextStep = () => {
+    if (validateStep(step)) {
+      setStep(step + 1);
+    }
+  };
+  
+  const previousStep = () => {
+    setStep(step - 1);
+  };
+  
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!validateStep(step)) {
+      toast({
+        variant: "destructive",
+        title: "Please fill all required fields",
+        description: "Some required information is missing or incorrect."
+      });
+      return;
+    }
+    
+    try {
+      // Calculate the valuation
+      const result = calculateValuation({
+        make: selectedMake,
+        model: selectedModel,
+        trim: selectedTrim,
+        variant: selectedVariant,
+        year: year || currentYear,
+        kilometers: Number(kilometers),
+        ownerNumber,
+        fuelType,
+        transmission,
+        bodyType,
+        condition,
+        accidentHistory,
+        serviceRecords,
+        hasMechanicalIssues: mechanicalIssues,
+        hasPaintWork: paintWork,
+        hasDents: dents,
+        registrationState,
+        registrationCity,
+        challanPending
+      });
+      
+      setValuationResult(result);
+      
+      toast({
+        title: "Valuation completed!",
+        description: "View your car's estimated value below."
+      });
+    } catch (error) {
+      console.error("Valuation error:", error);
+      toast({
+        variant: "destructive",
+        title: "Valuation error",
+        description: "There was an error calculating your car's value. Please try again."
+      });
+    }
+  };
+  
+  const resetForm = () => {
+    // Reset all form fields
+    setSelectedMake("");
+    setSelectedModel("");
+    setSelectedTrim("");
+    setSelectedVariant("");
+    setYear(null);
+    setFuelType("");
+    setTransmission("");
+    setBodyType("");
+    setKilometers("");
+    setOwnerNumber(1);
+    setCondition("good");
+    setUsageType("daily");
+    setAccidentHistory(false);
+    setServiceRecords(false);
+    setMechanicalIssues(false);
+    setPaintWork(false);
+    setDents(false);
+    setAdditionalNotes("");
+    setRegistrationState("");
+    setRegistrationCity("");
+    setRegistrationNumber("");
+    setChallanPending(false);
+    
+    // Reset valuation result and go back to step 1
+    setValuationResult(null);
+    setStep(1);
+  };
+
+  // If we have valuation results, show them
+  if (valuationResult) {
+    return (
+      <ValuationResult
+        make={carMakes.find(make => make.id === selectedMake)?.name || selectedMake}
+        model={modelOptions.find(model => model.id === selectedModel)?.name || selectedModel}
+        year={year || currentYear}
+        estimatedValue={valuationResult.estimatedValue}
+        valueRange={valuationResult.valueRange}
+        originalValue={valuationResult.originalValue}
+        depreciation={valuationResult.depreciation}
+        depreciationPercentage={valuationResult.depreciationPercentage}
+        resetForm={resetForm}
+      />
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <Card className="shadow-lg">
+        <CardHeader className="bg-gradient-to-r from-blue-50 to-gray-50">
+          <CardTitle className="text-2xl font-bold text-carsecondary">Car Valuation Form</CardTitle>
+          <CardDescription>
+            Fill in your car details below to get an accurate valuation
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="pt-6">
+          <Tabs value={`step-${step}`} className="w-full">
+            <TabsList className="grid w-full grid-cols-3 mb-8">
+              <TabsTrigger value="step-1" disabled={step !== 1}>
+                Car Details
+              </TabsTrigger>
+              <TabsTrigger value="step-2" disabled={step !== 2}>
+                Usage & Condition
+              </TabsTrigger>
+              <TabsTrigger value="step-3" disabled={step !== 3}>
+                Registration & Location
+              </TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="step-1">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <Label htmlFor="make">Car Make <span className="text-red-500">*</span></Label>
+                  <Select
+                    value={selectedMake}
+                    onValueChange={setSelectedMake}
+                  >
+                    <SelectTrigger id="make" className={errors.make ? "border-red-500" : ""}>
+                      <SelectValue placeholder="Select Car Make" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {carMakes.map((make) => (
+                        <SelectItem key={make.id} value={make.id}>
+                          {make.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {errors.make && <p className="text-xs text-red-500">{errors.make}</p>}
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="model">Car Model <span className="text-red-500">*</span></Label>
+                  <Select
+                    value={selectedModel}
+                    onValueChange={setSelectedModel}
+                    disabled={!selectedMake}
+                  >
+                    <SelectTrigger id="model" className={errors.model ? "border-red-500" : ""}>
+                      <SelectValue placeholder={selectedMake ? "Select Car Model" : "Select Make first"} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {modelOptions.map((model) => (
+                        <SelectItem key={model.id} value={model.id}>
+                          {model.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {errors.model && <p className="text-xs text-red-500">{errors.model}</p>}
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="trim">Trim Level</Label>
+                  <Select
+                    value={selectedTrim}
+                    onValueChange={setSelectedTrim}
+                    disabled={!selectedModel}
+                  >
+                    <SelectTrigger id="trim">
+                      <SelectValue placeholder={selectedModel ? "Select Trim Level" : "Select Model first"} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {trimOptions.length > 0 ? (
+                        trimOptions.map((trim) => (
+                          <SelectItem key={trim.id} value={trim.id}>
+                            {trim.name}
+                          </SelectItem>
+                        ))
+                      ) : (
+                        <SelectItem value="unknown">I'm not sure</SelectItem>
+                      )}
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="variant">Variant</Label>
+                  <Select
+                    value={selectedVariant}
+                    onValueChange={setSelectedVariant}
+                    disabled={!selectedTrim}
+                  >
+                    <SelectTrigger id="variant">
+                      <SelectValue placeholder={selectedTrim ? "Select Variant" : "Select Trim first"} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {variantOptions.length > 0 ? (
+                        variantOptions.map((variant) => (
+                          <SelectItem key={variant.id} value={variant.id}>
+                            {variant.name}
+                          </SelectItem>
+                        ))
+                      ) : (
+                        <SelectItem value="unknown">I'm not sure</SelectItem>
+                      )}
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="year">Year of Manufacture <span className="text-red-500">*</span></Label>
+                  <Select
+                    value={year?.toString() || ""}
+                    onValueChange={(value) => setYear(Number(value))}
+                  >
+                    <SelectTrigger id="year" className={errors.year ? "border-red-500" : ""}>
+                      <SelectValue placeholder="Select Year" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {years.map((y) => (
+                        <SelectItem key={y} value={y.toString()}>
+                          {y}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {errors.year && <p className="text-xs text-red-500">{errors.year}</p>}
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="fuelType">Fuel Type <span className="text-red-500">*</span></Label>
+                  <Select
+                    value={fuelType}
+                    onValueChange={setFuelType}
+                  >
+                    <SelectTrigger id="fuelType" className={errors.fuelType ? "border-red-500" : ""}>
+                      <SelectValue placeholder="Select Fuel Type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {fuelTypes.map((type) => (
+                        <SelectItem key={type.id} value={type.id}>
+                          {type.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {errors.fuelType && <p className="text-xs text-red-500">{errors.fuelType}</p>}
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="transmission">Transmission <span className="text-red-500">*</span></Label>
+                  <Select
+                    value={transmission}
+                    onValueChange={setTransmission}
+                  >
+                    <SelectTrigger id="transmission" className={errors.transmission ? "border-red-500" : ""}>
+                      <SelectValue placeholder="Select Transmission" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {transmissionTypes.map((type) => (
+                        <SelectItem key={type.id} value={type.id}>
+                          {type.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {errors.transmission && <p className="text-xs text-red-500">{errors.transmission}</p>}
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="bodyType">Body Type <span className="text-red-500">*</span></Label>
+                  <Select
+                    value={bodyType}
+                    onValueChange={setBodyType}
+                  >
+                    <SelectTrigger id="bodyType" className={errors.bodyType ? "border-red-500" : ""}>
+                      <SelectValue placeholder="Select Body Type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {bodyTypes.map((type) => (
+                        <SelectItem key={type.id} value={type.id}>
+                          {type.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {errors.bodyType && <p className="text-xs text-red-500">{errors.bodyType}</p>}
+                </div>
+              </div>
+              
+              <div className="flex justify-end mt-6">
+                <Button type="button" onClick={nextStep}>
+                  Next Step
+                </Button>
+              </div>
+            </TabsContent>
+            
+            <TabsContent value="step-2">
+              <div className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="kilometers">Kilometers Driven <span className="text-red-500">*</span></Label>
+                    <Input
+                      id="kilometers"
+                      type="number"
+                      placeholder="e.g. 45000"
+                      value={kilometers}
+                      onChange={(e) => setKilometers(e.target.value)}
+                      className={errors.kilometers ? "border-red-500" : ""}
+                    />
+                    {errors.kilometers && <p className="text-xs text-red-500">{errors.kilometers}</p>}
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="ownerNumber">Number of Owners <span className="text-red-500">*</span></Label>
+                    <Select
+                      value={ownerNumber.toString()}
+                      onValueChange={(value) => setOwnerNumber(Number(value))}
+                    >
+                      <SelectTrigger id="ownerNumber" className={errors.ownerNumber ? "border-red-500" : ""}>
+                        <SelectValue placeholder="Select Number of Owners" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="1">1st Owner</SelectItem>
+                        <SelectItem value="2">2nd Owner</SelectItem>
+                        <SelectItem value="3">3rd Owner</SelectItem>
+                        <SelectItem value="4">4+ Owners</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    {errors.ownerNumber && <p className="text-xs text-red-500">{errors.ownerNumber}</p>}
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="condition">Overall Condition <span className="text-red-500">*</span></Label>
+                    <Select
+                      value={condition}
+                      onValueChange={(value) => setCondition(value as VehicleCondition)}
+                    >
+                      <SelectTrigger id="condition" className={errors.condition ? "border-red-500" : ""}>
+                        <SelectValue placeholder="Select Condition" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="excellent">Excellent - Like New</SelectItem>
+                        <SelectItem value="good">Good - Minor Wear & Tear</SelectItem>
+                        <SelectItem value="fair">Fair - Noticeable Wear & Tear</SelectItem>
+                        <SelectItem value="poor">Poor - Significant Issues</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    {errors.condition && <p className="text-xs text-red-500">{errors.condition}</p>}
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="usageType">Usage Type</Label>
+                    <Select
+                      value={usageType}
+                      onValueChange={setUsageType}
+                    >
+                      <SelectTrigger id="usageType">
+                        <SelectValue placeholder="Select Usage Type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="daily">Daily Driver</SelectItem>
+                        <SelectItem value="occasional">Occasional Use</SelectItem>
+                        <SelectItem value="weekend">Weekend Car</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                
+                <Separator />
+                
+                <div className="space-y-4">
+                  <h3 className="text-lg font-medium">Vehicle History & Condition</h3>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="flex items-center justify-between">
+                      <Label htmlFor="accidentHistory" className="cursor-pointer">
+                        Any accident history?
+                      </Label>
+                      <Switch
+                        id="accidentHistory"
+                        checked={accidentHistory}
+                        onCheckedChange={setAccidentHistory}
+                      />
+                    </div>
+                    
+                    <div className="flex items-center justify-between">
+                      <Label htmlFor="serviceRecords" className="cursor-pointer">
+                        Complete service records available?
+                      </Label>
+                      <Switch
+                        id="serviceRecords"
+                        checked={serviceRecords}
+                        onCheckedChange={setServiceRecords}
+                      />
+                    </div>
+                    
+                    <div className="flex items-center justify-between">
+                      <Label htmlFor="mechanicalIssues" className="cursor-pointer">
+                        Any mechanical issues?
+                      </Label>
+                      <Switch
+                        id="mechanicalIssues"
+                        checked={mechanicalIssues}
+                        onCheckedChange={setMechanicalIssues}
+                      />
+                    </div>
+                    
+                    <div className="flex items-center justify-between">
+                      <Label htmlFor="paintWork" className="cursor-pointer">
+                        Any parts repainted?
+                      </Label>
+                      <Switch
+                        id="paintWork"
+                        checked={paintWork}
+                        onCheckedChange={setPaintWork}
+                      />
+                    </div>
+                    
+                    <div className="flex items-center justify-between">
+                      <Label htmlFor="dents" className="cursor-pointer">
+                        Any visible dents or scratches?
+                      </Label>
+                      <Switch
+                        id="dents"
+                        checked={dents}
+                        onCheckedChange={setDents}
+                      />
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="additionalNotes">Additional Notes (Optional)</Label>
+                    <Textarea
+                      id="additionalNotes"
+                      placeholder="Any other details about your vehicle condition or history..."
+                      value={additionalNotes}
+                      onChange={(e) => setAdditionalNotes(e.target.value)}
+                      rows={3}
+                    />
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between mt-6">
+                <Button type="button" variant="outline" onClick={previousStep}>
+                  Previous Step
+                </Button>
+                <Button type="button" onClick={nextStep}>
+                  Next Step
+                </Button>
+              </div>
+            </TabsContent>
+            
+            <TabsContent value="step-3">
+              <div className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="registrationState">Registration State <span className="text-red-500">*</span></Label>
+                    <Select
+                      value={registrationState}
+                      onValueChange={setRegistrationState}
+                    >
+                      <SelectTrigger id="registrationState" className={errors.registrationState ? "border-red-500" : ""}>
+                        <SelectValue placeholder="Select Registration State" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {states.map((state) => (
+                          <SelectItem key={state.id} value={state.id}>
+                            {state.name} ({state.prefix})
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    {errors.registrationState && <p className="text-xs text-red-500">{errors.registrationState}</p>}
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="registrationCity">Registration City <span className="text-red-500">*</span></Label>
+                    <Select
+                      value={registrationCity}
+                      onValueChange={setRegistrationCity}
+                      disabled={!registrationState}
+                    >
+                      <SelectTrigger id="registrationCity" className={errors.registrationCity ? "border-red-500" : ""}>
+                        <SelectValue placeholder={registrationState ? "Select Registration City" : "Select State first"} />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {cityOptions.length > 0 ? (
+                          cityOptions.map((city) => (
+                            <SelectItem key={city.id} value={city.id}>
+                              {city.name}
+                            </SelectItem>
+                          ))
+                        ) : (
+                          <SelectItem value="other">Other City</SelectItem>
+                        )}
+                      </SelectContent>
+                    </Select>
+                    {errors.registrationCity && <p className="text-xs text-red-500">{errors.registrationCity}</p>}
+                  </div>
+                  
+                  <div className="space-y-2 md:col-span-2">
+                    <Label htmlFor="registrationNumber">Registration Number <span className="text-red-500">*</span></Label>
+                    <Input
+                      id="registrationNumber"
+                      placeholder="e.g. PB 91 AA 1234"
+                      value={registrationNumber}
+                      onChange={handleRegistrationNumberChange}
+                      className={errors.registrationNumber ? "border-red-500" : ""}
+                    />
+                    {errors.registrationNumber ? (
+                      <p className="text-xs text-red-500">{errors.registrationNumber}</p>
+                    ) : (
+                      <p className="text-xs text-gray-500">Format: State Code + District Number + Series + Vehicle Number (e.g., PB 91 AA 1234)</p>
+                    )}
+                  </div>
+                </div>
+                
+                <div className="flex items-center space-x-3 p-4 rounded-md bg-yellow-50">
+                  <AlertCircle className="h-5 w-5 text-yellow-600" />
+                  <div>
+                    <Label htmlFor="challanPending">
+                      <span className="font-medium">Does your vehicle have any pending challans or fines?</span>
+                    </Label>
+                    <div className="flex items-center mt-2">
+                      <Switch
+                        id="challanPending"
+                        checked={challanPending}
+                        onCheckedChange={setChallanPending}
+                      />
+                      <span className="ml-2 text-sm text-gray-600">
+                        {challanPending ? "Yes, there are pending challans" : "No pending challans"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between mt-6">
+                <Button type="button" variant="outline" onClick={previousStep}>
+                  Previous Step
+                </Button>
+                <Button type="submit" className="bg-carprimary hover:bg-blue-600">
+                  Get Valuation
+                </Button>
+              </div>
+            </TabsContent>
+          </Tabs>
+        </CardContent>
+      </Card>
+    </form>
+  );
+};
+
+export default CarValuationForm;

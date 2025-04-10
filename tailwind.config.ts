@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -61,7 +62,12 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
-				}
+				},
+				// Custom car valuation colors
+				carbg: '#F6F6F7',
+				carprimary: '#0EA5E9',
+				carsecondary: '#1A1F2C',
+				caraccent: '#F97316',
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
