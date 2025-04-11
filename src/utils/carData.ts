@@ -1,4 +1,3 @@
-
 export interface CarMake {
   id: string;
   name: string;
@@ -503,54 +502,361 @@ export const bodyTypes: BodyType[] = [
 
 // Define states
 export const states: State[] = [
-  { id: "dl", name: "Delhi", prefix: "DL" },
-  { id: "mh", name: "Maharashtra", prefix: "MH" },
-  { id: "ka", name: "Karnataka", prefix: "KA" },
-  { id: "tn", name: "Tamil Nadu", prefix: "TN" },
+  { id: "an", name: "Andaman and Nicobar Islands", prefix: "AN" },
   { id: "ap", name: "Andhra Pradesh", prefix: "AP" },
-  { id: "ts", name: "Telangana", prefix: "TS" },
-  { id: "up", name: "Uttar Pradesh", prefix: "UP" },
-  { id: "hr", name: "Haryana", prefix: "HR" },
-  { id: "pb", name: "Punjab", prefix: "PB" },
-  { id: "gj", name: "Gujarat", prefix: "GJ" },
-  { id: "rj", name: "Rajasthan", prefix: "RJ" },
-  { id: "mp", name: "Madhya Pradesh", prefix: "MP" },
-  { id: "wb", name: "West Bengal", prefix: "WB" },
+  { id: "ar", name: "Arunachal Pradesh", prefix: "AR" },
+  { id: "as", name: "Assam", prefix: "AS" },
   { id: "br", name: "Bihar", prefix: "BR" },
-  { id: "or", name: "Odisha", prefix: "OR" },
+  { id: "ch", name: "Chandigarh", prefix: "CH" },
+  { id: "ct", name: "Chhattisgarh", prefix: "CG" },
+  { id: "dd", name: "Daman and Diu", prefix: "DD" },
+  { id: "dl", name: "Delhi", prefix: "DL" },
+  { id: "dn", name: "Dadra and Nagar Haveli", prefix: "DN" },
+  { id: "ga", name: "Goa", prefix: "GA" },
+  { id: "gj", name: "Gujarat", prefix: "GJ" },
+  { id: "hp", name: "Himachal Pradesh", prefix: "HP" },
+  { id: "hr", name: "Haryana", prefix: "HR" },
+  { id: "jh", name: "Jharkhand", prefix: "JH" },
+  { id: "jk", name: "Jammu and Kashmir", prefix: "JK" },
+  { id: "ka", name: "Karnataka", prefix: "KA" },
   { id: "kl", name: "Kerala", prefix: "KL" },
-  { id: "as", name: "Assam", prefix: "AS" }
+  { id: "la", name: "Ladakh", prefix: "LA" },
+  { id: "ld", name: "Lakshadweep", prefix: "LD" },
+  { id: "mh", name: "Maharashtra", prefix: "MH" },
+  { id: "ml", name: "Meghalaya", prefix: "ML" },
+  { id: "mn", name: "Manipur", prefix: "MN" },
+  { id: "mp", name: "Madhya Pradesh", prefix: "MP" },
+  { id: "mz", name: "Mizoram", prefix: "MZ" },
+  { id: "nl", name: "Nagaland", prefix: "NL" },
+  { id: "or", name: "Odisha", prefix: "OD" },
+  { id: "pb", name: "Punjab", prefix: "PB" },
+  { id: "py", name: "Puducherry", prefix: "PY" },
+  { id: "rj", name: "Rajasthan", prefix: "RJ" },
+  { id: "sk", name: "Sikkim", prefix: "SK" },
+  { id: "tg", name: "Telangana", prefix: "TS" },
+  { id: "tn", name: "Tamil Nadu", prefix: "TN" },
+  { id: "tr", name: "Tripura", prefix: "TR" },
+  { id: "up", name: "Uttar Pradesh", prefix: "UP" },
+  { id: "uk", name: "Uttarakhand", prefix: "UK" },
+  { id: "wb", name: "West Bengal", prefix: "WB" }
 ];
 
 // Define cities
 export const cities: City[] = [
+  // Andaman and Nicobar Islands
+  { id: "port-blair", stateId: "an", name: "Port Blair" },
+  { id: "havelock", stateId: "an", name: "Havelock Island" },
+  { id: "neil-island", stateId: "an", name: "Neil Island" },
+  { id: "diglipur", stateId: "an", name: "Diglipur" },
+
+  // Andhra Pradesh
+  { id: "visakhapatnam", stateId: "ap", name: "Visakhapatnam" },
+  { id: "vijayawada", stateId: "ap", name: "Vijayawada" },
+  { id: "tirupati", stateId: "ap", name: "Tirupati" },
+  { id: "guntur", stateId: "ap", name: "Guntur" },
+  { id: "nellore", stateId: "ap", name: "Nellore" },
+  { id: "kurnool", stateId: "ap", name: "Kurnool" },
+  { id: "kakinada", stateId: "ap", name: "Kakinada" },
+  { id: "rajahmundry", stateId: "ap", name: "Rajahmundry" },
+  { id: "anantapur", stateId: "ap", name: "Anantapur" },
+  { id: "kadapa", stateId: "ap", name: "Kadapa" },
+
+  // Arunachal Pradesh
+  { id: "itanagar", stateId: "ar", name: "Itanagar" },
+  { id: "naharlagun", stateId: "ar", name: "Naharlagun" },
+  { id: "pasighat", stateId: "ar", name: "Pasighat" },
+  { id: "tawang", stateId: "ar", name: "Tawang" },
+
+  // Assam
+  { id: "guwahati", stateId: "as", name: "Guwahati" },
+  { id: "silchar", stateId: "as", name: "Silchar" },
+  { id: "dibrugarh", stateId: "as", name: "Dibrugarh" },
+  { id: "jorhat", stateId: "as", name: "Jorhat" },
+  { id: "nagaon", stateId: "as", name: "Nagaon" },
+  { id: "tinsukia", stateId: "as", name: "Tinsukia" },
+  { id: "tezpur", stateId: "as", name: "Tezpur" },
+
+  // Bihar
+  { id: "patna", stateId: "br", name: "Patna" },
+  { id: "gaya", stateId: "br", name: "Gaya" },
+  { id: "muzaffarpur", stateId: "br", name: "Muzaffarpur" },
+  { id: "bhagalpur", stateId: "br", name: "Bhagalpur" },
+  { id: "darbhanga", stateId: "br", name: "Darbhanga" },
+  { id: "arrah", stateId: "br", name: "Arrah" },
+  { id: "purnea", stateId: "br", name: "Purnea" },
+  { id: "begusarai", stateId: "br", name: "Begusarai" },
+  { id: "katihar", stateId: "br", name: "Katihar" },
+  { id: "munger", stateId: "br", name: "Munger" },
+
+  // Chandigarh
+  { id: "chandigarh", stateId: "ch", name: "Chandigarh" },
+
+  // Chhattisgarh
+  { id: "raipur", stateId: "ct", name: "Raipur" },
+  { id: "bhilai", stateId: "ct", name: "Bhilai" },
+  { id: "bilaspur", stateId: "ct", name: "Bilaspur" },
+  { id: "korba", stateId: "ct", name: "Korba" },
+  { id: "durg", stateId: "ct", name: "Durg" },
+  { id: "jagdalpur", stateId: "ct", name: "Jagdalpur" },
+  { id: "rajnandgaon", stateId: "ct", name: "Rajnandgaon" },
+
+  // Daman and Diu
+  { id: "daman", stateId: "dd", name: "Daman" },
+  { id: "diu", stateId: "dd", name: "Diu" },
+
   // Delhi
   { id: "delhi-central", stateId: "dl", name: "Central Delhi" },
   { id: "delhi-east", stateId: "dl", name: "East Delhi" },
   { id: "delhi-west", stateId: "dl", name: "West Delhi" },
   { id: "delhi-north", stateId: "dl", name: "North Delhi" },
   { id: "delhi-south", stateId: "dl", name: "South Delhi" },
-  
+  { id: "delhi-new", stateId: "dl", name: "New Delhi" },
+  { id: "delhi-shahdara", stateId: "dl", name: "Shahdara" },
+  { id: "delhi-dwarka", stateId: "dl", name: "Dwarka" },
+  { id: "delhi-rohini", stateId: "dl", name: "Rohini" },
+  { id: "delhi-pitampura", stateId: "dl", name: "Pitampura" },
+
+  // Dadra and Nagar Haveli
+  { id: "silvassa", stateId: "dn", name: "Silvassa" },
+
+  // Goa
+  { id: "panaji", stateId: "ga", name: "Panaji" },
+  { id: "margao", stateId: "ga", name: "Margao" },
+  { id: "vasco", stateId: "ga", name: "Vasco da Gama" },
+  { id: "mapusa", stateId: "ga", name: "Mapusa" },
+  { id: "ponda", stateId: "ga", name: "Ponda" },
+
+  // Gujarat
+  { id: "ahmedabad", stateId: "gj", name: "Ahmedabad" },
+  { id: "surat", stateId: "gj", name: "Surat" },
+  { id: "vadodara", stateId: "gj", name: "Vadodara" },
+  { id: "rajkot", stateId: "gj", name: "Rajkot" },
+  { id: "bhavnagar", stateId: "gj", name: "Bhavnagar" },
+  { id: "jamnagar", stateId: "gj", name: "Jamnagar" },
+  { id: "gandhinagar", stateId: "gj", name: "Gandhinagar" },
+  { id: "junagadh", stateId: "gj", name: "Junagadh" },
+  { id: "anand", stateId: "gj", name: "Anand" },
+  { id: "navsari", stateId: "gj", name: "Navsari" },
+  { id: "vapi", stateId: "gj", name: "Vapi" },
+
+  // Himachal Pradesh
+  { id: "shimla", stateId: "hp", name: "Shimla" },
+  { id: "dharamshala", stateId: "hp", name: "Dharamshala" },
+  { id: "mandi", stateId: "hp", name: "Mandi" },
+  { id: "solan", stateId: "hp", name: "Solan" },
+  { id: "kullu", stateId: "hp", name: "Kullu" },
+  { id: "manali", stateId: "hp", name: "Manali" },
+  { id: "hamirpur", stateId: "hp", name: "Hamirpur" },
+
+  // Haryana
+  { id: "gurgaon", stateId: "hr", name: "Gurugram" },
+  { id: "faridabad", stateId: "hr", name: "Faridabad" },
+  { id: "hisar", stateId: "hr", name: "Hisar" },
+  { id: "panipat", stateId: "hr", name: "Panipat" },
+  { id: "ambala", stateId: "hr", name: "Ambala" },
+  { id: "rohtak", stateId: "hr", name: "Rohtak" },
+  { id: "karnal", stateId: "hr", name: "Karnal" },
+  { id: "sonipat", stateId: "hr", name: "Sonipat" },
+  { id: "yamunanagar", stateId: "hr", name: "Yamunanagar" },
+  { id: "panchkula", stateId: "hr", name: "Panchkula" },
+
+  // Jharkhand
+  { id: "ranchi", stateId: "jh", name: "Ranchi" },
+  { id: "jamshedpur", stateId: "jh", name: "Jamshedpur" },
+  { id: "dhanbad", stateId: "jh", name: "Dhanbad" },
+  { id: "bokaro", stateId: "jh", name: "Bokaro Steel City" },
+  { id: "hazaribagh", stateId: "jh", name: "Hazaribagh" },
+  { id: "deoghar", stateId: "jh", name: "Deoghar" },
+
+  // Jammu and Kashmir
+  { id: "srinagar", stateId: "jk", name: "Srinagar" },
+  { id: "jammu", stateId: "jk", name: "Jammu" },
+  { id: "anantnag", stateId: "jk", name: "Anantnag" },
+  { id: "baramulla", stateId: "jk", name: "Baramulla" },
+  { id: "kathua", stateId: "jk", name: "Kathua" },
+
+  // Karnataka
+  { id: "bangalore", stateId: "ka", name: "Bengaluru" },
+  { id: "mysore", stateId: "ka", name: "Mysuru" },
+  { id: "hubli", stateId: "ka", name: "Hubli-Dharwad" },
+  { id: "mangalore", stateId: "ka", name: "Mangaluru" },
+  { id: "belgaum", stateId: "ka", name: "Belagavi" },
+  { id: "gulbarga", stateId: "ka", name: "Kalaburagi" },
+  { id: "davanagere", stateId: "ka", name: "Davanagere" },
+  { id: "bellary", stateId: "ka", name: "Ballari" },
+  { id: "shimoga", stateId: "ka", name: "Shivamogga" },
+  { id: "tumkur", stateId: "ka", name: "Tumakuru" },
+  { id: "udupi", stateId: "ka", name: "Udupi" },
+
+  // Kerala
+  { id: "thiruvananthapuram", stateId: "kl", name: "Thiruvananthapuram" },
+  { id: "kochi", stateId: "kl", name: "Kochi" },
+  { id: "kozhikode", stateId: "kl", name: "Kozhikode" },
+  { id: "thrissur", stateId: "kl", name: "Thrissur" },
+  { id: "kollam", stateId: "kl", name: "Kollam" },
+  { id: "palakkad", stateId: "kl", name: "Palakkad" },
+  { id: "alappuzha", stateId: "kl", name: "Alappuzha" },
+  { id: "kannur", stateId: "kl", name: "Kannur" },
+
+  // Ladakh
+  { id: "leh", stateId: "la", name: "Leh" },
+  { id: "kargil", stateId: "la", name: "Kargil" },
+
+  // Lakshadweep
+  { id: "kavaratti", stateId: "ld", name: "Kavaratti" },
+
   // Maharashtra
   { id: "mumbai", stateId: "mh", name: "Mumbai" },
   { id: "pune", stateId: "mh", name: "Pune" },
   { id: "nagpur", stateId: "mh", name: "Nagpur" },
   { id: "thane", stateId: "mh", name: "Thane" },
   { id: "nashik", stateId: "mh", name: "Nashik" },
-  
-  // Karnataka
-  { id: "bangalore", stateId: "ka", name: "Bangalore" },
-  { id: "mysore", stateId: "ka", name: "Mysore" },
-  { id: "hubli", stateId: "ka", name: "Hubli" },
-  { id: "mangalore", stateId: "ka", name: "Mangalore" },
-  { id: "belgaum", stateId: "ka", name: "Belgaum" },
-  
+  { id: "aurangabad", stateId: "mh", name: "Aurangabad" },
+  { id: "solapur", stateId: "mh", name: "Solapur" },
+  { id: "amravati", stateId: "mh", name: "Amravati" },
+  { id: "kolhapur", stateId: "mh", name: "Kolhapur" },
+  { id: "akola", stateId: "mh", name: "Akola" },
+  { id: "navi-mumbai", stateId: "mh", name: "Navi Mumbai" },
+  { id: "nanded", stateId: "mh", name: "Nanded" },
+
+  // Meghalaya
+  { id: "shillong", stateId: "ml", name: "Shillong" },
+  { id: "tura", stateId: "ml", name: "Tura" },
+  { id: "jowai", stateId: "ml", name: "Jowai" },
+
+  // Manipur
+  { id: "imphal", stateId: "mn", name: "Imphal" },
+  { id: "thoubal", stateId: "mn", name: "Thoubal" },
+
+  // Madhya Pradesh
+  { id: "bhopal", stateId: "mp", name: "Bhopal" },
+  { id: "indore", stateId: "mp", name: "Indore" },
+  { id: "jabalpur", stateId: "mp", name: "Jabalpur" },
+  { id: "gwalior", stateId: "mp", name: "Gwalior" },
+  { id: "ujjain", stateId: "mp", name: "Ujjain" },
+  { id: "sagar", stateId: "mp", name: "Sagar" },
+  { id: "dewas", stateId: "mp", name: "Dewas" },
+  { id: "satna", stateId: "mp", name: "Satna" },
+  { id: "ratlam", stateId: "mp", name: "Ratlam" },
+  { id: "rewa", stateId: "mp", name: "Rewa" },
+
+  // Mizoram
+  { id: "aizawl", stateId: "mz", name: "Aizawl" },
+  { id: "lunglei", stateId: "mz", name: "Lunglei" },
+
+  // Nagaland
+  { id: "kohima", stateId: "nl", name: "Kohima" },
+  { id: "dimapur", stateId: "nl", name: "Dimapur" },
+  { id: "mokokchung", stateId: "nl", name: "Mokokchung" },
+
+  // Odisha
+  { id: "bhubaneswar", stateId: "or", name: "Bhubaneswar" },
+  { id: "cuttack", stateId: "or", name: "Cuttack" },
+  { id: "rourkela", stateId: "or", name: "Rourkela" },
+  { id: "berhampur", stateId: "or", name: "Berhampur" },
+  { id: "sambalpur", stateId: "or", name: "Sambalpur" },
+  { id: "puri", stateId: "or", name: "Puri" },
+  { id: "balasore", stateId: "or", name: "Balasore" },
+
+  // Punjab
+  { id: "ludhiana", stateId: "pb", name: "Ludhiana" },
+  { id: "amritsar", stateId: "pb", name: "Amritsar" },
+  { id: "jalandhar", stateId: "pb", name: "Jalandhar" },
+  { id: "patiala", stateId: "pb", name: "Patiala" },
+  { id: "bathinda", stateId: "pb", name: "Bathinda" },
+  { id: "mohali", stateId: "pb", name: "Mohali" },
+  { id: "pathankot", stateId: "pb", name: "Pathankot" },
+  { id: "hoshiarpur", stateId: "pb", name: "Hoshiarpur" },
+
+  // Puducherry
+  { id: "puducherry", stateId: "py", name: "Puducherry" },
+  { id: "karaikal", stateId: "py", name: "Karaikal" },
+  { id: "mahe", stateId: "py", name: "Mahe" },
+  { id: "yanam", stateId: "py", name: "Yanam" },
+
+  // Rajasthan
+  { id: "jaipur", stateId: "rj", name: "Jaipur" },
+  { id: "jodhpur", stateId: "rj", name: "Jodhpur" },
+  { id: "kota", stateId: "rj", name: "Kota" },
+  { id: "bikaner", stateId: "rj", name: "Bikaner" },
+  { id: "ajmer", stateId: "rj", name: "Ajmer" },
+  { id: "udaipur", stateId: "rj", name: "Udaipur" },
+  { id: "sikar", stateId: "rj", name: "Sikar" },
+  { id: "bhilwara", stateId: "rj", name: "Bhilwara" },
+  { id: "alwar", stateId: "rj", name: "Alwar" },
+  { id: "bharatpur", stateId: "rj", name: "Bharatpur" },
+
+  // Sikkim
+  { id: "gangtok", stateId: "sk", name: "Gangtok" },
+  { id: "namchi", stateId: "sk", name: "Namchi" },
+
+  // Telangana
+  { id: "hyderabad", stateId: "tg", name: "Hyderabad" },
+  { id: "warangal", stateId: "tg", name: "Warangal" },
+  { id: "nizamabad", stateId: "tg", name: "Nizamabad" },
+  { id: "karimnagar", stateId: "tg", name: "Karimnagar" },
+  { id: "khammam", stateId: "tg", name: "Khammam" },
+  { id: "secunderabad", stateId: "tg", name: "Secunderabad" },
+  { id: "mahbubnagar", stateId: "tg", name: "Mahbubnagar" },
+  { id: "nalgonda", stateId: "tg", name: "Nalgonda" },
+
   // Tamil Nadu
   { id: "chennai", stateId: "tn", name: "Chennai" },
   { id: "coimbatore", stateId: "tn", name: "Coimbatore" },
   { id: "madurai", stateId: "tn", name: "Madurai" },
-  { id: "trichy", stateId: "tn", name: "Trichy" },
-  { id: "salem", stateId: "tn", name: "Salem" }
+  { id: "trichy", stateId: "tn", name: "Tiruchirappalli" },
+  { id: "salem", stateId: "tn", name: "Salem" },
+  { id: "tirunelveli", stateId: "tn", name: "Tirunelveli" },
+  { id: "tiruppur", stateId: "tn", name: "Tiruppur" },
+  { id: "vellore", stateId: "tn", name: "Vellore" },
+  { id: "erode", stateId: "tn", name: "Erode" },
+  { id: "thoothukkudi", stateId: "tn", name: "Thoothukkudi" },
+  { id: "kanchipuram", stateId: "tn", name: "Kanchipuram" },
+  { id: "thanjavur", stateId: "tn", name: "Thanjavur" },
+
+  // Tripura
+  { id: "agartala", stateId: "tr", name: "Agartala" },
+  { id: "udaipur-tripura", stateId: "tr", name: "Udaipur" },
+
+  // Uttar Pradesh
+  { id: "lucknow", stateId: "up", name: "Lucknow" },
+  { id: "kanpur", stateId: "up", name: "Kanpur" },
+  { id: "ghaziabad", stateId: "up", name: "Ghaziabad" },
+  { id: "agra", stateId: "up", name: "Agra" },
+  { id: "varanasi", stateId: "up", name: "Varanasi" },
+  { id: "meerut", stateId: "up", name: "Meerut" },
+  { id: "allahabad", stateId: "up", name: "Prayagraj" },
+  { id: "bareilly", stateId: "up", name: "Bareilly" },
+  { id: "aligarh", stateId: "up", name: "Aligarh" },
+  { id: "moradabad", stateId: "up", name: "Moradabad" },
+  { id: "saharanpur", stateId: "up", name: "Saharanpur" },
+  { id: "gorakhpur", stateId: "up", name: "Gorakhpur" },
+  { id: "noida", stateId: "up", name: "Noida" },
+  { id: "jhansi", stateId: "up", name: "Jhansi" },
+  { id: "mathura", stateId: "up", name: "Mathura" },
+
+  // Uttarakhand
+  { id: "dehradun", stateId: "uk", name: "Dehradun" },
+  { id: "haridwar", stateId: "uk", name: "Haridwar" },
+  { id: "roorkee", stateId: "uk", name: "Roorkee" },
+  { id: "haldwani", stateId: "uk", name: "Haldwani" },
+  { id: "rudrapur", stateId: "uk", name: "Rudrapur" },
+  { id: "kashipur", stateId: "uk", name: "Kashipur" },
+  { id: "rishikesh", stateId: "uk", name: "Rishikesh" },
+  { id: "nainital", stateId: "uk", name: "Nainital" },
+  { id: "mussoorie", stateId: "uk", name: "Mussoorie" },
+
+  // West Bengal
+  { id: "kolkata", stateId: "wb", name: "Kolkata" },
+  { id: "howrah", stateId: "wb", name: "Howrah" },
+  { id: "durgapur", stateId: "wb", name: "Durgapur" },
+  { id: "asansol", stateId: "wb", name: "Asansol" },
+  { id: "siliguri", stateId: "wb", name: "Siliguri" },
+  { id: "bardhaman", stateId: "wb", name: "Bardhaman" },
+  { id: "malda", stateId: "wb", name: "Malda" },
+  { id: "kharagpur", stateId: "wb", name: "Kharagpur" },
+  { id: "darjeeling", stateId: "wb", name: "Darjeeling" },
+  { id: "jalpaiguri", stateId: "wb", name: "Jalpaiguri" }
 ];
 
 // Utility functions
