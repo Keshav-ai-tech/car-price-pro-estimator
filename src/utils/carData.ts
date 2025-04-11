@@ -1,3 +1,4 @@
+
 export interface CarMake {
   id: string;
   name: string;
@@ -277,7 +278,7 @@ export const carTrims: CarTrim[] = [
   // Seltos Trims
   { id: "seltos-hte", modelId: "seltos", name: "HTE" },
   { id: "seltos-hte-plus", modelId: "seltos", name: "HTE+" },
-  { id: id: "seltos-htm", modelId: "seltos", name: "HTM" },
+  { id: "seltos-htm", modelId: "seltos", name: "HTM" },
   { id: "seltos-htk", modelId: "seltos", name: "HTK" },
   { id: "seltos-htk-plus", modelId: "seltos", name: "HTK+" },
   { id: "seltos-htx", modelId: "seltos", name: "HTX" },
@@ -465,5 +466,6 @@ export const carVariants: CarVariant[] = [
   { id: "creta-s-diesel", trimId: "creta-s", name: "1.5L Diesel MT" },
   { id: "creta-sx-petrol", trimId: "creta-sx", name: "1.5L Petrol MT" },
   { id: "creta-sx-ivt", trimId: "creta-sx", name: "1.5L Petrol IVT" },
-  { id: "creta-sx-diesel", trimId: "creta-sx", name: "1.5L Diesel MT" },
-  { id: "creta-sx-turbo",
+  { id: "creta-sx-diesel", trimId: "creta-sx", name: "1.5L Diesel MT" }
+];
+
