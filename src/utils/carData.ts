@@ -469,3 +469,103 @@ export const carVariants: CarVariant[] = [
   { id: "creta-sx-diesel", trimId: "creta-sx", name: "1.5L Diesel MT" }
 ];
 
+// Define fuel types
+export const fuelTypes: FuelType[] = [
+  { id: "petrol", name: "Petrol" },
+  { id: "diesel", name: "Diesel" },
+  { id: "cng", name: "CNG" },
+  { id: "electric", name: "Electric" },
+  { id: "hybrid", name: "Hybrid" },
+  { id: "plug-in-hybrid", name: "Plug-in Hybrid" }
+];
+
+// Define transmission types
+export const transmissionTypes: TransmissionType[] = [
+  { id: "manual", name: "Manual" },
+  { id: "automatic", name: "Automatic" },
+  { id: "amt", name: "AMT (Automated Manual)" },
+  { id: "cvt", name: "CVT" },
+  { id: "dct", name: "DCT (Dual Clutch)" },
+  { id: "torque-converter", name: "Torque Converter" }
+];
+
+// Define body types
+export const bodyTypes: BodyType[] = [
+  { id: "hatchback", name: "Hatchback" },
+  { id: "sedan", name: "Sedan" },
+  { id: "suv", name: "SUV" },
+  { id: "muv", name: "MUV" },
+  { id: "crossover", name: "Crossover" },
+  { id: "coupe", name: "Coupe" },
+  { id: "convertible", name: "Convertible" },
+  { id: "pickup", name: "Pickup Truck" }
+];
+
+// Define states
+export const states: State[] = [
+  { id: "dl", name: "Delhi", prefix: "DL" },
+  { id: "mh", name: "Maharashtra", prefix: "MH" },
+  { id: "ka", name: "Karnataka", prefix: "KA" },
+  { id: "tn", name: "Tamil Nadu", prefix: "TN" },
+  { id: "ap", name: "Andhra Pradesh", prefix: "AP" },
+  { id: "ts", name: "Telangana", prefix: "TS" },
+  { id: "up", name: "Uttar Pradesh", prefix: "UP" },
+  { id: "hr", name: "Haryana", prefix: "HR" },
+  { id: "pb", name: "Punjab", prefix: "PB" },
+  { id: "gj", name: "Gujarat", prefix: "GJ" },
+  { id: "rj", name: "Rajasthan", prefix: "RJ" },
+  { id: "mp", name: "Madhya Pradesh", prefix: "MP" },
+  { id: "wb", name: "West Bengal", prefix: "WB" },
+  { id: "br", name: "Bihar", prefix: "BR" },
+  { id: "or", name: "Odisha", prefix: "OR" },
+  { id: "kl", name: "Kerala", prefix: "KL" },
+  { id: "as", name: "Assam", prefix: "AS" }
+];
+
+// Define cities
+export const cities: City[] = [
+  // Delhi
+  { id: "delhi-central", stateId: "dl", name: "Central Delhi" },
+  { id: "delhi-east", stateId: "dl", name: "East Delhi" },
+  { id: "delhi-west", stateId: "dl", name: "West Delhi" },
+  { id: "delhi-north", stateId: "dl", name: "North Delhi" },
+  { id: "delhi-south", stateId: "dl", name: "South Delhi" },
+  
+  // Maharashtra
+  { id: "mumbai", stateId: "mh", name: "Mumbai" },
+  { id: "pune", stateId: "mh", name: "Pune" },
+  { id: "nagpur", stateId: "mh", name: "Nagpur" },
+  { id: "thane", stateId: "mh", name: "Thane" },
+  { id: "nashik", stateId: "mh", name: "Nashik" },
+  
+  // Karnataka
+  { id: "bangalore", stateId: "ka", name: "Bangalore" },
+  { id: "mysore", stateId: "ka", name: "Mysore" },
+  { id: "hubli", stateId: "ka", name: "Hubli" },
+  { id: "mangalore", stateId: "ka", name: "Mangalore" },
+  { id: "belgaum", stateId: "ka", name: "Belgaum" },
+  
+  // Tamil Nadu
+  { id: "chennai", stateId: "tn", name: "Chennai" },
+  { id: "coimbatore", stateId: "tn", name: "Coimbatore" },
+  { id: "madurai", stateId: "tn", name: "Madurai" },
+  { id: "trichy", stateId: "tn", name: "Trichy" },
+  { id: "salem", stateId: "tn", name: "Salem" }
+];
+
+// Utility functions
+export function getModelsByMake(makeId: string): CarModel[] {
+  return carModels.filter(model => model.makeId === makeId);
+}
+
+export function getTrimsByModel(modelId: string): CarTrim[] {
+  return carTrims.filter(trim => trim.modelId === modelId);
+}
+
+export function getVariantsByTrim(trimId: string): CarVariant[] {
+  return carVariants.filter(variant => variant.trimId === trimId);
+}
+
+export function getCitiesByState(stateId: string): City[] {
+  return cities.filter(city => city.stateId === stateId);
+}
