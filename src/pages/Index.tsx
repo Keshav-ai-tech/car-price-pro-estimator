@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import CarValuationForm from "@/components/CarValuationForm";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { CalendarCheck, Car, BadgeIndian, Clock, Clipboard, Shield } from "lucide-react";
+import { CalendarCheck, Car, IndianRupee, Clock, Clipboard, Shield } from "lucide-react";
 
 const Index = () => {
   return (
@@ -32,7 +32,7 @@ const Index = () => {
                     <span>Fast & reliable</span>
                   </div>
                   <div className="flex items-center">
-                    <BadgeIndian className="h-5 w-5 mr-2 text-carprimary" />
+                    <IndianRupee className="h-5 w-5 mr-2 text-carprimary" />
                     <span>India's best rates</span>
                   </div>
                 </div>
