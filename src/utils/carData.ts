@@ -1,4 +1,3 @@
-
 export interface CarMake {
   id: string;
   name: string;
@@ -278,7 +277,7 @@ export const carTrims: CarTrim[] = [
   // Seltos Trims
   { id: "seltos-hte", modelId: "seltos", name: "HTE" },
   { id: "seltos-hte-plus", modelId: "seltos", name: "HTE+" },
-  { id: "seltos-htm", modelId: "seltos", name: "HTM" },
+  { id: id: "seltos-htm", modelId: "seltos", name: "HTM" },
   { id: "seltos-htk", modelId: "seltos", name: "HTK" },
   { id: "seltos-htk-plus", modelId: "seltos", name: "HTK+" },
   { id: "seltos-htx", modelId: "seltos", name: "HTX" },
@@ -332,6 +331,111 @@ export const carTrims: CarTrim[] = [
   // Q5 Trims
   { id: "q5-premium-plus", modelId: "q5", name: "Premium Plus" },
   { id: "q5-technology", modelId: "q5", name: "Technology" },
+  
+  // Volkswagen Polo Trims (previously missing)
+  { id: "polo-trendline", modelId: "polo", name: "Trendline" },
+  { id: "polo-comfortline", modelId: "polo", name: "Comfortline" },
+  { id: "polo-highline", modelId: "polo", name: "Highline" },
+  { id: "polo-gt", modelId: "polo", name: "GT" },
+  
+  // Volkswagen Virtus Trims
+  { id: "virtus-comfortline", modelId: "virtus", name: "Comfortline" },
+  { id: "virtus-highline", modelId: "virtus", name: "Highline" },
+  { id: "virtus-topline", modelId: "virtus", name: "Topline" },
+  { id: "virtus-gt", modelId: "virtus", name: "GT" },
+  
+  // Volkswagen Taigun Trims
+  { id: "taigun-comfortline", modelId: "taigun", name: "Comfortline" },
+  { id: "taigun-highline", modelId: "taigun", name: "Highline" },
+  { id: "taigun-topline", modelId: "taigun", name: "Topline" },
+  { id: "taigun-gt", modelId: "taigun", name: "GT" },
+  { id: "taigun-gt-plus", modelId: "taigun", name: "GT Plus" },
+  
+  // Volkswagen Tiguan Trims
+  { id: "tiguan-elegance", modelId: "tiguan", name: "Elegance" },
+  { id: "tiguan-r-line", modelId: "tiguan", name: "R-Line" },
+  
+  // Volkswagen Vento Trims
+  { id: "vento-trendline", modelId: "vento", name: "Trendline" },
+  { id: "vento-comfortline", modelId: "vento", name: "Comfortline" },
+  { id: "vento-highline", modelId: "vento", name: "Highline" },
+  { id: "vento-highline-plus", modelId: "vento", name: "Highline Plus" },
+  
+  // Volkswagen Passat Trims
+  { id: "passat-comfortline", modelId: "passat", name: "Comfortline" },
+  { id: "passat-highline", modelId: "passat", name: "Highline" },
+  
+  // Ford EcoSport Trims
+  { id: "ecosport-ambiente", modelId: "ecosport", name: "Ambiente" },
+  { id: "ecosport-trend", modelId: "ecosport", name: "Trend" },
+  { id: "ecosport-titanium", modelId: "ecosport", name: "Titanium" },
+  { id: "ecosport-s", modelId: "ecosport", name: "S" },
+  
+  // Ford Figo Trims
+  { id: "figo-ambiente", modelId: "figo", name: "Ambiente" },
+  { id: "figo-trend", modelId: "figo", name: "Trend" },
+  { id: "figo-titanium", modelId: "figo", name: "Titanium" },
+  { id: "figo-titanium-blu", modelId: "figo", name: "Titanium Blu" },
+  
+  // Ford Aspire Trims
+  { id: "aspire-ambiente", modelId: "aspire", name: "Ambiente" },
+  { id: "aspire-trend", modelId: "aspire", name: "Trend" },
+  { id: "aspire-titanium", modelId: "aspire", name: "Titanium" },
+  { id: "aspire-titanium-plus", modelId: "aspire", name: "Titanium Plus" },
+  
+  // Ford Endeavour Trims
+  { id: "endeavour-trend", modelId: "endeavour", name: "Trend" },
+  { id: "endeavour-titanium", modelId: "endeavour", name: "Titanium" },
+  { id: "endeavour-titanium-plus", modelId: "endeavour", name: "Titanium Plus" },
+  { id: "endeavour-sport", modelId: "endeavour", name: "Sport" },
+  
+  // Citroen C3 Trims
+  { id: "c3-live", modelId: "c3", name: "Live" },
+  { id: "c3-feel", modelId: "c3", name: "Feel" },
+  { id: "c3-shine", modelId: "c3", name: "Shine" },
+  
+  // Citroen C5 Aircross Trims
+  { id: "c5-aircross-feel", modelId: "c5-aircross", name: "Feel" },
+  { id: "c5-aircross-shine", modelId: "c5-aircross", name: "Shine" },
+  
+  // Citroen C3 Aircross Trims
+  { id: "c3-aircross-you", modelId: "c3-aircross", name: "You" },
+  { id: "c3-aircross-plus", modelId: "c3-aircross", name: "Plus" },
+  { id: "c3-aircross-max", modelId: "c3-aircross", name: "Max" },
+  
+  // Citroen Basalt Trims
+  { id: "basalt-live", modelId: "basalt", name: "Live" },
+  { id: "basalt-feel", modelId: "basalt", name: "Feel" },
+  { id: "basalt-shine", modelId: "basalt", name: "Shine" },
+  
+  // MG Hector Trims
+  { id: "hector-style", modelId: "hector", name: "Style" },
+  { id: "hector-shine", modelId: "hector", name: "Shine" },
+  { id: "hector-smart", modelId: "hector", name: "Smart" },
+  { id: "hector-sharp", modelId: "hector", name: "Sharp" },
+  { id: "hector-select", modelId: "hector", name: "Select" },
+  
+  // MG Astor Trims
+  { id: "astor-style", modelId: "astor", name: "Style" },
+  { id: "astor-super", modelId: "astor", name: "Super" },
+  { id: "astor-smart", modelId: "astor", name: "Smart" },
+  { id: "astor-sharp", modelId: "astor", name: "Sharp" },
+  { id: "astor-savvy", modelId: "astor", name: "Savvy" },
+  
+  // MG ZS EV Trims
+  { id: "zs-ev-excite", modelId: "zs-ev", name: "Excite" },
+  { id: "zs-ev-exclusive", modelId: "zs-ev", name: "Exclusive" },
+  
+  // MG Gloster Trims
+  { id: "gloster-super", modelId: "gloster", name: "Super" },
+  { id: "gloster-smart", modelId: "gloster", name: "Smart" },
+  { id: "gloster-sharp", modelId: "gloster", name: "Sharp" },
+  { id: "gloster-savvy", modelId: "gloster", name: "Savvy" },
+  
+  // MG Comet Trims
+  { id: "comet-pace", modelId: "comet", name: "Pace" },
+  { id: "comet-play", modelId: "comet", name: "Play" },
+  { id: "comet-plush", modelId: "comet", name: "Plush" },
 ];
 
 // Car Variants (engine & feature combinations)
@@ -362,259 +466,4 @@ export const carVariants: CarVariant[] = [
   { id: "creta-sx-petrol", trimId: "creta-sx", name: "1.5L Petrol MT" },
   { id: "creta-sx-ivt", trimId: "creta-sx", name: "1.5L Petrol IVT" },
   { id: "creta-sx-diesel", trimId: "creta-sx", name: "1.5L Diesel MT" },
-  { id: "creta-sx-turbo", trimId: "creta-sx", name: "1.4L Turbo Petrol DCT" },
-  { id: "creta-sx-o-diesel-at", trimId: "creta-sx-o", name: "1.5L Diesel AT" },
-  { id: "creta-sx-o-petrol", trimId: "creta-sx-o", name: "1.5L Petrol MT" },
-  
-  // Nexon Variants
-  { id: "nexon-xe-petrol", trimId: "nexon-xe", name: "1.2L Petrol MT" },
-  { id: "nexon-xe-diesel", trimId: "nexon-xe", name: "1.5L Diesel MT" },
-  { id: "nexon-xm-petrol", trimId: "nexon-xm", name: "1.2L Petrol MT" },
-  { id: "nexon-xm-diesel", trimId: "nexon-xm", name: "1.5L Diesel MT" },
-  { id: "nexon-xz-petrol", trimId: "nexon-xz", name: "1.2L Petrol MT" },
-  { id: "nexon-xz-diesel", trimId: "nexon-xz", name: "1.5L Diesel MT" },
-  { id: "nexon-xz-plus-petrol", trimId: "nexon-xz-plus", name: "1.2L Petrol MT" },
-  { id: "nexon-xz-plus-diesel", trimId: "nexon-xz-plus", name: "1.5L Diesel MT" },
-  { id: "nexon-xz-plus-dca", trimId: "nexon-xz-plus", name: "1.2L Petrol DCA" },
-  { id: "nexon-xz-plus-diesel-amt", trimId: "nexon-xz-plus", name: "1.5L Diesel AMT" },
-
-  // Scorpio Variants
-  { id: "scorpio-s3-diesel", trimId: "scorpio-s3", name: "2.2L Diesel MT" },
-  { id: "scorpio-s5-diesel", trimId: "scorpio-s5", name: "2.2L Diesel MT" },
-  { id: "scorpio-s7-diesel", trimId: "scorpio-s7", name: "2.2L Diesel MT" },
-  { id: "scorpio-s9-diesel", trimId: "scorpio-s9", name: "2.2L Diesel MT" },
-  { id: "scorpio-s11-diesel", trimId: "scorpio-s11", name: "2.2L Diesel MT" },
-  
-  // Thar Variants
-  { id: "thar-ax-petrol", trimId: "thar-ax", name: "2.0L Petrol MT" },
-  { id: "thar-ax-diesel", trimId: "thar-ax", name: "2.2L Diesel MT" },
-  { id: "thar-ax-o-petrol-mt", trimId: "thar-ax-o", name: "2.0L Petrol MT" },
-  { id: "thar-ax-o-petrol-at", trimId: "thar-ax-o", name: "2.0L Petrol AT" },
-  { id: "thar-ax-o-diesel-mt", trimId: "thar-ax-o", name: "2.2L Diesel MT" },
-  { id: "thar-ax-o-diesel-at", trimId: "thar-ax-o", name: "2.2L Diesel AT" },
-  { id: "thar-lx-petrol-mt", trimId: "thar-lx", name: "2.0L Petrol MT" },
-  { id: "thar-lx-petrol-at", trimId: "thar-lx", name: "2.0L Petrol AT" },
-  { id: "thar-lx-diesel-mt", trimId: "thar-lx", name: "2.2L Diesel MT" },
-  { id: "thar-lx-diesel-at", trimId: "thar-lx", name: "2.2L Diesel AT" },
-  
-  // Seltos Variants
-  { id: "seltos-hte-g", trimId: "seltos-hte", name: "1.5L Petrol MT" },
-  { id: "seltos-hte-d", trimId: "seltos-hte", name: "1.5L Diesel MT" },
-  { id: "seltos-htk-g", trimId: "seltos-htk", name: "1.5L Petrol MT" },
-  { id: "seltos-htk-d", trimId: "seltos-htk", name: "1.5L Diesel MT" },
-  { id: "seltos-htk-plus-g", trimId: "seltos-htk-plus", name: "1.5L Petrol MT" },
-  { id: "seltos-htk-plus-g-ivt", trimId: "seltos-htk-plus", name: "1.5L Petrol IVT" },
-  { id: "seltos-htk-plus-d", trimId: "seltos-htk-plus", name: "1.5L Diesel MT" },
-  { id: "seltos-htk-plus-d-at", trimId: "seltos-htk-plus", name: "1.5L Diesel AT" },
-  { id: "seltos-htx-g", trimId: "seltos-htx", name: "1.5L Petrol MT" },
-  { id: "seltos-htx-g-ivt", trimId: "seltos-htx", name: "1.5L Petrol IVT" },
-  { id: "seltos-htx-d", trimId: "seltos-htx", name: "1.5L Diesel MT" },
-  
-  // City Variants
-  { id: "city-v-petrol", trimId: "city-v", name: "1.5L Petrol MT" },
-  { id: "city-v-cvt", trimId: "city-v", name: "1.5L Petrol CVT" },
-  { id: "city-vx-petrol", trimId: "city-vx", name: "1.5L Petrol MT" },
-  { id: "city-vx-cvt", trimId: "city-vx", name: "1.5L Petrol CVT" },
-  { id: "city-zx-petrol", trimId: "city-zx", name: "1.5L Petrol MT" },
-  { id: "city-zx-cvt", trimId: "city-zx", name: "1.5L Petrol CVT" },
-  
-  // Innova Variants
-  { id: "innova-g-petrol", trimId: "innova-g", name: "2.0L Petrol MT" },
-  { id: "innova-g-petrol-at", trimId: "innova-g", name: "2.0L Petrol AT" },
-  { id: "innova-gx-petrol", trimId: "innova-gx", name: "2.0L Petrol MT" },
-  { id: "innova-gx-petrol-at", trimId: "innova-gx", name: "2.0L Petrol AT" },
-  { id: "innova-gx-diesel", trimId: "innova-gx", name: "2.4L Diesel MT" },
-  { id: "innova-gx-diesel-at", trimId: "innova-gx", name: "2.4L Diesel AT" },
-  { id: "innova-vx-petrol-at", trimId: "innova-vx", name: "2.0L Petrol AT" },
-  { id: "innova-vx-diesel-at", trimId: "innova-vx", name: "2.4L Diesel AT" },
-  { id: "innova-zx-petrol-at", trimId: "innova-zx", name: "2.0L Petrol AT" },
-  { id: "innova-zx-diesel-at", trimId: "innova-zx", name: "2.4L Diesel AT" },
-  
-  // C-Class Variants
-  { id: "c-class-c200-9g", trimId: "c-class-c200", name: "2.0L Petrol 9G-TRONIC" },
-  { id: "c-class-c220d-9g", trimId: "c-class-c220d", name: "2.0L Diesel 9G-TRONIC" },
-  { id: "c-class-c300d-9g", trimId: "c-class-c300d", name: "2.0L Diesel 9G-TRONIC" },
-  
-  // E-Class Variants
-  { id: "e-class-e200-9g", trimId: "e-class-e200", name: "2.0L Petrol 9G-TRONIC" },
-  { id: "e-class-e200-exclusive-9g", trimId: "e-class-e200-exclusive", name: "2.0L Petrol 9G-TRONIC" },
-  { id: "e-class-e220d-9g", trimId: "e-class-e220d", name: "2.0L Diesel 9G-TRONIC" },
-  { id: "e-class-e350d-9g", trimId: "e-class-e350d", name: "3.0L Diesel 9G-TRONIC" },
-  
-  // S-Class Variants
-  { id: "s-class-s350d-9g", trimId: "s-class-s350d", name: "3.0L Diesel 9G-TRONIC" },
-  { id: "s-class-s400d-9g", trimId: "s-class-s400d", name: "3.0L Diesel 9G-TRONIC" },
-  { id: "s-class-s450-9g", trimId: "s-class-s450", name: "3.0L Petrol 9G-TRONIC" },
-  { id: "s-class-maybach-9g", trimId: "s-class-maybach", name: "4.0L Petrol 9G-TRONIC" },
-  
-  // 3 Series Variants
-  { id: "3-series-320d-sportline", trimId: "3-series-320d", name: "2.0L Diesel 8-Speed AT" },
-  { id: "3-series-330i-msport", trimId: "3-series-330i", name: "2.0L Petrol 8-Speed AT" },
-  { id: "3-series-320ld-luxuryline", trimId: "3-series-320ld", name: "2.0L Diesel 8-Speed AT" },
-  
-  // 5 Series Variants
-  { id: "5-series-520d-luxuryline", trimId: "5-series-520d", name: "2.0L Diesel 8-Speed AT" },
-  { id: "5-series-530i-msport", trimId: "5-series-530i", name: "2.0L Petrol 8-Speed AT" },
-  { id: "5-series-530d-msport", trimId: "5-series-530d", name: "3.0L Diesel 8-Speed AT" },
-  
-  // A4 Variants
-  { id: "a4-premium-40tfsi", trimId: "a4-premium", name: "2.0L Petrol 7-Speed DCT" },
-  { id: "a4-premium-plus-40tfsi", trimId: "a4-premium-plus", name: "2.0L Petrol 7-Speed DCT" },
-  { id: "a4-technology-40tfsi", trimId: "a4-technology", name: "2.0L Petrol 7-Speed DCT" },
-  
-  // Q5 Variants
-  { id: "q5-premium-plus-45tfsi", trimId: "q5-premium-plus", name: "2.0L Petrol 7-Speed DCT" },
-  { id: "q5-technology-45tfsi", trimId: "q5-technology", name: "2.0L Petrol 7-Speed DCT" },
-];
-
-// Fuel Types
-export const fuelTypes: FuelType[] = [
-  { id: "petrol", name: "Petrol" },
-  { id: "diesel", name: "Diesel" },
-  { id: "cng", name: "CNG" },
-  { id: "hybrid", name: "Hybrid" },
-  { id: "electric", name: "Electric" },
-];
-
-// Transmission Types
-export const transmissionTypes: TransmissionType[] = [
-  { id: "manual", name: "Manual" },
-  { id: "automatic", name: "Automatic" },
-  { id: "amt", name: "AMT" },
-  { id: "cvt", name: "CVT" },
-  { id: "dct", name: "DCT" },
-];
-
-// Body Types
-export const bodyTypes: BodyType[] = [
-  { id: "hatchback", name: "Hatchback" },
-  { id: "sedan", name: "Sedan" },
-  { id: "suv", name: "SUV" },
-  { id: "muv", name: "MUV/MPV" },
-  { id: "crossover", name: "Crossover" },
-  { id: "coupe", name: "Coupe" },
-  { id: "convertible", name: "Convertible" },
-  { id: "pickup", name: "Pickup Truck" },
-];
-
-// States with registration prefixes
-export const states: State[] = [
-  { id: "delhi", name: "Delhi", prefix: "DL" },
-  { id: "punjab", name: "Punjab", prefix: "PB" },
-  { id: "haryana", name: "Haryana", prefix: "HR" },
-  { id: "up", name: "Uttar Pradesh", prefix: "UP" },
-  { id: "rajasthan", name: "Rajasthan", prefix: "RJ" },
-  { id: "maharashtra", name: "Maharashtra", prefix: "MH" },
-  { id: "karnataka", name: "Karnataka", prefix: "KA" },
-  { id: "telangana", name: "Telangana", prefix: "TS" },
-  { id: "tamil-nadu", name: "Tamil Nadu", prefix: "TN" },
-  { id: "kerala", name: "Kerala", prefix: "KL" },
-  { id: "gujarat", name: "Gujarat", prefix: "GJ" },
-  { id: "mp", name: "Madhya Pradesh", prefix: "MP" },
-  { id: "wb", name: "West Bengal", prefix: "WB" },
-  { id: "ap", name: "Andhra Pradesh", prefix: "AP" },
-];
-
-// Cities for some states
-export const cities: City[] = [
-  // Delhi
-  { id: "new-delhi", stateId: "delhi", name: "New Delhi" },
-  { id: "north-delhi", stateId: "delhi", name: "North Delhi" },
-  { id: "south-delhi", stateId: "delhi", name: "South Delhi" },
-  { id: "east-delhi", stateId: "delhi", name: "East Delhi" },
-  { id: "west-delhi", stateId: "delhi", name: "West Delhi" },
-  
-  // Punjab
-  { id: "amritsar", stateId: "punjab", name: "Amritsar" },
-  { id: "ludhiana", stateId: "punjab", name: "Ludhiana" },
-  { id: "jalandhar", stateId: "punjab", name: "Jalandhar" },
-  { id: "patiala", stateId: "punjab", name: "Patiala" },
-  { id: "bathinda", stateId: "punjab", name: "Bathinda" },
-  { id: "mohali", stateId: "punjab", name: "Mohali" },
-  { id: "pathankot", stateId: "punjab", name: "Pathankot" },
-  { id: "hoshiarpur", stateId: "punjab", name: "Hoshiarpur" },
-  { id: "moga", stateId: "punjab", name: "Moga" },
-  
-  // Haryana
-  { id: "gurgaon", stateId: "haryana", name: "Gurgaon" },
-  { id: "faridabad", stateId: "haryana", name: "Faridabad" },
-  { id: "hisar", stateId: "haryana", name: "Hisar" },
-  { id: "panipat", stateId: "haryana", name: "Panipat" },
-  { id: "ambala", stateId: "haryana", name: "Ambala" },
-  { id: "rohtak", stateId: "haryana", name: "Rohtak" },
-  { id: "karnal", stateId: "haryana", name: "Karnal" },
-  { id: "sonipat", stateId: "haryana", name: "Sonipat" },
-  
-  // Maharashtra
-  { id: "mumbai", stateId: "maharashtra", name: "Mumbai" },
-  { id: "pune", stateId: "maharashtra", name: "Pune" },
-  { id: "nagpur", stateId: "maharashtra", name: "Nagpur" },
-  { id: "nashik", stateId: "maharashtra", name: "Nashik" },
-  { id: "aurangabad", stateId: "maharashtra", name: "Aurangabad" },
-  { id: "thane", stateId: "maharashtra", name: "Thane" },
-  { id: "navi-mumbai", stateId: "maharashtra", name: "Navi Mumbai" },
-  { id: "solapur", stateId: "maharashtra", name: "Solapur" },
-  { id: "kolhapur", stateId: "maharashtra", name: "Kolhapur" },
-  
-  // Karnataka
-  { id: "bengaluru", stateId: "karnataka", name: "Bengaluru" },
-  { id: "mysuru", stateId: "karnataka", name: "Mysuru" },
-  { id: "hubli", stateId: "karnataka", name: "Hubli" },
-  { id: "mangaluru", stateId: "karnataka", name: "Mangaluru" },
-  { id: "belagavi", stateId: "karnataka", name: "Belagavi" },
-  
-  // Telangana
-  { id: "hyderabad", stateId: "telangana", name: "Hyderabad" },
-  { id: "warangal", stateId: "telangana", name: "Warangal" },
-  { id: "nizamabad", stateId: "telangana", name: "Nizamabad" },
-  
-  // Tamil Nadu
-  { id: "chennai", stateId: "tamil-nadu", name: "Chennai" },
-  { id: "coimbatore", stateId: "tamil-nadu", name: "Coimbatore" },
-  { id: "madurai", stateId: "tamil-nadu", name: "Madurai" },
-  { id: "salem", stateId: "tamil-nadu", name: "Salem" },
-  { id: "trichy", stateId: "tamil-nadu", name: "Trichy" },
-  
-  // Add more cities for other states as needed
-];
-
-// Utility functions
-export const getModelsByMake = (makeId: string): CarModel[] => {
-  return carModels.filter(model => model.makeId === makeId);
-};
-
-export const getTrimsByModel = (modelId: string): CarTrim[] => {
-  return carTrims.filter(trim => trim.modelId === modelId);
-};
-
-export const getVariantsByTrim = (trimId: string): CarVariant[] => {
-  return carVariants.filter(variant => variant.trimId === trimId);
-};
-
-export const getCitiesByState = (stateId: string): City[] => {
-  return cities.filter(city => city.stateId === stateId);
-};
-
-// Car images for display
-export const carImages = {
-  luxury: [
-    "/placeholder.svg", // these are placeholder paths, replace with actual image URLs in a real application
-    "/placeholder.svg",
-    "/placeholder.svg",
-  ],
-  sedan: [
-    "/placeholder.svg",
-    "/placeholder.svg",
-    "/placeholder.svg",
-  ],
-  suv: [
-    "/placeholder.svg",
-    "/placeholder.svg",
-    "/placeholder.svg",
-  ],
-  hatchback: [
-    "/placeholder.svg",
-    "/placeholder.svg",
-    "/placeholder.svg",
-  ]
-};
+  { id: "creta-sx-turbo",
