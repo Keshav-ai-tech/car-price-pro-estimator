@@ -77,10 +77,12 @@ const CarValuationForm = () => {
   // Update models when make changes
   useEffect(() => {
     if (selectedMake) {
-      setModelOptions(getModelsByMake(selectedMake));
+      const models = getModelsByMake(selectedMake);
+      setModelOptions(models);
       setSelectedModel("");
       setSelectedTrim("");
       setSelectedVariant("");
+      console.log("Models loaded:", models.length);
     } else {
       setModelOptions([]);
     }
@@ -89,9 +91,11 @@ const CarValuationForm = () => {
   // Update trims when model changes
   useEffect(() => {
     if (selectedModel) {
-      setTrimOptions(getTrimsByModel(selectedModel));
+      const trims = getTrimsByModel(selectedModel);
+      setTrimOptions(trims);
       setSelectedTrim("");
       setSelectedVariant("");
+      console.log("Trims loaded:", trims.length);
     } else {
       setTrimOptions([]);
     }
@@ -100,8 +104,10 @@ const CarValuationForm = () => {
   // Update variants when trim changes
   useEffect(() => {
     if (selectedTrim) {
-      setVariantOptions(getVariantsByTrim(selectedTrim));
+      const variants = getVariantsByTrim(selectedTrim);
+      setVariantOptions(variants);
       setSelectedVariant("");
+      console.log("Variants loaded:", variants.length);
     } else {
       setVariantOptions([]);
     }
@@ -316,7 +322,10 @@ const CarValuationForm = () => {
                   <Label htmlFor="make">Car Make <span className="text-red-500">*</span></Label>
                   <Select
                     value={selectedMake}
-                    onValueChange={setSelectedMake}
+                    onValueChange={(value) => {
+                      setSelectedMake(value);
+                      console.log("Selected make:", value);
+                    }}
                   >
                     <SelectTrigger id="make" className={errors.make ? "border-red-500" : ""}>
                       <SelectValue placeholder="Select Car Make" />
@@ -336,18 +345,25 @@ const CarValuationForm = () => {
                   <Label htmlFor="model">Car Model <span className="text-red-500">*</span></Label>
                   <Select
                     value={selectedModel}
-                    onValueChange={setSelectedModel}
-                    disabled={!selectedMake}
+                    onValueChange={(value) => {
+                      setSelectedModel(value);
+                      console.log("Selected model:", value);
+                    }}
+                    disabled={!selectedMake || modelOptions.length === 0}
                   >
                     <SelectTrigger id="model" className={errors.model ? "border-red-500" : ""}>
-                      <SelectValue placeholder={selectedMake ? "Select Car Model" : "Select Make first"} />
+                      <SelectValue placeholder={selectedMake ? (modelOptions.length > 0 ? "Select Car Model" : "No models available") : "Select Make first"} />
                     </SelectTrigger>
                     <SelectContent>
-                      {modelOptions.map((model) => (
-                        <SelectItem key={model.id} value={model.id}>
-                          {model.name}
-                        </SelectItem>
-                      ))}
+                      {modelOptions.length > 0 ? (
+                        modelOptions.map((model) => (
+                          <SelectItem key={model.id} value={model.id}>
+                            {model.name}
+                          </SelectItem>
+                        ))
+                      ) : (
+                        <SelectItem value="unknown">I'm not sure</SelectItem>
+                      )}
                     </SelectContent>
                   </Select>
                   {errors.model && <p className="text-xs text-red-500">{errors.model}</p>}
@@ -357,11 +373,14 @@ const CarValuationForm = () => {
                   <Label htmlFor="trim">Trim Level</Label>
                   <Select
                     value={selectedTrim}
-                    onValueChange={setSelectedTrim}
-                    disabled={!selectedModel}
+                    onValueChange={(value) => {
+                      setSelectedTrim(value);
+                      console.log("Selected trim:", value);
+                    }}
+                    disabled={!selectedModel || trimOptions.length === 0}
                   >
                     <SelectTrigger id="trim">
-                      <SelectValue placeholder={selectedModel ? "Select Trim Level" : "Select Model first"} />
+                      <SelectValue placeholder={selectedModel ? (trimOptions.length > 0 ? "Select Trim Level" : "No trims available") : "Select Model first"} />
                     </SelectTrigger>
                     <SelectContent>
                       {trimOptions.length > 0 ? (
@@ -381,11 +400,14 @@ const CarValuationForm = () => {
                   <Label htmlFor="variant">Variant</Label>
                   <Select
                     value={selectedVariant}
-                    onValueChange={setSelectedVariant}
-                    disabled={!selectedTrim}
+                    onValueChange={(value) => {
+                      setSelectedVariant(value);
+                      console.log("Selected variant:", value);
+                    }}
+                    disabled={!selectedTrim || variantOptions.length === 0}
                   >
                     <SelectTrigger id="variant">
-                      <SelectValue placeholder={selectedTrim ? "Select Variant" : "Select Trim first"} />
+                      <SelectValue placeholder={selectedTrim ? (variantOptions.length > 0 ? "Select Variant" : "No variants available") : "Select Trim first"} />
                     </SelectTrigger>
                     <SelectContent>
                       {variantOptions.length > 0 ? (
