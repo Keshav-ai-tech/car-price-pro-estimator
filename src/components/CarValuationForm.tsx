@@ -37,7 +37,6 @@ const CarValuationForm = () => {
   const { toast } = useToast();
   const [step, setStep] = useState<number>(1);
   
-  // Basic details
   const [selectedMake, setSelectedMake] = useState<string>("");
   const [selectedModel, setSelectedModel] = useState<string>("");
   const [selectedTrim, setSelectedTrim] = useState<string>("");
@@ -47,13 +46,11 @@ const CarValuationForm = () => {
   const [transmission, setTransmission] = useState<string>("");
   const [bodyType, setBodyType] = useState<string>("");
   
-  // Usage and condition
   const [kilometers, setKilometers] = useState<string>("");
   const [ownerNumber, setOwnerNumber] = useState<number>(1);
   const [condition, setCondition] = useState<VehicleCondition>("good");
   const [usageType, setUsageType] = useState<string>("daily");
   
-  // Vehicle condition
   const [accidentHistory, setAccidentHistory] = useState<boolean>(false);
   const [serviceRecords, setServiceRecords] = useState<boolean>(false);
   const [mechanicalIssues, setMechanicalIssues] = useState<boolean>(false);
@@ -61,26 +58,21 @@ const CarValuationForm = () => {
   const [dents, setDents] = useState<boolean>(false);
   const [additionalNotes, setAdditionalNotes] = useState<string>("");
   
-  // Registration details
   const [registrationState, setRegistrationState] = useState<string>("");
   const [registrationCity, setRegistrationCity] = useState<string>("");
   const [registrationNumber, setRegistrationNumber] = useState<string>("");
   const [challanPending, setChallanPending] = useState<boolean>(false);
   const [insuranceType, setInsuranceType] = useState<string>("");
   
-  // Filtered options for selects
   const [modelOptions, setModelOptions] = useState<any[]>([]);
   const [trimOptions, setTrimOptions] = useState<any[]>([]);
   const [variantOptions, setVariantOptions] = useState<any[]>([]);
   const [cityOptions, setCityOptions] = useState<any[]>([]);
   
-  // Validation
   const [errors, setErrors] = useState<Record<string, string>>({});
   
-  // Valuation result
   const [valuationResult, setValuationResult] = useState<any>(null);
   
-  // Update models when make changes
   useEffect(() => {
     if (selectedMake) {
       const models = getModelsByMake(selectedMake);
@@ -94,7 +86,6 @@ const CarValuationForm = () => {
     }
   }, [selectedMake]);
   
-  // Update trims when model changes
   useEffect(() => {
     if (selectedModel) {
       const trims = getTrimsByModel(selectedModel);
@@ -107,7 +98,6 @@ const CarValuationForm = () => {
     }
   }, [selectedModel]);
   
-  // Update variants when trim changes
   useEffect(() => {
     if (selectedTrim) {
       const variants = getVariantsByTrim(selectedTrim);
@@ -119,7 +109,6 @@ const CarValuationForm = () => {
     }
   }, [selectedTrim]);
   
-  // Update cities when state changes
   useEffect(() => {
     if (registrationState) {
       setCityOptions(getCitiesByState(registrationState));
@@ -128,28 +117,22 @@ const CarValuationForm = () => {
       setCityOptions([]);
     }
   }, [registrationState]);
-
-  // Format the registration number
+  
   const handleRegistrationNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
     
-    // Enforce format like "PB 91 AA 1234"
     let formattedValue = '';
     if (value.length > 0) {
-      // State code (first 2 letters)
       formattedValue = value.substring(0, 2);
       
-      // Add space and district number (2 digits)
       if (value.length > 2) {
         formattedValue += ' ' + value.substring(2, 4);
       }
       
-      // Add space and series letters (2 letters)
       if (value.length > 4) {
         formattedValue += ' ' + value.substring(4, 6);
       }
       
-      // Add space and number (4 digits)
       if (value.length > 6) {
         formattedValue += ' ' + value.substring(6, 10);
       }
@@ -213,7 +196,6 @@ const CarValuationForm = () => {
     }
     
     try {
-      // Calculate the valuation
       const result = calculateValuation({
         make: selectedMake,
         model: selectedModel,
@@ -229,12 +211,12 @@ const CarValuationForm = () => {
         accidentHistory,
         serviceRecords,
         hasMechanicalIssues: mechanicalIssues,
-        paintWork: paintWork,
-        dents: dents,
+        hasPaintWork: paintWork,
+        hasDents: dents,
         registrationState,
         registrationCity,
         challanPending,
-        insuranceType // Now correctly passed as part of the interface
+        insuranceType
       });
       
       setValuationResult(result);
@@ -254,7 +236,6 @@ const CarValuationForm = () => {
   };
   
   const resetForm = () => {
-    // Reset all form fields
     setSelectedMake("");
     setSelectedModel("");
     setSelectedTrim("");
@@ -279,12 +260,10 @@ const CarValuationForm = () => {
     setChallanPending(false);
     setInsuranceType("");
     
-    // Reset valuation result and go back to step 1
     setValuationResult(null);
     setStep(1);
   };
 
-  // If we have valuation results, show them
   if (valuationResult) {
     return (
       <ValuationResult
