@@ -18,7 +18,7 @@ import {
   ExternalLink,
   Shield,
   Download,
-  FilePdf
+  FileText
 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import jsPDF from "jspdf";
@@ -518,7 +518,7 @@ const ValuationResult = ({
               className="border-carprimary text-carprimary"
               onClick={downloadPdfReport}
             >
-              <FilePdf className="mr-2 h-4 w-4" />
+              <FileText className="mr-2 h-4 w-4" />
               Download Report
             </Button>
             <Button 
