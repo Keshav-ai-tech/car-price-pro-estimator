@@ -100,11 +100,44 @@ const baseValues: Record<string, number> = {
   "audi-q3": 52.0,
   "audi-q5": 75.0,
   "audi-q7": 98.0,
+  
+  // Honda
+  "honda-city": 13.0,
+  "honda-amaze": 8.5,
+  "honda-civic": 18.0,
+  "honda-cr-v": 25.0,
+  "honda-wr-v": 11.0,
+  
+  // Toyota
+  "toyota-innova": 20.0,
+  "toyota-fortuner": 35.0,
+  "toyota-glanza": 9.0,
+  "toyota-urban-cruiser": 11.0,
+  "toyota-camry": 38.0,
+  
+  // Mahindra
+  "mahindra-xuv700": 17.0,
+  "mahindra-thar": 15.0,
+  "mahindra-scorpio": 14.0,
+  "mahindra-xuv300": 10.0,
+  "mahindra-bolero": 9.0,
+  
+  // Kia
+  "kia-seltos": 13.0,
+  "kia-sonet": 9.5,
+  "kia-carnival": 30.0,
+  "kia-carens": 13.0,
+  
+  // MG
+  "mg-hector": 15.0,
+  "mg-astor": 12.0,
+  "mg-zs-ev": 20.0,
+  "mg-gloster": 35.0,
 };
 
 // Default for models that are not in our baseline database
 const getDefaultBaseValue = (isLuxury: boolean): number => {
-  return isLuxury ? 55.0 : 10.0; // Default luxury: 55 lakhs, non-luxury: 10 lakhs
+  return isLuxury ? 55.0 : 11.5; // Updated default values: luxury: 55 lakhs, non-luxury: 11.5 lakhs
 };
 
 // Check if a car is considered luxury
@@ -113,69 +146,80 @@ const isLuxuryCar = (make: string): boolean => {
   return luxuryMakes.includes(make.toLowerCase());
 };
 
-// Calculate depreciation based on age using industry standards
+// Calculate depreciation based on age using industry standards with more precision
 const calculateAgeDepreciation = (year: number): number => {
   const currentYear = new Date().getFullYear();
   const age = currentYear - year;
   
-  // Enhanced industry-standard depreciation curve
-  if (age <= 1) return 0.20;  // 20% first year (industry standard)
-  if (age <= 3) return 0.15 * (age - 1) + 0.20;  // 15% per year after first year
-  if (age <= 5) return 0.10 * (age - 3) + 0.50;  // 10% per year after 3rd year
-  if (age <= 8) return 0.07 * (age - 5) + 0.70;  // 7% per year after 5th year
+  // Enhanced industry-standard depreciation curve with more precision
+  if (age <= 1) return 0.18;  // 18% first year (updated industry standard)
+  if (age <= 3) return 0.18 + (0.13 * (age - 1));  // 13% per year after first year
+  if (age <= 5) return 0.44 + (0.08 * (age - 3));  // 8% per year after 3rd year
+  if (age <= 8) return 0.60 + (0.05 * (age - 5));  // 5% per year after 5th year
   
-  // After 8 years, 4% per year with diminishing returns
-  return Math.min(0.04 * (age - 8) + 0.91, 0.90);  // Maximum 90% depreciation (industry standard)
+  // After 8 years, 3% per year with diminishing returns
+  return Math.min(0.75 + (0.03 * (age - 8)), 0.85);  // Maximum 85% depreciation
 };
 
 // Calculate kilometer adjustment factor with more precision
 const calculateKmAdjustment = (kilometers: number, age: number, isLuxury: boolean): number => {
-  // Average kilometers per year varies by car segment (updated to industry standards)
+  // Average kilometers per year varies by car segment
   const averageKmPerYear = isLuxury ? 10000 : 15000;
   const expectedKm = averageKmPerYear * age;
   
-  if (kilometers <= expectedKm * 0.7) {
-    // Below average - premium for low kilometers
-    return 1.07; // 7% premium for low mileage (industry standard)
-  } else if (kilometers <= expectedKm) {
-    // Average range
+  if (kilometers <= expectedKm * 0.6) {
+    // Well below average - premium for low kilometers
+    return 1.09; // 9% premium for very low mileage
+  } 
+  else if (kilometers <= expectedKm * 0.8) {
+    // Below average - moderate premium
+    return 1.05; // 5% premium for low mileage
+  }
+  else if (kilometers <= expectedKm * 1.2) {
+    // Around average range
     return 1.0;
-  } else {
-    // Calculate excess km as a percentage of expected
+  } 
+  else if (kilometers <= expectedKm * 1.5) {
+    // Above average - moderate penalty
     const excessPct = (kilometers - expectedKm) / expectedKm;
-    const adjustmentFactor = isLuxury ? 0.30 : 0.25; // Luxury cars are more sensitive to high mileage
-    return Math.max(0.70, 1.0 - (excessPct * adjustmentFactor)); // Minimum 30% reduction
+    return Math.max(0.85, 1.0 - (excessPct * 0.2)); 
+  }
+  else {
+    // Well above average - significant penalty
+    const excessPct = (kilometers - expectedKm) / expectedKm;
+    const adjustmentFactor = isLuxury ? 0.35 : 0.25; // Luxury cars are more sensitive to high mileage
+    return Math.max(0.70, 1.0 - (excessPct * adjustmentFactor));
   }
 };
 
-// Calculate owner adjustment factor - refined for better accuracy
+// Calculate owner adjustment factor with better industry alignment
 const calculateOwnerAdjustment = (ownerNumber: number, age: number): number => {
-  // For newer cars, multiple ownership has higher impact (industry standard)
-  const ageFactor = age <= 3 ? 1.0 : 0.8;
+  // For newer cars, multiple ownership has higher impact
+  const ageFactor = age <= 3 ? 1.0 : age <= 6 ? 0.85 : 0.7;
   
   switch (ownerNumber) {
     case 1: return 1.0;       // No adjustment for first owner
-    case 2: return 1.0 - (0.07 * ageFactor);  // 5-7% reduction for second owner
-    case 3: return 1.0 - (0.12 * ageFactor);  // 10-12% reduction for third owner
-    default: return 1.0 - (0.18 * ageFactor); // 15-18% reduction for 4+ owners (industry standard)
+    case 2: return 1.0 - (0.08 * ageFactor);  // 5.6-8% reduction for second owner
+    case 3: return 1.0 - (0.15 * ageFactor);  // 10.5-15% reduction for third owner
+    default: return 1.0 - (0.22 * ageFactor); // 15.4-22% reduction for 4+ owners
   }
 };
 
-// Calculate condition adjustment factor with more granular impact
+// Calculate condition adjustment factor with more precision
 const calculateConditionAdjustment = (condition: VehicleCondition, age: number): number => {
-  // Condition matters more for newer cars (industry standard)
-  const ageFactor = Math.max(0.6, 1.0 - (age * 0.05));
+  // Condition matters more for newer cars
+  const ageFactor = Math.max(0.65, 1.0 - (age * 0.05));
   
   switch (condition) {
-    case 'excellent': return 1.0 + (0.10 * ageFactor);  // Up to 10% premium (industry standard)
-    case 'good': return 1.0;                            // Baseline
+    case 'excellent': return 1.0 + (0.12 * ageFactor);  // Up to 12% premium
+    case 'good': return 1.0 + (0.03 * ageFactor);       // Up to 3% premium
     case 'fair': return 1.0 - (0.15 * ageFactor);       // Up to 15% reduction
     case 'poor': return 1.0 - (0.30 * ageFactor);       // Up to 30% reduction
     default: return 1.0;
   }
 };
 
-// Calculate history adjustment factor with more detail
+// Calculate history adjustment factor with more detail and precision
 const calculateHistoryAdjustment = (params: {
   accidentHistory: boolean,
   serviceRecords: boolean,
@@ -187,149 +231,213 @@ const calculateHistoryAdjustment = (params: {
 }, isLuxury: boolean): number => {
   let factor = 1.0;
   
-  // Luxury cars are more sensitive to history issues (industry standard)
-  const luxuryFactor = isLuxury ? 1.3 : 1.0;
+  // Luxury cars are more sensitive to history issues
+  const luxuryFactor = isLuxury ? 1.4 : 1.0;
   
-  if (params.accidentHistory) factor -= 0.17 * luxuryFactor;  // Up to 22% reduction for accident
-  if (params.serviceRecords) factor += 0.09;                  // 9% premium for service records
-  if (params.hasMechanicalIssues) factor -= 0.15 * luxuryFactor; // Up to 19.5% reduction
-  if (params.hasPaintWork) factor -= 0.08 * luxuryFactor;     // Up to 10.4% reduction
-  if (params.hasDents) factor -= 0.06 * luxuryFactor;         // Up to 7.8% reduction
-  if (params.challanPending) factor -= 0.04;                  // 4% reduction for pending challans
-  if (params.hasInsurance) factor += 0.03;                   // 3% premium for having insurance
+  if (params.accidentHistory) factor -= 0.18 * luxuryFactor;  // Up to 25.2% reduction for accident
+  if (params.serviceRecords) factor += 0.10;                  // 10% premium for service records
+  if (params.hasMechanicalIssues) factor -= 0.16 * luxuryFactor; // Up to 22.4% reduction
+  if (params.hasPaintWork) factor -= 0.09 * luxuryFactor;     // Up to 12.6% reduction
+  if (params.hasDents) factor -= 0.07 * luxuryFactor;         // Up to 9.8% reduction
+  if (params.challanPending) factor -= 0.045;                 // 4.5% reduction for pending challans
+  if (params.hasInsurance) factor += 0.035;                   // 3.5% premium for having insurance
 
   return Math.max(factor, 0.55);  // Minimum factor is 0.55 (45% max reduction)
 };
 
-// Calculate registration location adjustment
+// Calculate registration location adjustment with more detailed categories
 const calculateLocationAdjustment = (state: string, city: string): number => {
-  // Tier-based city classification for more accurate valuation (industry standard)
+  const stateLower = state.toLowerCase();
+  const cityLower = city.toLowerCase();
+  
+  // Tier-based city classification based on car market strength
   const tier1Cities = ['mumbai', 'delhi', 'bangalore', 'chennai', 'kolkata', 'hyderabad', 'pune', 'ahmedabad'];
-  const tier2Cities = ['jaipur', 'lucknow', 'indore', 'chandigarh', 'coimbatore', 'kochi', 'guwahati', 'bhubaneswar', 'nagpur', 'vadodara', 'ludhiana'];
+  const tier2Cities = ['jaipur', 'lucknow', 'indore', 'chandigarh', 'coimbatore', 'kochi', 'guwahati', 'bhubaneswar', 'nagpur', 'vadodara', 'ludhiana', 'surat'];
+  const tier3Cities = ['kanpur', 'agra', 'patna', 'bhopal', 'visakhapatnam', 'vijayawada', 'ranchi', 'srinagar', 'raipur', 'jodhpur', 'amritsar', 'jalandhar'];
   
-  const isTier1 = tier1Cities.some(metro => city.toLowerCase().includes(metro));
-  const isTier2 = tier2Cities.some(city2 => city.toLowerCase().includes(city2));
+  const isTier1 = tier1Cities.some(city => cityLower.includes(city));
+  const isTier2 = tier2Cities.some(city => cityLower.includes(city));
+  const isTier3 = tier3Cities.some(city => cityLower.includes(city));
   
-  // High-demand regions have better resale values (industry standard)
+  // High-demand regions with strong resale markets
   const highDemandRegions = ['delhi', 'maharashtra', 'karnataka', 'tamil-nadu', 'telangana', 'gujarat', 'haryana', 'punjab'];
-  const isHighDemand = highDemandRegions.includes(state.toLowerCase());
+  const moderateDemandRegions = ['kerala', 'west-bengal', 'uttar-pradesh', 'rajasthan', 'odisha', 'andhra-pradesh'];
   
-  if (isTier1) return 1.08;        // 8% premium for tier 1 cities
-  if (isTier2) return 1.04;        // 4% premium for tier 2 cities
-  if (isHighDemand) return 1.02;   // 2% premium for high-demand regions
-  return 0.97;                     // 3% reduction for other regions
+  const isHighDemand = highDemandRegions.some(region => stateLower.includes(region));
+  const isModerateRegion = moderateDemandRegions.some(region => stateLower.includes(region));
+  
+  // Combined adjustment factors
+  if (isTier1) return 1.09;                // 9% premium for tier 1 cities
+  if (isTier2 && isHighDemand) return 1.06; // 6% premium for tier 2 cities in high-demand regions
+  if (isTier2) return 1.04;                // 4% premium for tier 2 cities in other regions
+  if (isTier3 && isHighDemand) return 1.02; // 2% premium for tier 3 cities in high-demand regions 
+  if (isHighDemand) return 1.03;           // 3% premium for other cities in high-demand regions
+  if (isModerateRegion) return 1.0;        // No adjustment for moderate regions
+  
+  return 0.97;                             // 3% reduction for low-demand regions
 };
 
-// Calculate market demand score
+// Calculate market demand score with current market trends
 const calculateMarketDemand = (make: string, model: string, fuelType: string): number => {
-  // High demand car segments (updated to current market trends)
-  const highDemandMakes = ['maruti', 'hyundai', 'tata', 'mahindra', 'kia'];
-  const highDemandModels = ['swift', 'baleno', 'creta', 'venue', 'nexon', 'brezza', 'seltos', 'xuv700', 'thar', 'punch'];
-  const moderateDemandModels = ['city', 'verna', 'dzire', 'i20', 'kushaq', 'virtus', 'harrier', 'safari'];
+  const makeLower = make.toLowerCase();
+  const modelLower = model.toLowerCase();
+  const fuelLower = fuelType.toLowerCase();
   
-  // Fuel type demand (updated to current market trends)
-  const fuelFactor = fuelType.toLowerCase() === 'petrol' ? 1.03 : 
-                     fuelType.toLowerCase() === 'diesel' ? 0.97 : 
-                     fuelType.toLowerCase().includes('hybrid') ? 1.05 : 
-                     fuelType.toLowerCase().includes('electric') ? 1.04 : 1.0;
+  // Updated high demand segments based on current market
+  const highDemandMakes = ['maruti', 'hyundai', 'tata', 'mahindra', 'kia'];
+  const highDemandModels = ['swift', 'baleno', 'creta', 'venue', 'nexon', 'brezza', 'seltos', 'xuv700', 'thar', 'punch', 'sonet'];
+  const moderateDemandModels = ['city', 'verna', 'dzire', 'i20', 'kushaq', 'virtus', 'harrier', 'safari', 'magnite', 'kiger'];
+  
+  // Fuel type demand adjustments based on current market
+  let fuelFactor = 1.0;
+  if (fuelLower === 'petrol') fuelFactor = 1.04;
+  else if (fuelLower === 'diesel') fuelFactor = 0.96;
+  else if (fuelLower.includes('hybrid')) fuelFactor = 1.06;
+  else if (fuelLower.includes('electric')) fuelFactor = 1.05;
+  else if (fuelLower.includes('cng')) fuelFactor = 1.08; // High demand for CNG in current market
   
   let demandFactor = 1.0;
   
-  if (highDemandMakes.includes(make.toLowerCase())) demandFactor += 0.04;
-  if (highDemandModels.includes(model.toLowerCase())) demandFactor += 0.06;
-  if (moderateDemandModels.includes(model.toLowerCase())) demandFactor += 0.03;
+  // Brand demand adjustment
+  if (highDemandMakes.includes(makeLower)) demandFactor += 0.05;
+  
+  // Model demand adjustment
+  if (highDemandModels.includes(modelLower)) demandFactor += 0.07;
+  else if (moderateDemandModels.includes(modelLower)) demandFactor += 0.04;
+  
+  // SUV/Crossover segment preference in current market
+  const suvModels = ['creta', 'venue', 'nexon', 'brezza', 'seltos', 'xuv700', 'thar', 'safari', 'harrier', 'scorpio', 'hector', 'fortuner'];
+  if (suvModels.some(suv => modelLower.includes(suv))) demandFactor += 0.02;
   
   return demandFactor * fuelFactor;
 };
 
-// Calculate confidence score for valuation
+// Calculate confidence score for valuation with more factors
 const calculateConfidenceScore = (params: ValuationParams, baseValueExists: boolean): number => {
   let score = 70; // Base score
   
   // Factors that increase confidence
-  if (baseValueExists) score += 10; // Known model in database
+  if (baseValueExists) score += 15; // Known model in database
   if (params.serviceRecords) score += 5;
-  if (params.condition === 'excellent' || params.condition === 'good') score += 5;
+  if (params.condition === 'excellent' || params.condition === 'good') score += 6;
   if (params.ownerNumber === 1) score += 5;
   if (!params.accidentHistory) score += 5;
-  if (params.hasInsurance) score += 3; // New factor
+  if (!params.hasMechanicalIssues) score += 4;
+  if (!params.hasDents && !params.hasPaintWork) score += 3;
+  if (params.hasInsurance) score += 4; // Insurance factor
+  if (!params.challanPending) score += 2;
   
   // Factors that decrease confidence
-  if (params.hasMechanicalIssues) score -= 5;
-  if (params.hasDents || params.hasPaintWork) score -= 3;
-  if (params.challanPending) score -= 2;
+  if (params.kilometers > 100000) score -= 5; // High mileage reduces confidence
+  if (params.hasMechanicalIssues) score -= 6;
+  if (params.accidentHistory) score -= 7;
+  if (params.hasDents || params.hasPaintWork) score -= 4;
+  if (params.challanPending) score -= 3;
+  if (params.ownerNumber > 2) score -= 4;
   
   return Math.min(Math.max(score, 60), 95); // Score between 60-95%
 };
 
-// Generate comparable vehicles with more realistic data
+// Generate comparable vehicles with realistic market data
 const generateComparables = (make: string, model: string, estimatedValue: number): Array<{description: string, price: number, difference: string}> => {
-  // Generate realistic comparable vehicles based on industry data
-  const variance = 0.15; // 15% variance (industry standard)
+  // Create more realistic comparable vehicles with tighter price ranges
+  const makeLower = make.toLowerCase();
+  const modelLower = model.toLowerCase();
   
-  return [
+  // Check if it's a premium brand for different comparable logic
+  const premiumMakes = ['mercedes', 'bmw', 'audi', 'lexus', 'jaguar', 'land-rover', 'porsche', 'volvo'];
+  const isPremium = premiumMakes.includes(makeLower);
+  
+  // Determine if it's an SUV for segment-based comparables
+  const suvModels = ['creta', 'venue', 'nexon', 'brezza', 'seltos', 'xuv700', 'thar', 'safari', 'harrier', 'scorpio', 'hector', 'fortuner'];
+  const isSUV = suvModels.some(suv => modelLower.includes(suv));
+  
+  const comparables = [
     {
       description: `${make} ${model} (similar age, lower kms)`,
-      price: Math.round(estimatedValue * (1 + (Math.random() * 0.08))),
-      difference: "Slightly higher"
-    },
-    {
-      description: `${make} ${model} (similar age, higher kms)`,
-      price: Math.round(estimatedValue * (1 - (Math.random() * 0.06))),
-      difference: "Slightly lower"
-    },
-    {
-      description: `${make} ${model} (newer model)`,
-      price: Math.round(estimatedValue * (1 + variance)),
+      price: Math.round(estimatedValue * (1 + (Math.random() * 0.06 + 0.03))),
       difference: "Higher"
     },
     {
-      description: `${make} ${model} (older model)`,
-      price: Math.round(estimatedValue * (1 - (variance * 0.7))),
+      description: `${make} ${model} (similar age, higher kms)`,
+      price: Math.round(estimatedValue * (1 - (Math.random() * 0.05 + 0.02))),
       difference: "Lower"
-    },
-    {
-      description: `${make} ${model} (certified pre-owned)`,
-      price: Math.round(estimatedValue * (1 + (Math.random() * 0.12))),
-      difference: "Premium"
     }
   ];
+  
+  // Add certified pre-owned comparable
+  comparables.push({
+    description: `${make} ${model} (certified pre-owned)`,
+    price: Math.round(estimatedValue * (1 + (Math.random() * 0.06 + 0.06))),
+    difference: "Premium"
+  });
+  
+  // Add model year variations
+  comparables.push({
+    description: `${make} ${model} (newer model)`,
+    price: Math.round(estimatedValue * (1 + (Math.random() * 0.08 + 0.12))),
+    difference: "Higher"
+  });
+  
+  comparables.push({
+    description: `${make} ${model} (older model)`,
+    price: Math.round(estimatedValue * (1 - (Math.random() * 0.07 + 0.09))),
+    difference: "Lower"
+  });
+  
+  return comparables;
 };
 
 // Calculate the cross-state registration adjustment
 const calculateCrossStateAdjustment = (registrationPrefix: string, currentState: string): number => {
-  // If registration is from different state than current location, apply small penalty
+  const regPrefix = registrationPrefix.toUpperCase();
+  const stateLower = currentState.toLowerCase();
+  
+  // If registration is from different state than current location, apply penalty
   const stateMatchesRegistration = 
-    (registrationPrefix === 'DL' && currentState === 'delhi') ||
-    (registrationPrefix === 'HR' && currentState === 'haryana') ||
-    (registrationPrefix === 'PB' && currentState === 'punjab') ||
-    (registrationPrefix === 'UP' && currentState === 'up') ||
-    (registrationPrefix === 'RJ' && currentState === 'rajasthan') ||
-    (registrationPrefix === 'MH' && currentState === 'maharashtra') ||
-    (registrationPrefix === 'KA' && currentState === 'karnataka') ||
-    (registrationPrefix === 'TN' && currentState === 'tamil-nadu') ||
-    (registrationPrefix === 'TS' && currentState === 'telangana') ||
-    (registrationPrefix === 'KL' && currentState === 'kerala') ||
-    (registrationPrefix === 'GJ' && currentState === 'gujarat') ||
-    (registrationPrefix === 'MP' && currentState === 'mp') ||
-    (registrationPrefix === 'WB' && currentState === 'wb') ||
-    (registrationPrefix === 'AP' && currentState === 'ap');
+    (regPrefix === 'DL' && stateLower.includes('delhi')) ||
+    (regPrefix === 'HR' && stateLower.includes('haryana')) ||
+    (regPrefix === 'PB' && stateLower.includes('punjab')) ||
+    (regPrefix === 'UP' && stateLower.includes('uttar')) ||
+    (regPrefix === 'RJ' && stateLower.includes('rajasthan')) ||
+    (regPrefix === 'MH' && stateLower.includes('maharashtra')) ||
+    (regPrefix === 'KA' && stateLower.includes('karnataka')) ||
+    (regPrefix === 'TN' && stateLower.includes('tamil')) ||
+    (regPrefix === 'TS' && stateLower.includes('telangana')) ||
+    (regPrefix === 'KL' && stateLower.includes('kerala')) ||
+    (regPrefix === 'GJ' && stateLower.includes('gujarat')) ||
+    (regPrefix === 'MP' && stateLower.includes('madhya')) ||
+    (regPrefix === 'WB' && stateLower.includes('bengal')) ||
+    (regPrefix === 'AP' && stateLower.includes('andhra'));
 
-  return stateMatchesRegistration ? 1.0 : 0.96;  // 4% penalty for out-of-state registration (industry standard)
+  return stateMatchesRegistration ? 1.0 : 0.955;  // 4.5% penalty for out-of-state registration
 };
 
-// Calculate insurance value estimate
-const calculateInsuranceEstimate = (value: number): {min: number, max: number} => {
-  // Industry standard insurance rate is 3-4.5% of car value for comprehensive coverage
+// Calculate insurance value estimate with more precision
+const calculateInsuranceEstimate = (value: number, fuelType: string, vehicleAge: number): {min: number, max: number} => {
+  const fuelFactor = 
+    fuelType.toLowerCase().includes('diesel') ? 1.1 :
+    fuelType.toLowerCase().includes('cng') ? 1.15 :
+    fuelType.toLowerCase().includes('electric') ? 0.95 : 1.0;
+  
+  // Age-based insurance rates (older cars have lower coverage costs)
+  const ageFactor = vehicleAge <= 2 ? 1.0 :
+                    vehicleAge <= 5 ? 0.9 :
+                    vehicleAge <= 8 ? 0.85 : 0.8;
+  
+  // Industry standard insurance rate varies by vehicle age and type
+  const basePctMin = 0.025 * ageFactor;
+  const basePctMax = 0.04 * ageFactor;
+  
   return {
-    min: Math.round(value * 0.03), // 3% minimum
-    max: Math.round(value * 0.045) // 4.5% maximum
+    min: Math.round(value * basePctMin * fuelFactor),
+    max: Math.round(value * basePctMax * fuelFactor)
   };
 };
 
 export const calculateValuation = (params: ValuationParams): ValuationResult => {
   // Get base value
-  const carKey = `${params.make}-${params.model}`;
+  const carKey = `${params.make.toLowerCase()}-${params.model.toLowerCase()}`;
   const isLux = isLuxuryCar(params.make);
   let baseValue = baseValues[carKey] || getDefaultBaseValue(isLux);
   const baseValueExists = carKey in baseValues;
@@ -394,8 +502,8 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
   const confidenceScore = calculateConfidenceScore(params, baseValueExists);
   
   // Calculate market demand category
-  const marketDemand = marketDemandAdjustment > 1.04 ? "High" : 
-                       marketDemandAdjustment >= 0.97 ? "Average" : "Below Average";
+  const marketDemand = marketDemandAdjustment > 1.05 ? "High" : 
+                       marketDemandAdjustment >= 0.98 ? "Average" : "Below Average";
   
   // Create value range (more precise for high confidence, wider for low confidence)
   const rangeVariance = (100 - confidenceScore) / 100 * 0.07 + 0.03; // Between 3-10% based on confidence
@@ -406,7 +514,7 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
   const comparables = generateComparables(params.make, params.model, estimatedValue);
   
   // Calculate insurance estimate
-  const insuranceEstimate = calculateInsuranceEstimate(estimatedValue);
+  const insuranceEstimate = calculateInsuranceEstimate(estimatedValue, params.fuelType, age);
   
   return {
     estimatedValue: Math.round(estimatedValue),

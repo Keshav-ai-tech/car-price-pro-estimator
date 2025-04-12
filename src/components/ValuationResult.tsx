@@ -299,7 +299,7 @@ const ValuationResult = ({
             )}
           </div>
 
-          {/* Insurance Estimate Section - New Addition */}
+          {/* Insurance Estimate Section */}
           <div className="mt-6 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border border-green-100">
             <h4 className="flex items-center font-semibold text-gray-700">
               <Shield className="h-5 w-5 text-green-500 mr-2" />
