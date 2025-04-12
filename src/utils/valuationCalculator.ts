@@ -1,4 +1,3 @@
-
 // Car valuation calculator
 
 export type VehicleCondition = 'excellent' | 'good' | 'fair' | 'poor';
@@ -23,7 +22,8 @@ interface ValuationParams {
   registrationState: string;
   registrationCity: string;
   challanPending: boolean;
-  hasInsurance?: boolean; // New parameter for insurance
+  insuranceType?: string; // Added insuranceType property
+  hasInsurance?: boolean;
 }
 
 interface ValuationResult {
@@ -479,7 +479,7 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
     hasPaintWork: params.hasPaintWork,
     hasDents: params.hasDents,
     challanPending: params.challanPending,
-    hasInsurance: params.hasInsurance
+    hasInsurance: params.insuranceType !== 'none' && params.insuranceType !== ''
   }, isLux);
   const historyImpact = (historyAdjustment - 1) * estimatedValue;
   estimatedValue *= historyAdjustment;

@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -230,12 +229,12 @@ const CarValuationForm = () => {
         accidentHistory,
         serviceRecords,
         hasMechanicalIssues: mechanicalIssues,
-        hasPaintWork: paintWork,
-        hasDents: dents,
+        paintWork: paintWork,
+        dents: dents,
         registrationState,
         registrationCity,
         challanPending,
-        insuranceType
+        insuranceType // Now correctly passed as part of the interface
       });
       
       setValuationResult(result);
