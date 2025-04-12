@@ -16,9 +16,12 @@ import {
   Car,
   AlertTriangle,
   ExternalLink,
-  Shield
+  Shield,
+  Download,
+  FilePdf
 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import jsPDF from "jspdf";
 
 interface ValuationResultProps {
   make: string;
@@ -34,6 +37,7 @@ interface ValuationResultProps {
   depreciationPercentage?: number;
   confidenceScore?: number;
   marketDemand?: string;
+  insuranceType?: string;
   valuationBreakdown?: {
     baseValue: number;
     ageImpact: number;
@@ -93,6 +97,7 @@ const ValuationResult = ({
   depreciationPercentage,
   confidenceScore = 85,
   marketDemand = "Average",
+  insuranceType,
   valuationBreakdown,
   comparables,
   resetForm,
@@ -117,6 +122,149 @@ const ValuationResult = ({
 
   // WhatsApp consultation link
   const whatsappLink = "https://wa.me/919888124226";
+
+  // Function to generate and download PDF report
+  const downloadPdfReport = () => {
+    // Create a new PDF document
+    const pdf = new jsPDF();
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    let yPosition = 20;
+    const lineHeight = 8;
+    
+    // Add logo or header
+    pdf.setFillColor(0, 64, 128);
+    pdf.rect(0, 0, pageWidth, 15, 'F');
+    pdf.setTextColor(255, 255, 255);
+    pdf.setFontSize(12);
+    pdf.text("CAR PRICE PRO - OFFICIAL VALUATION REPORT", pageWidth / 2, 10, { align: "center" });
+    
+    // Add car information
+    pdf.setTextColor(0, 0, 0);
+    pdf.setFontSize(18);
+    yPosition += 10;
+    pdf.text(`${year} ${make} ${model} Valuation Report`, pageWidth / 2, yPosition, { align: "center" });
+    
+    // Add valuation details
+    pdf.setFontSize(12);
+    yPosition += 15;
+    pdf.text(`Generated on: ${new Date().toLocaleDateString()}`, 20, yPosition);
+    yPosition += lineHeight;
+    pdf.text(`Confidence Score: ${confidenceScore}% (${getConfidenceText(confidenceScore)})`, 20, yPosition);
+    
+    // Add estimated market value
+    yPosition += 15;
+    pdf.setFontSize(14);
+    pdf.text("Estimated Market Value:", 20, yPosition);
+    yPosition += 10;
+    pdf.setFontSize(20);
+    const formattedValue = new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0,
+    }).format(estimatedValue);
+    pdf.text(formattedValue, pageWidth / 2, yPosition, { align: "center" });
+    
+    yPosition += 10;
+    pdf.setFontSize(12);
+    const valueRangeText = `Value Range: ${new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0,
+    }).format(valueRange.min)} - ${new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0,
+    }).format(valueRange.max)}`;
+    pdf.text(valueRangeText, pageWidth / 2, yPosition, { align: "center" });
+    
+    // Market demand
+    yPosition += 10;
+    pdf.text(`Market Demand: ${marketDemand}`, pageWidth / 2, yPosition, { align: "center" });
+    
+    // Add valuation breakdown
+    yPosition += 20;
+    pdf.setFontSize(16);
+    pdf.text("Valuation Breakdown", 20, yPosition);
+    
+    if (valuationBreakdown) {
+      yPosition += 10;
+      pdf.setFontSize(12);
+      pdf.text("Base Value:", 20, yPosition);
+      pdf.text(formatCurrency(valuationBreakdown.baseValue), 120, yPosition);
+      
+      yPosition += lineHeight;
+      pdf.text("Age Impact:", 20, yPosition);
+      pdf.text(formatCurrency(valuationBreakdown.ageImpact), 120, yPosition);
+      
+      yPosition += lineHeight;
+      pdf.text("Kilometers Impact:", 20, yPosition);
+      pdf.text(formatCurrency(valuationBreakdown.kilometersImpact), 120, yPosition);
+      
+      yPosition += lineHeight;
+      pdf.text("Condition Impact:", 20, yPosition);
+      pdf.text(formatCurrency(valuationBreakdown.conditionImpact), 120, yPosition);
+      
+      yPosition += lineHeight;
+      pdf.text("History Impact:", 20, yPosition);
+      pdf.text(formatCurrency(valuationBreakdown.historyImpact), 120, yPosition);
+      
+      yPosition += lineHeight;
+      pdf.text("Market Demand Impact:", 20, yPosition);
+      pdf.text(formatCurrency(valuationBreakdown.marketDemandImpact), 120, yPosition);
+      
+      yPosition += lineHeight;
+      pdf.text("Location Impact:", 20, yPosition);
+      pdf.text(formatCurrency(valuationBreakdown.locationImpact), 120, yPosition);
+    }
+    
+    // Add depreciation stats
+    if (originalValue && depreciation && depreciationPercentage) {
+      yPosition += 20;
+      pdf.setFontSize(16);
+      pdf.text("Depreciation Information", 20, yPosition);
+      
+      yPosition += 10;
+      pdf.setFontSize(12);
+      pdf.text("Original Value (New):", 20, yPosition);
+      pdf.text(formatCurrency(originalValue), 120, yPosition);
+      
+      yPosition += lineHeight;
+      pdf.text("Total Depreciation:", 20, yPosition);
+      pdf.text(formatCurrency(depreciation), 120, yPosition);
+      
+      yPosition += lineHeight;
+      pdf.text("Depreciation Percentage:", 20, yPosition);
+      pdf.text(`${depreciationPercentage.toFixed(1)}%`, 120, yPosition);
+    }
+    
+    // Add insurance information
+    yPosition += 20;
+    pdf.setFontSize(16);
+    pdf.text("Insurance Estimate", 20, yPosition);
+    
+    yPosition += 10;
+    pdf.setFontSize(12);
+    pdf.text("Estimated Annual Premium:", 20, yPosition);
+    pdf.text(`${formatCurrency(Math.round(estimatedValue * 0.03))} - ${formatCurrency(Math.round(estimatedValue * 0.045))}`, 120, yPosition);
+    
+    if (insuranceType) {
+      yPosition += lineHeight;
+      pdf.text("Insurance Type:", 20, yPosition);
+      pdf.text(insuranceType, 120, yPosition);
+    }
+    
+    // Add footer with contact info
+    yPosition = pdf.internal.pageSize.getHeight() - 30;
+    pdf.setFontSize(10);
+    pdf.text("Car Price Pro - South City, Ludhiana, Punjab, India", pageWidth / 2, yPosition, { align: "center" });
+    yPosition += 5;
+    pdf.text("Phone: +91 9888124226 | Email: info.carpricepro555@gmail.com", pageWidth / 2, yPosition, { align: "center" });
+    yPosition += 5;
+    pdf.text("This report is generated based on market data and industry standards.", pageWidth / 2, yPosition, { align: "center" });
+    
+    // Download the PDF
+    pdf.save(`${make}_${model}_${year}_valuation_report.pdf`);
+  };
 
   return (
     <div className="my-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -311,6 +459,7 @@ const ValuationResult = ({
                 <p className="text-lg font-medium text-gray-800">
                   {formatCurrency(Math.round(estimatedValue * 0.03))} - {formatCurrency(Math.round(estimatedValue * 0.045))}
                 </p>
+                {insuranceType && <p className="text-sm text-gray-500">Insurance type: {insuranceType}</p>}
               </div>
               <Button variant="outline" size="sm" className="text-xs h-8">
                 Get Quote
@@ -364,7 +513,12 @@ const ValuationResult = ({
             New Valuation
           </Button>
           <div className="flex gap-3">
-            <Button variant="outline" className="border-carprimary text-carprimary">
+            <Button 
+              variant="outline" 
+              className="border-carprimary text-carprimary"
+              onClick={downloadPdfReport}
+            >
+              <FilePdf className="mr-2 h-4 w-4" />
               Download Report
             </Button>
             <Button 

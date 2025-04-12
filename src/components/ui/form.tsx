@@ -1,3 +1,4 @@
+
 import * as React from "react"
 import * as LabelPrimitive from "@radix-ui/react-label"
 import { Slot } from "@radix-ui/react-slot"
@@ -12,6 +13,7 @@ import {
 
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
+import { Checkbox } from "@/components/ui/checkbox"
 
 const Form = FormProvider
 
@@ -164,6 +166,44 @@ const FormMessage = React.forwardRef<
 })
 FormMessage.displayName = "FormMessage"
 
+const FormCheckboxField = <
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
+>({
+  name,
+  control,
+  label,
+  description,
+  className,
+}: {
+  name: TName;
+  control: any;
+  label?: string;
+  description?: string;
+  className?: string;
+}) => {
+  return (
+    <FormField
+      control={control}
+      name={name}
+      render={({ field }) => (
+        <FormItem className={cn("flex flex-row items-start space-x-3 space-y-0", className)}>
+          <FormControl>
+            <Checkbox
+              checked={field.value}
+              onCheckedChange={field.onChange}
+            />
+          </FormControl>
+          <div className="space-y-1 leading-none">
+            {label && <FormLabel>{label}</FormLabel>}
+            {description && <FormDescription>{description}</FormDescription>}
+          </div>
+        </FormItem>
+      )}
+    />
+  )
+}
+
 export {
   useFormField,
   Form,
@@ -173,4 +213,5 @@ export {
   FormDescription,
   FormMessage,
   FormField,
+  FormCheckboxField,
 }

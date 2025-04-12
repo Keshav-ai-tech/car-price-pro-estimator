@@ -27,6 +27,12 @@ import { calculateValuation, VehicleCondition } from "@/utils/valuationCalculato
 
 const currentYear = new Date().getFullYear();
 const years = Array.from({ length: 25 }, (_, i) => currentYear - i);
+const insuranceTypes = [
+  { id: "comprehensive", name: "Comprehensive Insurance" },
+  { id: "third-party", name: "Third-Party Insurance" },
+  { id: "zero-dep", name: "Zero Depreciation Insurance" },
+  { id: "none", name: "No Insurance" }
+];
 
 const CarValuationForm = () => {
   const { toast } = useToast();
@@ -61,6 +67,7 @@ const CarValuationForm = () => {
   const [registrationCity, setRegistrationCity] = useState<string>("");
   const [registrationNumber, setRegistrationNumber] = useState<string>("");
   const [challanPending, setChallanPending] = useState<boolean>(false);
+  const [insuranceType, setInsuranceType] = useState<string>("");
   
   // Filtered options for selects
   const [modelOptions, setModelOptions] = useState<any[]>([]);
@@ -227,7 +234,8 @@ const CarValuationForm = () => {
         hasDents: dents,
         registrationState,
         registrationCity,
-        challanPending
+        challanPending,
+        insuranceType
       });
       
       setValuationResult(result);
@@ -270,6 +278,7 @@ const CarValuationForm = () => {
     setRegistrationCity("");
     setRegistrationNumber("");
     setChallanPending(false);
+    setInsuranceType("");
     
     // Reset valuation result and go back to step 1
     setValuationResult(null);
@@ -288,6 +297,11 @@ const CarValuationForm = () => {
         originalValue={valuationResult.originalValue}
         depreciation={valuationResult.depreciation}
         depreciationPercentage={valuationResult.depreciationPercentage}
+        confidenceScore={valuationResult.confidenceScore}
+        marketDemand={valuationResult.marketDemand}
+        insuranceType={insuranceType ? insuranceTypes.find(type => type.id === insuranceType)?.name : undefined}
+        valuationBreakdown={valuationResult.valuationBreakdown}
+        comparables={valuationResult.comparables}
         resetForm={resetForm}
       />
     );
@@ -730,6 +744,26 @@ const CarValuationForm = () => {
                     ) : (
                       <p className="text-xs text-gray-500">Format: State Code + District Number + Series + Vehicle Number (e.g., PB 91 AA 1234)</p>
                     )}
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="insuranceType">Insurance Type</Label>
+                    <Select
+                      value={insuranceType}
+                      onValueChange={setInsuranceType}
+                    >
+                      <SelectTrigger id="insuranceType">
+                        <SelectValue placeholder="Select Insurance Type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {insuranceTypes.map((type) => (
+                          <SelectItem key={type.id} value={type.id}>
+                            {type.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <p className="text-xs text-gray-500">Select your current insurance type</p>
                   </div>
                 </div>
                 
