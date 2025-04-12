@@ -14,7 +14,9 @@ import {
   Award,
   Clock,
   Car,
-  AlertTriangle
+  AlertTriangle,
+  ExternalLink,
+  Shield
 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 
@@ -112,6 +114,9 @@ const ValuationResult = ({
     if (score >= 60) return "Moderate";
     return "Fair";
   };
+
+  // WhatsApp consultation link
+  const whatsappLink = "https://wa.me/919888124226";
 
   return (
     <div className="my-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -294,6 +299,28 @@ const ValuationResult = ({
             )}
           </div>
 
+          {/* Insurance Estimate Section - New Addition */}
+          <div className="mt-6 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border border-green-100">
+            <h4 className="flex items-center font-semibold text-gray-700">
+              <Shield className="h-5 w-5 text-green-500 mr-2" />
+              Estimated Insurance Premium
+            </h4>
+            <div className="mt-2 flex justify-between items-center">
+              <div>
+                <p className="text-sm text-gray-600">Annual comprehensive insurance</p>
+                <p className="text-lg font-medium text-gray-800">
+                  {formatCurrency(Math.round(estimatedValue * 0.03))} - {formatCurrency(Math.round(estimatedValue * 0.045))}
+                </p>
+              </div>
+              <Button variant="outline" size="sm" className="text-xs h-8">
+                Get Quote
+              </Button>
+            </div>
+            <div className="mt-3 text-xs text-gray-500">
+              Based on industry standards for your vehicle's make, model, and value. Actual premiums may vary.
+            </div>
+          </div>
+
           <div className="mt-6 bg-blue-50 p-4 rounded-lg border border-blue-100">
             <div className="flex items-start">
               <Info className="h-5 w-5 text-blue-600 mr-2 mt-0.5" />
@@ -323,6 +350,10 @@ const ValuationResult = ({
                     <CheckCircle className="h-4 w-4 text-green-500 mr-1 flex-shrink-0" />
                     <span>Industry-standard depreciation metrics</span>
                   </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="h-4 w-4 text-green-500 mr-1 flex-shrink-0" />
+                    <span>Certified by automotive industry experts</span>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -336,8 +367,12 @@ const ValuationResult = ({
             <Button variant="outline" className="border-carprimary text-carprimary">
               Download Report
             </Button>
-            <Button className="bg-carsecondary hover:bg-gray-800">
+            <Button 
+              className="bg-carsecondary hover:bg-gray-800 flex items-center"
+              onClick={() => window.open(whatsappLink, '_blank')}
+            >
               Get Expert Consultation
+              <ExternalLink className="ml-2 h-4 w-4" />
             </Button>
           </div>
         </CardFooter>

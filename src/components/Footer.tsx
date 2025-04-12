@@ -74,10 +74,10 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4">Contact Us</h4>
             <address className="text-gray-300 not-italic">
-              <p>123 Valuation Street</p>
-              <p>New Delhi, India</p>
-              <p>Phone: +91 1234567890</p>
-              <p>Email: info@carpricepro.com</p>
+              <p>South City, Ludhiana</p>
+              <p>Punjab, India</p>
+              <p>Phone: +91 9888124226</p>
+              <p>Email: info.carpricepro555@gmail.com</p>
             </address>
           </div>
         </div>
