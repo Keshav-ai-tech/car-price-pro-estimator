@@ -1,9 +1,15 @@
 
-import React from "react";
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
 const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen);
+  };
+  
   return (
     <nav className="bg-carsecondary text-white">
       <div className="car-container">
@@ -20,19 +26,13 @@ const Navbar = () => {
                 Home
               </Link>
               <Link 
-                to="#how-it-works" 
-                className="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700"
-              >
-                How It Works
-              </Link>
-              <Link 
-                to="#about" 
+                to="/about" 
                 className="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700"
               >
                 About Us
               </Link>
               <Link 
-                to="#contact" 
+                to="/contact" 
                 className="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700"
               >
                 Contact
@@ -49,7 +49,8 @@ const Navbar = () => {
               type="button"
               className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none"
               aria-controls="mobile-menu"
-              aria-expanded="false"
+              aria-expanded={menuOpen}
+              onClick={toggleMenu}
             >
               <span className="sr-only">Open main menu</span>
               <svg
@@ -71,33 +72,34 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-      <div className="md:hidden" id="mobile-menu">
+      <div className={`md:hidden ${menuOpen ? 'block' : 'hidden'}`} id="mobile-menu">
         <div className="px-2 pt-2 pb-3 space-y-1">
           <Link
             to="/"
             className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-gray-700"
+            onClick={() => setMenuOpen(false)}
           >
             Home
           </Link>
           <Link
-            to="#how-it-works"
+            to="/about"
             className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-gray-700"
-          >
-            How It Works
-          </Link>
-          <Link
-            to="#about"
-            className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-gray-700"
+            onClick={() => setMenuOpen(false)}
           >
             About Us
           </Link>
           <Link
-            to="#contact"
+            to="/contact"
             className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-gray-700"
+            onClick={() => setMenuOpen(false)}
           >
             Contact
           </Link>
-          <Button variant="default" className="w-full mt-2 bg-carprimary hover:bg-blue-600">
+          <Button 
+            variant="default" 
+            className="w-full mt-2 bg-carprimary hover:bg-blue-600"
+            onClick={() => setMenuOpen(false)}
+          >
             Get Started
           </Button>
         </div>

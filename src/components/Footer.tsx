@@ -23,17 +23,12 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="#how-it-works" className="text-gray-300 hover:text-white">
-                  How It Works
-                </Link>
-              </li>
-              <li>
-                <Link to="#about" className="text-gray-300 hover:text-white">
+                <Link to="/about" className="text-gray-300 hover:text-white">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="#contact" className="text-gray-300 hover:text-white">
+                <Link to="/contact" className="text-gray-300 hover:text-white">
                   Contact
                 </Link>
               </li>
