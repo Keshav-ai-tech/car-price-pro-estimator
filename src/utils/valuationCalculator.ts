@@ -1,3 +1,4 @@
+
 // Car valuation calculator
 
 export type VehicleCondition = 'excellent' | 'good' | 'fair' | 'poor';
@@ -22,7 +23,7 @@ interface ValuationParams {
   registrationState: string;
   registrationCity: string;
   challanPending: boolean;
-  insuranceType?: string; // Added insuranceType property
+  insuranceType?: string;
   hasInsurance?: boolean;
 }
 
@@ -147,29 +148,35 @@ const isLuxuryCar = (make: string): boolean => {
 };
 
 // Calculate depreciation based on age using industry standards with more precision
+// Implementing a hybrid approach combining straight-line and accelerated depreciation
 const calculateAgeDepreciation = (year: number): number => {
   const currentYear = new Date().getFullYear();
   const age = currentYear - year;
   
-  // Enhanced industry-standard depreciation curve with more precision
-  if (age <= 1) return 0.18;  // 18% first year (updated industry standard)
-  if (age <= 3) return 0.18 + (0.13 * (age - 1));  // 13% per year after first year
-  if (age <= 5) return 0.44 + (0.08 * (age - 3));  // 8% per year after 3rd year
-  if (age <= 8) return 0.60 + (0.05 * (age - 5));  // 5% per year after 5th year
+  // Enhanced industry-standard depreciation curve based on real market data
+  // Using accelerated depreciation in early years, then stabilizing
+  if (age <= 1) return 0.22;  // 22% first year (industry standard)
+  if (age <= 2) return 0.35;  // 35% by end of 2nd year (faster early depreciation)
+  if (age <= 3) return 0.45;  // 45% by end of 3rd year
+  if (age <= 4) return 0.53;  // 53% by end of 4th year
+  if (age <= 5) return 0.60;  // 60% by end of 5th year
   
-  // After 8 years, 3% per year with diminishing returns
-  return Math.min(0.75 + (0.03 * (age - 8)), 0.85);  // Maximum 85% depreciation
+  // After 5 years, more gradual decrease (straight-line approach)
+  return Math.min(0.60 + (0.04 * (age - 5)), 0.85);  // Maximum 85% depreciation
 };
 
-// Calculate kilometer adjustment factor with more precision
+// Calculate kilometer adjustment factor with more precision based on expected mileage
 const calculateKmAdjustment = (kilometers: number, age: number, isLuxury: boolean): number => {
   // Average kilometers per year varies by car segment
   const averageKmPerYear = isLuxury ? 10000 : 15000;
   const expectedKm = averageKmPerYear * age;
   
+  // Per-kilometer penalty rates (more severe for luxury vehicles)
+  const perKmPenaltyRate = isLuxury ? 0.25 / 10000 : 0.18 / 10000;
+  
   if (kilometers <= expectedKm * 0.6) {
     // Well below average - premium for low kilometers
-    return 1.09; // 9% premium for very low mileage
+    return 1.10; // 10% premium for very low mileage
   } 
   else if (kilometers <= expectedKm * 0.8) {
     // Below average - moderate premium
@@ -179,16 +186,10 @@ const calculateKmAdjustment = (kilometers: number, age: number, isLuxury: boolea
     // Around average range
     return 1.0;
   } 
-  else if (kilometers <= expectedKm * 1.5) {
-    // Above average - moderate penalty
-    const excessPct = (kilometers - expectedKm) / expectedKm;
-    return Math.max(0.85, 1.0 - (excessPct * 0.2)); 
-  }
   else {
-    // Well above average - significant penalty
-    const excessPct = (kilometers - expectedKm) / expectedKm;
-    const adjustmentFactor = isLuxury ? 0.35 : 0.25; // Luxury cars are more sensitive to high mileage
-    return Math.max(0.70, 1.0 - (excessPct * adjustmentFactor));
+    // Above average - penalty proportional to excess kilometers
+    const excessKm = Math.max(0, kilometers - expectedKm);
+    return Math.max(0.70, 1.0 - (excessKm * perKmPenaltyRate));
   }
 };
 
@@ -207,14 +208,14 @@ const calculateOwnerAdjustment = (ownerNumber: number, age: number): number => {
 
 // Calculate condition adjustment factor with more precision
 const calculateConditionAdjustment = (condition: VehicleCondition, age: number): number => {
-  // Condition matters more for newer cars
+  // Condition impact varies by vehicle age (newer cars more sensitive to condition)
   const ageFactor = Math.max(0.65, 1.0 - (age * 0.05));
   
   switch (condition) {
-    case 'excellent': return 1.0 + (0.12 * ageFactor);  // Up to 12% premium
+    case 'excellent': return 1.0 + (0.15 * ageFactor);  // Up to 15% premium (increased from 12%)
     case 'good': return 1.0 + (0.03 * ageFactor);       // Up to 3% premium
-    case 'fair': return 1.0 - (0.15 * ageFactor);       // Up to 15% reduction
-    case 'poor': return 1.0 - (0.30 * ageFactor);       // Up to 30% reduction
+    case 'fair': return 1.0 - (0.18 * ageFactor);       // Up to 18% reduction (increased from 15%)
+    case 'poor': return 1.0 - (0.35 * ageFactor);       // Up to 35% reduction (increased from 30%)
     default: return 1.0;
   }
 };
@@ -232,17 +233,17 @@ const calculateHistoryAdjustment = (params: {
   let factor = 1.0;
   
   // Luxury cars are more sensitive to history issues
-  const luxuryFactor = isLuxury ? 1.4 : 1.0;
+  const luxuryFactor = isLuxury ? 1.5 : 1.0; // Increased from 1.4
   
-  if (params.accidentHistory) factor -= 0.18 * luxuryFactor;  // Up to 25.2% reduction for accident
-  if (params.serviceRecords) factor += 0.10;                  // 10% premium for service records
-  if (params.hasMechanicalIssues) factor -= 0.16 * luxuryFactor; // Up to 22.4% reduction
-  if (params.hasPaintWork) factor -= 0.09 * luxuryFactor;     // Up to 12.6% reduction
-  if (params.hasDents) factor -= 0.07 * luxuryFactor;         // Up to 9.8% reduction
+  if (params.accidentHistory) factor -= 0.20 * luxuryFactor;  // Increased penalty for accidents
+  if (params.serviceRecords) factor += 0.12;                  // Increased premium for service records
+  if (params.hasMechanicalIssues) factor -= 0.18 * luxuryFactor; // Increased penalty for mechanical issues
+  if (params.hasPaintWork) factor -= 0.10 * luxuryFactor;     // Increased penalty for paint work
+  if (params.hasDents) factor -= 0.08 * luxuryFactor;         // Increased penalty for dents
   if (params.challanPending) factor -= 0.045;                 // 4.5% reduction for pending challans
   if (params.hasInsurance) factor += 0.035;                   // 3.5% premium for having insurance
 
-  return Math.max(factor, 0.55);  // Minimum factor is 0.55 (45% max reduction)
+  return Math.max(factor, 0.50);  // Maximum 50% reduction (increased from 45%)
 };
 
 // Calculate registration location adjustment with more detailed categories
@@ -292,22 +293,22 @@ const calculateMarketDemand = (make: string, model: string, fuelType: string): n
   let fuelFactor = 1.0;
   if (fuelLower === 'petrol') fuelFactor = 1.04;
   else if (fuelLower === 'diesel') fuelFactor = 0.96;
-  else if (fuelLower.includes('hybrid')) fuelFactor = 1.06;
-  else if (fuelLower.includes('electric')) fuelFactor = 1.05;
-  else if (fuelLower.includes('cng')) fuelFactor = 1.08; // High demand for CNG in current market
+  else if (fuelLower.includes('hybrid')) fuelFactor = 1.08;  // Increased from 1.06
+  else if (fuelLower.includes('electric')) fuelFactor = 1.07;  // Increased from 1.05
+  else if (fuelLower.includes('cng')) fuelFactor = 1.10; // Increased from 1.08
   
   let demandFactor = 1.0;
   
   // Brand demand adjustment
-  if (highDemandMakes.includes(makeLower)) demandFactor += 0.05;
+  if (highDemandMakes.includes(makeLower)) demandFactor += 0.06;  // Increased from 0.05
   
   // Model demand adjustment
-  if (highDemandModels.includes(modelLower)) demandFactor += 0.07;
+  if (highDemandModels.includes(modelLower)) demandFactor += 0.08;  // Increased from 0.07
   else if (moderateDemandModels.includes(modelLower)) demandFactor += 0.04;
   
   // SUV/Crossover segment preference in current market
   const suvModels = ['creta', 'venue', 'nexon', 'brezza', 'seltos', 'xuv700', 'thar', 'safari', 'harrier', 'scorpio', 'hector', 'fortuner'];
-  if (suvModels.some(suv => modelLower.includes(suv))) demandFactor += 0.02;
+  if (suvModels.some(suv => modelLower.includes(suv))) demandFactor += 0.03;  // Increased from 0.02
   
   return demandFactor * fuelFactor;
 };
@@ -449,15 +450,15 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
   // Original value with luxury adjustment if needed
   const originalValue = baseValue * 100000;  // Convert lakhs to rupees
   
-  // Apply depreciation
+  // Apply depreciation - using enhanced model
   const depreciationRate = calculateAgeDepreciation(params.year);
   const depreciationAmount = originalValue * depreciationRate;
   
-  // Calculate value after depreciation
+  // Calculate value after depreciation (base for further adjustments)
   let estimatedValue = originalValue - depreciationAmount;
   const ageImpact = -depreciationAmount;
   
-  // Apply kilometer adjustment
+  // Apply kilometer adjustment with more precision (based on excess km penalty)
   const kmAdjustment = calculateKmAdjustment(params.kilometers, age, isLux);
   const kilometersImpact = (kmAdjustment - 1) * estimatedValue;
   estimatedValue *= kmAdjustment;
@@ -466,12 +467,12 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
   const ownerAdjustment = calculateOwnerAdjustment(params.ownerNumber, age);
   estimatedValue *= ownerAdjustment;
   
-  // Apply condition adjustment
+  // Apply condition adjustment - stronger impact as per formula
   const conditionAdjustment = calculateConditionAdjustment(params.condition, age);
   const conditionImpact = (conditionAdjustment - 1) * estimatedValue;
   estimatedValue *= conditionAdjustment;
   
-  // Apply history adjustments
+  // Apply history adjustments - stronger impact for issues
   const historyAdjustment = calculateHistoryAdjustment({
     accidentHistory: params.accidentHistory,
     serviceRecords: params.serviceRecords,
@@ -489,7 +490,7 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
   const locationImpact = (locationAdjustment - 1) * estimatedValue;
   estimatedValue *= locationAdjustment;
   
-  // Apply market demand adjustment
+  // Apply market demand adjustment (brand popularity, model demand)
   const marketDemandAdjustment = calculateMarketDemand(params.make, params.model, params.fuelType);
   const marketDemandImpact = (marketDemandAdjustment - 1) * estimatedValue;
   estimatedValue *= marketDemandAdjustment;
