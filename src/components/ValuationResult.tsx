@@ -16,7 +16,7 @@ import { format, addDays } from "date-fns";
 import { useToast } from "@/components/ui/use-toast";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
-import { download, filePdf, fileImage } from "lucide-react";
+import { Download, FilePdf, FileImage } from "lucide-react";
 
 interface ValuationResultProps {
   make: string;
@@ -304,9 +304,77 @@ const ValuationResult = ({
               </div>
             )}
             
-            {/* ... keep existing code (valuation breakdown section) */}
+            {valuationBreakdown && (
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <h3 className="text-lg font-semibold text-carsecondary mb-2">Valuation Breakdown</h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between">
+                    <span>Base Value:</span>
+                    <span>{formatCurrency(valuationBreakdown.baseValue)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Age Impact:</span>
+                    <span className={valuationBreakdown.ageImpact >= 0 ? "text-green-500" : "text-red-500"}>
+                      {formatCurrency(valuationBreakdown.ageImpact)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Kilometers Impact:</span>
+                    <span className={valuationBreakdown.kilometersImpact >= 0 ? "text-green-500" : "text-red-500"}>
+                      {formatCurrency(valuationBreakdown.kilometersImpact)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Condition Impact:</span>
+                    <span className={valuationBreakdown.conditionImpact >= 0 ? "text-green-500" : "text-red-500"}>
+                      {formatCurrency(valuationBreakdown.conditionImpact)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>History Impact:</span>
+                    <span className={valuationBreakdown.historyImpact >= 0 ? "text-green-500" : "text-red-500"}>
+                      {formatCurrency(valuationBreakdown.historyImpact)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Market Demand Impact:</span>
+                    <span className={valuationBreakdown.marketDemandImpact >= 0 ? "text-green-500" : "text-red-500"}>
+                      {formatCurrency(valuationBreakdown.marketDemandImpact)}
+                    </span>
+                  </div>
+                   <div className="flex justify-between">
+                    <span>Location Impact:</span>
+                    <span className={valuationBreakdown.locationImpact >= 0 ? "text-green-500" : "text-red-500"}>
+                      {formatCurrency(valuationBreakdown.locationImpact)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
             
-            {/* ... keep existing code (comparables section) */}
+            {comparables && comparables.length > 0 && (
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <h3 className="text-lg font-semibold text-carsecondary mb-2">Comparable Listings</h3>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="w-[200px]">Description</TableHead>
+                      <TableHead>Price</TableHead>
+                      <TableHead>Difference</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {comparables.map((comparable, index) => (
+                      <TableRow key={index}>
+                        <TableCell className="font-medium">{comparable.description}</TableCell>
+                        <TableCell>{formatCurrency(comparable.price)}</TableCell>
+                        <TableCell>{comparable.difference}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            )}
             
             {insuranceType && (
               <div className="bg-gray-50 p-4 rounded-lg">
@@ -338,7 +406,7 @@ const ValuationResult = ({
                 onClick={handleDownloadPDF}
                 className="inline-flex items-center"
               >
-                <filePdf className="mr-2 h-4 w-4" />
+                <FilePdf className="mr-2 h-4 w-4" />
                 PDF
               </Button>
               <Button 
@@ -346,7 +414,7 @@ const ValuationResult = ({
                 onClick={handleDownloadImage}
                 className="inline-flex items-center"
               >
-                <fileImage className="mr-2 h-4 w-4" />
+                <FileImage className="mr-2 h-4 w-4" />
                 Image
               </Button>
             </div>
