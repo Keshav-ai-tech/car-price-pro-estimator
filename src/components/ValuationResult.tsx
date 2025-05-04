@@ -16,7 +16,7 @@ import { format, addDays } from "date-fns";
 import { useToast } from "@/components/ui/use-toast";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
-import { Download, FilePdf, FileImage } from "lucide-react";
+import { Download, FileText, FileImage } from "lucide-react";
 
 interface ValuationResultProps {
   make: string;
@@ -406,7 +406,7 @@ const ValuationResult = ({
                 onClick={handleDownloadPDF}
                 className="inline-flex items-center"
               >
-                <FilePdf className="mr-2 h-4 w-4" />
+                <FileText className="mr-2 h-4 w-4" />
                 PDF
               </Button>
               <Button 
