@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -281,6 +282,8 @@ const CarValuationForm = () => {
         valuationBreakdown={valuationResult.valuationBreakdown}
         comparables={valuationResult.comparables}
         resetForm={resetForm}
+        validUntil={valuationResult.validUntil}
+        cityFactorDescription={valuationResult.cityFactorDescription}
       />
     );
   }
@@ -311,7 +314,7 @@ const CarValuationForm = () => {
             <TabsContent value="step-1">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="make">Car Make <span className="text-red-500">*</span></Label>
+                  <Label htmlFor="make">Car Company <span className="text-red-500">*</span></Label>
                   <Select
                     value={selectedMake}
                     onValueChange={(value) => {
@@ -320,7 +323,7 @@ const CarValuationForm = () => {
                     }}
                   >
                     <SelectTrigger id="make" className={errors.make ? "border-red-500" : ""}>
-                      <SelectValue placeholder="Select Car Make" />
+                      <SelectValue placeholder="Select Car Company" />
                     </SelectTrigger>
                     <SelectContent>
                       {carMakes.map((make) => (

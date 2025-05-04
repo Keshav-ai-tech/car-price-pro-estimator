@@ -52,33 +52,13 @@ const AboutUs = () => {
           </div>
           
           <div className="bg-white p-6 rounded-lg shadow-md">
-            <h2 className="text-2xl font-semibold text-carprimary mb-4">Our Team</h2>
+            <h2 className="text-2xl font-semibold text-carprimary mb-4">Our Commitment</h2>
             <p className="text-gray-700 mb-6">
-              CarPricePro brings together experts from the automotive industry, data science, and customer service. 
-              Our diverse team is united by a passion for creating the most reliable car valuation service in India.
+              At CarPricePro, we are dedicated to providing the most accurate and reliable car valuations in India. Our team of experts continuously updates our valuation models to reflect the latest market trends, ensuring that you always receive the most current and precise valuation for your vehicle.
             </p>
-            <div className="grid md:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-3"></div>
-                <h3 className="font-medium">Rajiv Sharma</h3>
-                <p className="text-gray-600 text-sm">Founder & CEO</p>
-              </div>
-              <div className="text-center">
-                <div className="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-3"></div>
-                <h3 className="font-medium">Priya Patel</h3>
-                <p className="text-gray-600 text-sm">Head of Analytics</p>
-              </div>
-              <div className="text-center">
-                <div className="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-3"></div>
-                <h3 className="font-medium">Vikram Singh</h3>
-                <p className="text-gray-600 text-sm">Automotive Expert</p>
-              </div>
-              <div className="text-center">
-                <div className="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-3"></div>
-                <h3 className="font-medium">Ananya Reddy</h3>
-                <p className="text-gray-600 text-sm">Customer Relations</p>
-              </div>
-            </div>
+            <p className="text-gray-700">
+              We understand that buying or selling a car is a significant financial decision, and our goal is to provide you with the information you need to make confident choices. Whether you're looking to sell your current vehicle, buy a used car, or simply curious about your car's worth, CarPricePro is here to help with transparent, data-driven valuations you can trust.
+            </p>
           </div>
         </div>
       </main>
