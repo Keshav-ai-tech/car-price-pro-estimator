@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -51,6 +50,7 @@ const CarValuationForm = () => {
   const [ownerNumber, setOwnerNumber] = useState<number>(1);
   const [condition, setCondition] = useState<VehicleCondition>("good");
   const [usageType, setUsageType] = useState<string>("daily");
+  const [purchasePrice, setPurchasePrice] = useState<string>("");
   
   const [accidentHistory, setAccidentHistory] = useState<boolean>(false);
   const [serviceRecords, setServiceRecords] = useState<boolean>(false);
@@ -160,6 +160,9 @@ const CarValuationForm = () => {
       }
       if (!ownerNumber) newErrors.ownerNumber = "Please select number of owners";
       if (!condition) newErrors.condition = "Please select vehicle condition";
+      if (purchasePrice && (isNaN(Number(purchasePrice)) || Number(purchasePrice) < 0)) {
+        newErrors.purchasePrice = "Please enter a valid purchase price";
+      }
     } else if (currentStep === 3) {
       if (!registrationState) newErrors.registrationState = "Please select registration state";
       if (!registrationCity) newErrors.registrationCity = "Please select registration city";
@@ -249,6 +252,7 @@ const CarValuationForm = () => {
     setOwnerNumber(1);
     setCondition("good");
     setUsageType("daily");
+    setPurchasePrice("");
     setAccidentHistory(false);
     setServiceRecords(false);
     setMechanicalIssues(false);
@@ -284,6 +288,7 @@ const CarValuationForm = () => {
         resetForm={resetForm}
         validUntil={valuationResult.validUntil}
         cityFactorDescription={valuationResult.cityFactorDescription}
+        purchasePrice={purchasePrice ? Number(purchasePrice) : undefined}
       />
     );
   }
@@ -314,7 +319,7 @@ const CarValuationForm = () => {
             <TabsContent value="step-1">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="make">Car Company <span className="text-red-500">*</span></Label>
+                  <Label htmlFor="make">Car Make <span className="text-red-500">*</span></Label>
                   <Select
                     value={selectedMake}
                     onValueChange={(value) => {
@@ -323,7 +328,7 @@ const CarValuationForm = () => {
                     }}
                   >
                     <SelectTrigger id="make" className={errors.make ? "border-red-500" : ""}>
-                      <SelectValue placeholder="Select Car Company" />
+                      <SelectValue placeholder="Select Car Make" />
                     </SelectTrigger>
                     <SelectContent>
                       {carMakes.map((make) => (
@@ -520,6 +525,20 @@ const CarValuationForm = () => {
                       className={errors.kilometers ? "border-red-500" : ""}
                     />
                     {errors.kilometers && <p className="text-xs text-red-500">{errors.kilometers}</p>}
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="purchasePrice">Purchase Price (Optional)</Label>
+                    <Input
+                      id="purchasePrice"
+                      type="number"
+                      placeholder="e.g. 800000"
+                      value={purchasePrice}
+                      onChange={(e) => setPurchasePrice(e.target.value)}
+                      className={errors.purchasePrice ? "border-red-500" : ""}
+                    />
+                    {errors.purchasePrice && <p className="text-xs text-red-500">{errors.purchasePrice}</p>}
+                    <p className="text-xs text-gray-500">Enter the price at which you purchased the vehicle (in INR)</p>
                   </div>
                   
                   <div className="space-y-2">
