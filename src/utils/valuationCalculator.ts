@@ -25,6 +25,7 @@ interface ValuationParams {
   challanPending: boolean;
   insuranceType?: string;
   hasInsurance?: boolean;
+  purchasePrice?: number;
 }
 
 interface ValuationResult {
@@ -314,11 +315,12 @@ const calculateMarketDemand = (make: string, model: string, fuelType: string): n
 };
 
 // Calculate confidence score for valuation with more factors
-const calculateConfidenceScore = (params: ValuationParams, baseValueExists: boolean): number => {
+const calculateConfidenceScore = (params: ValuationParams, baseValueExists: boolean, hasPurchasePrice: boolean): number => {
   let score = 70; // Base score
   
   // Factors that increase confidence
-  if (baseValueExists) score += 15; // Known model in database
+  if (hasPurchasePrice) score += 20; // Having actual purchase price is the most reliable factor
+  else if (baseValueExists) score += 15; // Known model in database
   if (params.serviceRecords) score += 5;
   if (params.condition === 'excellent' || params.condition === 'good') score += 6;
   if (params.ownerNumber === 1) score += 5;
@@ -437,18 +439,28 @@ const calculateInsuranceEstimate = (value: number, fuelType: string, vehicleAge:
 };
 
 export const calculateValuation = (params: ValuationParams): ValuationResult => {
-  // Get base value
-  const carKey = `${params.make.toLowerCase()}-${params.model.toLowerCase()}`;
-  const isLux = isLuxuryCar(params.make);
-  let baseValue = baseValues[carKey] || getDefaultBaseValue(isLux);
-  const baseValueExists = carKey in baseValues;
-  
   // Calculate current year and age of the car
   const currentYear = new Date().getFullYear();
   const age = currentYear - params.year;
   
-  // Original value with luxury adjustment if needed
-  const originalValue = baseValue * 100000;  // Convert lakhs to rupees
+  // Use purchasePrice if provided, otherwise fall back to base values
+  let originalValue: number;
+  let baseValueExists = false;
+  
+  if (params.purchasePrice && params.purchasePrice > 0) {
+    // Use the actual purchase price as the starting point
+    originalValue = params.purchasePrice;
+    baseValueExists = true; // Set to true since we have real data
+  } else {
+    // Fall back to estimated base values
+    const carKey = `${params.make.toLowerCase()}-${params.model.toLowerCase()}`;
+    const isLux = isLuxuryCar(params.make);
+    const baseValue = baseValues[carKey] || getDefaultBaseValue(isLux);
+    baseValueExists = carKey in baseValues;
+    originalValue = baseValue * 100000;  // Convert lakhs to rupees
+  }
+  
+  const isLux = isLuxuryCar(params.make);
   
   // Apply depreciation - using enhanced model
   const depreciationRate = calculateAgeDepreciation(params.year);
@@ -500,7 +512,8 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
   estimatedValue *= calculateCrossStateAdjustment(regPrefix, params.registrationState);
   
   // Calculate confidence score
-  const confidenceScore = calculateConfidenceScore(params, baseValueExists);
+  const hasPurchasePrice = !!(params.purchasePrice && params.purchasePrice > 0);
+  const confidenceScore = calculateConfidenceScore(params, baseValueExists, hasPurchasePrice);
   
   // Calculate market demand category
   const marketDemand = marketDemandAdjustment > 1.05 ? "High" : 

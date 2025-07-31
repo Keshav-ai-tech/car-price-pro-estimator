@@ -160,7 +160,9 @@ const CarValuationForm = () => {
       }
       if (!ownerNumber) newErrors.ownerNumber = "Please select number of owners";
       if (!condition) newErrors.condition = "Please select vehicle condition";
-      if (purchasePrice && (isNaN(Number(purchasePrice)) || Number(purchasePrice) < 0)) {
+      if (!purchasePrice) {
+        newErrors.purchasePrice = "Please enter the purchase price";
+      } else if (isNaN(Number(purchasePrice)) || Number(purchasePrice) < 0) {
         newErrors.purchasePrice = "Please enter a valid purchase price";
       }
     } else if (currentStep === 3) {
@@ -220,7 +222,8 @@ const CarValuationForm = () => {
         registrationState,
         registrationCity,
         challanPending,
-        insuranceType
+        insuranceType,
+        purchasePrice: purchasePrice ? Number(purchasePrice) : undefined
       });
       
       setValuationResult(result);
@@ -528,7 +531,7 @@ const CarValuationForm = () => {
                   </div>
                   
                   <div className="space-y-2">
-                    <Label htmlFor="purchasePrice">Purchase Price (Optional)</Label>
+                    <Label htmlFor="purchasePrice">Purchase Price <span className="text-red-500">*</span></Label>
                     <Input
                       id="purchasePrice"
                       type="number"
