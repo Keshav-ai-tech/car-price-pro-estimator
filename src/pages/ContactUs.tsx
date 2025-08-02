@@ -5,11 +5,12 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/components/ui/use-toast";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { MapPin, Phone, Mail, Loader2 } from "lucide-react";
 
 const ContactUs = () => {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -25,33 +26,80 @@ const ContactUs = () => {
     }));
   };
   
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     // Basic validation
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       toast({
         title: "Missing information",
-        description: "Please fill in all required fields",
+        description: "Please fill in all required fields (Name, Email, and Message)",
         variant: "destructive"
       });
       return;
     }
-    
-    // Form submission would happen here in a real application
-    
-    toast({
-      title: "Message sent!",
-      description: "We'll get back to you as soon as possible.",
-    });
-    
-    // Reset form
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      message: "",
-    });
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      toast({
+        title: "Invalid email",
+        description: "Please enter a valid email address",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    // Phone validation (if provided)
+    if (formData.phone && formData.phone.trim()) {
+      const phoneRegex = /^[\+]?[0-9\s\-\(\)]+$/;
+      if (!phoneRegex.test(formData.phone)) {
+        toast({
+          title: "Invalid phone number",
+          description: "Please enter a valid phone number",
+          variant: "destructive"
+        });
+        return;
+      }
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('https://script.google.com/macros/s/AKfycbwI_LqStuc9h-xWGxYg39w0_9HNVhCxqE1UEQyfY8dT6hGJiAVw6jEgWKpF66y9bj-3iA/exec', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Message sent successfully!",
+          description: "Thank you for contacting us. We'll get back to you as soon as possible.",
+        });
+        
+        // Reset form
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          message: "",
+        });
+      } else {
+        throw new Error('Failed to submit form');
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
+      toast({
+        title: "Failed to send message",
+        description: "There was an error sending your message. Please try again later.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   
   return (
@@ -77,6 +125,8 @@ const ContactUs = () => {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="John Doe"
+                      required
+                      disabled={isSubmitting}
                     />
                   </div>
                   
@@ -91,6 +141,8 @@ const ContactUs = () => {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="john@example.com"
+                      required
+                      disabled={isSubmitting}
                     />
                   </div>
                   
@@ -104,6 +156,7 @@ const ContactUs = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="+91 98765 43210"
+                      disabled={isSubmitting}
                     />
                   </div>
                   
@@ -118,11 +171,24 @@ const ContactUs = () => {
                       onChange={handleChange}
                       placeholder="How can we help you?"
                       rows={5}
+                      required
+                      disabled={isSubmitting}
                     />
                   </div>
                   
-                  <Button type="submit" className="bg-carprimary hover:bg-blue-600">
-                    Submit Message
+                  <Button 
+                    type="submit" 
+                    className="bg-carprimary hover:bg-blue-600"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      "Submit Message"
+                    )}
                   </Button>
                 </form>
               </div>
@@ -164,16 +230,8 @@ const ContactUs = () => {
                 <h3 className="text-xl font-semibold text-carprimary mb-4">Business Hours</h3>
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Monday - Friday:</span>
-                    <span>9:00 AM - 6:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Saturday:</span>
-                    <span>10:00 AM - 4:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Sunday:</span>
-                    <span>Closed</span>
+                    <span className="text-gray-600">Monday - Sunday:</span>
+                    <span>10:00 AM - 6:00 PM</span>
                   </div>
                 </div>
               </div>
