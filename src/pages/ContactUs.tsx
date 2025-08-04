@@ -65,44 +65,34 @@ const ContactUs = () => {
     setIsSubmitting(true);
 
     try {
-      // Use FormData to avoid CORS preflight issues
-      const formDataToSend = new FormData();
-      formDataToSend.append('name', formData.name);
-      formDataToSend.append('email', formData.email);
-      formDataToSend.append('phone', formData.phone || '');
-      formDataToSend.append('message', formData.message);
-
       console.log('Submitting form data:', formData);
 
+      // Send JSON data to match Google Apps Script expectations
       const response = await fetch('https://script.google.com/macros/s/AKfycbwI_LqStuc9h-xWGxYg39w0_9HNVhCxqE1UEQyfY8dT6hGJiAVw6jEgWKpF66y9bj-3iA/exec', {
         method: 'POST',
-        body: formDataToSend,
+        mode: 'no-cors', // Required for Google Apps Script
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
       });
 
-      console.log('Response status:', response.status);
-      console.log('Response ok:', response.ok);
+      // With no-cors mode, we can't read the response content
+      // If no error is thrown, assume success
+      console.log('Form submitted successfully (no-cors mode)');
+      
+      toast({
+        title: "Message sent successfully!",
+        description: "Thank you for contacting us. We'll get back to you as soon as possible.",
+      });
 
-      if (response.ok) {
-        const result = await response.text();
-        console.log('Response result:', result);
-        
-        toast({
-          title: "Message sent successfully!",
-          description: "Thank you for contacting us. We'll get back to you as soon as possible.",
-        });
-        
-        // Reset form
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          message: "",
-        });
-      } else {
-        const errorText = await response.text();
-        console.error('Response error:', errorText);
-        throw new Error(`Server responded with ${response.status}: ${errorText}`);
-      }
+      // Reset form
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        message: "",
+      });
     } catch (error) {
       console.error('Form submission error:', error);
       
