@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -66,15 +65,27 @@ const ContactUs = () => {
     setIsSubmitting(true);
 
     try {
+      // Use FormData to avoid CORS preflight issues
+      const formDataToSend = new FormData();
+      formDataToSend.append('name', formData.name);
+      formDataToSend.append('email', formData.email);
+      formDataToSend.append('phone', formData.phone || '');
+      formDataToSend.append('message', formData.message);
+
+      console.log('Submitting form data:', formData);
+
       const response = await fetch('https://script.google.com/macros/s/AKfycbwI_LqStuc9h-xWGxYg39w0_9HNVhCxqE1UEQyfY8dT6hGJiAVw6jEgWKpF66y9bj-3iA/exec', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        body: formDataToSend,
       });
 
+      console.log('Response status:', response.status);
+      console.log('Response ok:', response.ok);
+
       if (response.ok) {
+        const result = await response.text();
+        console.log('Response result:', result);
+        
         toast({
           title: "Message sent successfully!",
           description: "Thank you for contacting us. We'll get back to you as soon as possible.",
@@ -88,13 +99,24 @@ const ContactUs = () => {
           message: "",
         });
       } else {
-        throw new Error('Failed to submit form');
+        const errorText = await response.text();
+        console.error('Response error:', errorText);
+        throw new Error(`Server responded with ${response.status}: ${errorText}`);
       }
     } catch (error) {
       console.error('Form submission error:', error);
+      
+      // More detailed error handling
+      let errorMessage = "There was an error sending your message. Please try again later.";
+      if (error instanceof TypeError && error.message.includes('Failed to fetch')) {
+        errorMessage = "Network error. Please check your internet connection and try again.";
+      } else if (error instanceof Error) {
+        errorMessage = `Error: ${error.message}`;
+      }
+      
       toast({
         title: "Failed to send message",
-        description: "There was an error sending your message. Please try again later.",
+        description: errorMessage,
         variant: "destructive"
       });
     } finally {
