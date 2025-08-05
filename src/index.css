@@ -98,6 +98,18 @@
   @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
 }
 
+/* Ensure smooth scrolling for all devices */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Responsive improvements */
+@media (max-width: 640px) {
+  .car-container {
+    @apply px-3;
+  }
+}
+
 .car-input-group {
   @apply mb-4;
 }

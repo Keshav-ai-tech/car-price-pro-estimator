@@ -2,17 +2,20 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { useScrollToTop } from "@/hooks/useScrollToTop";
 
 const AboutUs = () => {
+  useScrollToTop();
+  
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-grow bg-gray-50">
-        <div className="car-container py-12">
-          <h1 className="text-3xl font-bold mb-8 text-carsecondary">About CarPricePro</h1>
+        <div className="car-container py-8 sm:py-12">
+          <h1 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-carsecondary">About CarPricePro</h1>
           
-          <div className="bg-white p-6 rounded-lg shadow-md mb-8">
-            <h2 className="text-2xl font-semibold text-carprimary mb-4">Our Story</h2>
+          <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md mb-6 sm:mb-8">
+            <h2 className="text-xl sm:text-2xl font-semibold text-carprimary mb-4">Our Story</h2>
             <p className="text-gray-700 mb-6">
               Founded in 2020, CarPricePro emerged from a simple idea: car valuation should be 
               transparent, accurate, and accessible to everyone. What began as a small project 
@@ -26,9 +29,9 @@ const AboutUs = () => {
             </p>
           </div>
           
-          <div className="bg-white p-6 rounded-lg shadow-md mb-8">
-            <h2 className="text-2xl font-semibold text-carprimary mb-4">What Sets Us Apart</h2>
-            <div className="grid md:grid-cols-3 gap-6">
+          <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md mb-6 sm:mb-8">
+            <h2 className="text-xl sm:text-2xl font-semibold text-carprimary mb-4">What Sets Us Apart</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
               <div className="border border-gray-200 p-4 rounded-md">
                 <h3 className="font-medium text-lg mb-2">Advanced AI Technology</h3>
                 <p className="text-gray-600">
@@ -51,8 +54,8 @@ const AboutUs = () => {
             </div>
           </div>
           
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h2 className="text-2xl font-semibold text-carprimary mb-4">Our Commitment</h2>
+          <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md">
+            <h2 className="text-xl sm:text-2xl font-semibold text-carprimary mb-4">Our Commitment</h2>
             <p className="text-gray-700 mb-6">
               At CarPricePro, we are dedicated to providing the most accurate and reliable car valuations in India. Our team of experts continuously updates our valuation models to reflect the latest market trends, ensuring that you always receive the most current and precise valuation for your vehicle.
             </p>

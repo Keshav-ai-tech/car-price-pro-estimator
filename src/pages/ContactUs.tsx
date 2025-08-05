@@ -5,9 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { MapPin, Phone, Mail, Loader2 } from "lucide-react";
 
 const ContactUs = () => {
+  useScrollToTop();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -119,12 +121,12 @@ const ContactUs = () => {
       <Navbar />
       <main className="flex-grow bg-gray-50">
         <div className="car-container py-12">
-          <h1 className="text-3xl font-bold mb-8 text-carsecondary">Contact Us</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold mb-8 text-carsecondary">Contact Us</h1>
           
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="col-span-2">
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h2 className="text-2xl font-semibold text-carprimary mb-6">Get In Touch</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+            <div className="lg:col-span-2">
+              <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md">
+                <h2 className="text-xl sm:text-2xl font-semibold text-carprimary mb-6">Get In Touch</h2>
                 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
@@ -207,8 +209,8 @@ const ContactUs = () => {
             </div>
             
             <div>
-              <div className="bg-white p-6 rounded-lg shadow-md mb-6">
-                <h3 className="text-xl font-semibold text-carprimary mb-4">Contact Information</h3>
+              <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md mb-6">
+                <h3 className="text-lg sm:text-xl font-semibold text-carprimary mb-4">Contact Information</h3>
                 
                 <div className="space-y-4">
                   <div className="flex items-start">
@@ -224,7 +226,9 @@ const ContactUs = () => {
                     <Phone className="h-5 w-5 text-carprimary mr-3 mt-1" />
                     <div>
                       <p className="font-medium">Phone</p>
-                      <p className="text-gray-600">+91 9888124226</p>
+                      <a href="tel:+919888246148" className="text-gray-600 hover:text-carprimary transition-colors">
+                        +91 9888246148
+                      </a>
                     </div>
                   </div>
                   
@@ -238,8 +242,8 @@ const ContactUs = () => {
                 </div>
               </div>
               
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="text-xl font-semibold text-carprimary mb-4">Business Hours</h3>
+              <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md">
+                <h3 className="text-lg sm:text-xl font-semibold text-carprimary mb-4">Business Hours</h3>
                 <div className="space-y-2">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Monday - Sunday:</span>
