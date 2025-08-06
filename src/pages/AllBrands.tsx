@@ -6,32 +6,52 @@ import { carMakes } from "@/utils/carData";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 
+// Import car brand logos
+import marutiLogo from "@/assets/logos/maruti-logo.png";
+import hyundaiLogo from "@/assets/logos/hyundai-logo.png";
+import tataLogo from "@/assets/logos/tata-logo.png";
+import mahindraLogo from "@/assets/logos/mahindra-logo.png";
+import kiaLogo from "@/assets/logos/kia-logo.png";
+import hondaLogo from "@/assets/logos/honda-logo.png";
+import toyotaLogo from "@/assets/logos/toyota-logo.png";
+import mercedesLogo from "@/assets/logos/mercedes-logo.png";
+import bmwLogo from "@/assets/logos/bmw-logo.png";
+import audiLogo from "@/assets/logos/audi-logo.png";
+import volkswagenLogo from "@/assets/logos/volkswagen-logo.png";
+import skodaLogo from "@/assets/logos/skoda-logo.png";
+import renaultLogo from "@/assets/logos/renault-logo.png";
+import nissanLogo from "@/assets/logos/nissan-logo.png";
+import mgLogo from "@/assets/logos/mg-logo.png";
+import jeepLogo from "@/assets/logos/jeep-logo.png";
+import fordLogo from "@/assets/logos/ford-logo.png";
+import citroenLogo from "@/assets/logos/citroen-logo.png";
+
 const AllBrands = () => {
   useScrollToTop();
 
-  // Brand logos mapping - using placeholder for now, can be updated with actual logos
-  const getBrandLogo = (makeId: string) => {
+  // Brand logos mapping with actual logo images
+  const getBrandLogo = (makeId: string): string => {
     const logoMap: { [key: string]: string } = {
-      maruti: "🚗",
-      hyundai: "🚙",
-      tata: "🚐",
-      mahindra: "🛻",
-      kia: "🚘",
-      honda: "🚗",
-      toyota: "🚙",
-      mercedes: "🏎️",
-      bmw: "🚗",
-      audi: "🚘",
-      volkswagen: "🚙",
-      skoda: "🚗",
-      renault: "🚘",
-      nissan: "🚙",
-      mg: "🚗",
-      jeep: "🛻",
-      ford: "🚘",
-      citroen: "🚙",
+      maruti: marutiLogo,
+      hyundai: hyundaiLogo,
+      tata: tataLogo,
+      mahindra: mahindraLogo,
+      kia: kiaLogo,
+      honda: hondaLogo,
+      toyota: toyotaLogo,
+      mercedes: mercedesLogo,
+      bmw: bmwLogo,
+      audi: audiLogo,
+      volkswagen: volkswagenLogo,
+      skoda: skodaLogo,
+      renault: renaultLogo,
+      nissan: nissanLogo,
+      mg: mgLogo,
+      jeep: jeepLogo,
+      ford: fordLogo,
+      citroen: citroenLogo,
     };
-    return logoMap[makeId] || "🚗";
+    return logoMap[makeId] || marutiLogo; // fallback to Maruti logo
   };
 
   return (
@@ -68,30 +88,40 @@ const AllBrands = () => {
         </nav>
 
         {/* Brands Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
           {carMakes.map((make, index) => (
-            <Card 
-              key={make.id} 
-              className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer animate-fade-in border-border/50 hover:border-primary/20"
-              style={{ animationDelay: `${index * 0.05}s` }}
+            <Link 
+              to="/"
+              key={make.id}
+              className="block"
             >
-              <CardContent className="p-6 text-center">
-                {/* Brand Logo */}
-                <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                  {getBrandLogo(make.id)}
-                </div>
-                
-                {/* Brand Name */}
-                <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
-                  {make.name}
-                </h3>
-                
-                {/* Hover Effect Indicator */}
-                <div className="mt-3 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  Click to value your car
-                </div>
-              </CardContent>
-            </Card>
+              <Card 
+                className="group hover:shadow-xl transition-all duration-500 hover:-translate-y-2 cursor-pointer animate-fade-in border-border/50 hover:border-primary/30 hover:shadow-primary/10 h-full"
+                style={{ animationDelay: `${index * 0.05}s` }}
+              >
+                <CardContent className="p-6 text-center flex flex-col items-center justify-center h-full min-h-[160px]">
+                  {/* Brand Logo */}
+                  <div className="mb-4 group-hover:scale-110 transition-transform duration-500 ease-out">
+                    <img 
+                      src={getBrandLogo(make.id)} 
+                      alt={`${make.name} logo`}
+                      className="w-16 h-16 object-contain mx-auto filter group-hover:brightness-110 transition-all duration-300"
+                      loading="lazy"
+                    />
+                  </div>
+                  
+                  {/* Brand Name */}
+                  <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors duration-300 text-center">
+                    {make.name}
+                  </h3>
+                  
+                  {/* Hover Effect Indicator */}
+                  <div className="mt-3 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    Get car valuation
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
           ))}
         </div>
 
