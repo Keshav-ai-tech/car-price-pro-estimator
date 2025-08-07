@@ -19,6 +19,10 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				'heading': ['Poppins', 'sans-serif'],
+				'body': ['Inter', 'Roboto', 'sans-serif'],
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
@@ -63,11 +67,16 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				// Custom car valuation colors
-				carbg: '#F6F6F7',
-				carprimary: '#0EA5E9',
-				carsecondary: '#1A1F2C',
-				caraccent: '#F97316',
+				// Premium Automotive Brand Colors
+				'midnight-blue': '#0A1931',
+				'racing-red': '#D72638',
+				'gunmetal-gray': '#2E2E2E',
+				'ice-silver': '#F5F5F5',
+				'lime-green': '#31C48D',
+				success: {
+					DEFAULT: 'hsl(var(--success))',
+					foreground: 'hsl(var(--success-foreground))'
+				},
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
