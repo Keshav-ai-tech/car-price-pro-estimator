@@ -58,7 +58,7 @@ const AllBrands = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       
-      <main className="car-container py-16">
+      <main className="car-container py-16 pt-20"> {/* Add top padding for fixed header */}
         {/* Header Section */}
         <div className="text-center mb-12 animate-fade-in">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">

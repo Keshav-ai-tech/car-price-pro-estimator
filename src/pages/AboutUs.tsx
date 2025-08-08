@@ -10,7 +10,7 @@ const AboutUs = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
-      <main className="flex-grow bg-gray-50">
+      <main className="flex-grow bg-gray-50 pt-16"> {/* Add top padding for fixed header */}
         <div className="car-container py-8 sm:py-12">
           <h1 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-carsecondary">About CarPricePro</h1>
           

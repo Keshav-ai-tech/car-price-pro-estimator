@@ -790,11 +790,12 @@ const CarValuationForm = () => {
                 </div>
               </div>
               
-              <div className="flex justify-between mt-6">
-                <Button type="button" variant="outline" onClick={previousStep}>
+              {/* Sticky action bar for better visibility */}
+              <div className="sticky bottom-0 left-0 right-0 bg-card border-t border-border p-4 mt-6 flex justify-between items-center z-10 shadow-lg">
+                <Button type="button" variant="outline" onClick={previousStep} className="px-6">
                   Previous Step
                 </Button>
-                <Button type="submit" className="bg-carprimary hover:bg-blue-600">
+                <Button type="submit" className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-2.5 font-semibold">
                   Get Valuation
                 </Button>
               </div>
