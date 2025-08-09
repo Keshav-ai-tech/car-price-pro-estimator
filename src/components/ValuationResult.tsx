@@ -239,8 +239,8 @@ const ValuationResult = ({
         <CardContent className="pt-6" ref={reportRef}>
           <div className="grid gap-6">
             {/* Valuation Result Box */}
-            <div className="text-center bg-gray-50 p-6 rounded-lg">
-              <div className="text-sm text-gray-500 mb-1">Estimated Market Value</div>
+            <div className="text-center bg-gradient-to-br from-blue-50 to-gray-50 p-6 rounded-lg border-2 border-carprimary/20">
+              <div className="text-sm text-gray-500 mb-1">Final Calculated Price</div>
               <div className="text-4xl font-bold text-carprimary mb-2">
                 {formatCurrency(estimatedValue)}
               </div>
@@ -250,6 +250,11 @@ const ValuationResult = ({
               <div className="text-amber-500 font-medium mt-4 text-sm italic">
                 This valuation is valid until {format(validityDate, "dd MMM yyyy")} (5 days)
               </div>
+              {purchasePrice && (
+                <div className="mt-3 text-xs text-blue-600 bg-blue-100 px-3 py-1 rounded-full inline-block">
+                  ✓ Includes purchase price-based adjustment
+                </div>
+              )}
             </div>
             
             {/* Purchase Price Comparison (if provided) */}
@@ -395,16 +400,16 @@ const ValuationResult = ({
           </div>
         </CardContent>
         
-        <CardFooter className="flex flex-wrap gap-3 justify-between pt-6 border-t">
-          <div className="flex flex-wrap gap-3">
-            <Button variant="outline" onClick={resetForm}>
+        <CardFooter className="flex flex-col sm:flex-row gap-4 justify-between pt-6 border-t bg-gray-50/50">
+          <div className="flex flex-wrap gap-3 justify-center sm:justify-start">
+            <Button variant="outline" onClick={resetForm} className="min-w-[140px]">
               Start New Valuation
             </Button>
             <div className="flex flex-wrap gap-2">
               <Button 
                 variant="secondary" 
                 onClick={handleDownloadPDF}
-                className="inline-flex items-center"
+                className="inline-flex items-center min-w-[100px]"
               >
                 <FileText className="mr-2 h-4 w-4" />
                 PDF
@@ -412,14 +417,19 @@ const ValuationResult = ({
               <Button 
                 variant="secondary" 
                 onClick={handleDownloadImage}
-                className="inline-flex items-center"
+                className="inline-flex items-center min-w-[100px]"
               >
                 <FileImage className="mr-2 h-4 w-4" />
                 Image
               </Button>
             </div>
           </div>
-          <Button variant="default" className="bg-carprimary hover:bg-blue-600" onClick={() => window.print()}>
+          <Button 
+            variant="default" 
+            size="lg"
+            className="bg-gradient-to-r from-carprimary to-blue-700 hover:from-blue-700 hover:to-carprimary text-white font-semibold px-6 py-3 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 min-w-[140px]" 
+            onClick={() => window.print()}
+          >
             Print Report
           </Button>
         </CardFooter>

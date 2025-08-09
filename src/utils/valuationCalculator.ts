@@ -416,6 +416,26 @@ const calculateCrossStateAdjustment = (registrationPrefix: string, currentState:
   return stateMatchesRegistration ? 1.0 : 0.955;  // 4.5% penalty for out-of-state registration
 };
 
+// Calculate purchase price deduction based on provided ranges
+const calculatePurchasePriceDeduction = (purchasePrice: number): number => {
+  const priceInLakhs = purchasePrice / 100000; // Convert to lakhs
+  
+  if (priceInLakhs <= 6) return 50000;
+  if (priceInLakhs <= 12) return 100000;
+  if (priceInLakhs <= 20) return 210000;
+  if (priceInLakhs <= 30) return 399000;
+  if (priceInLakhs <= 40) return 699000;
+  if (priceInLakhs <= 60) return 899000;
+  if (priceInLakhs <= 80) return 999000;
+  if (priceInLakhs <= 100) return 1199000;
+  if (priceInLakhs <= 500) return 1499000;
+  if (priceInLakhs <= 1000) return 2499000;
+  
+  // Above ₹10 crore - proportional logic
+  const excessLakhs = priceInLakhs - 1000;
+  return 2499000 + (excessLakhs * 2000); // Proportional increase
+};
+
 // Calculate insurance value estimate with more precision
 const calculateInsuranceEstimate = (value: number, fuelType: string, vehicleAge: number): {min: number, max: number} => {
   const fuelFactor = 
@@ -437,6 +457,7 @@ const calculateInsuranceEstimate = (value: number, fuelType: string, vehicleAge:
     max: Math.round(value * basePctMax * fuelFactor)
   };
 };
+
 
 export const calculateValuation = (params: ValuationParams): ValuationResult => {
   // Calculate current year and age of the car
@@ -510,6 +531,12 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
   // Apply cross-state registration adjustment if present
   const regPrefix = params.registrationState.substring(0, 2).toUpperCase();
   estimatedValue *= calculateCrossStateAdjustment(regPrefix, params.registrationState);
+  
+  // Apply purchase price deduction if purchase price is provided
+  if (params.purchasePrice && params.purchasePrice > 0) {
+    const deduction = calculatePurchasePriceDeduction(params.purchasePrice);
+    estimatedValue = Math.max(estimatedValue - deduction, estimatedValue * 0.3); // Ensure minimum 30% of calculated value
+  }
   
   // Calculate confidence score
   const hasPurchasePrice = !!(params.purchasePrice && params.purchasePrice > 0);

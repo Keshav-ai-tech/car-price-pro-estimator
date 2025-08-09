@@ -192,13 +192,14 @@ const ContactUs = () => {
                   
                   <Button 
                     type="submit" 
-                    className="bg-carprimary hover:bg-blue-600"
+                    size="lg"
+                    className="w-full sm:w-auto bg-gradient-to-r from-carprimary to-blue-700 hover:from-blue-700 hover:to-carprimary text-white font-semibold px-8 py-3 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (
                       <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Sending...
+                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                        Sending Your Message...
                       </>
                     ) : (
                       "Submit Message"
