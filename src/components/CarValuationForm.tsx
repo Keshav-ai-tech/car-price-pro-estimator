@@ -65,6 +65,11 @@ const CarValuationForm = () => {
   const [challanPending, setChallanPending] = useState<boolean>(false);
   const [insuranceType, setInsuranceType] = useState<string>("");
   
+  // User contact details (Step 4)
+  const [userName, setUserName] = useState<string>("");
+  const [userPhone, setUserPhone] = useState<string>("");
+  const [userEmail, setUserEmail] = useState<string>("");
+  
   const [modelOptions, setModelOptions] = useState<any[]>([]);
   const [trimOptions, setTrimOptions] = useState<any[]>([]);
   const [variantOptions, setVariantOptions] = useState<any[]>([]);
@@ -173,6 +178,20 @@ const CarValuationForm = () => {
       } else if (registrationNumber.length < 10) {
         newErrors.registrationNumber = "Please enter a complete registration number";
       }
+    } else if (currentStep === 4) {
+      if (!userName || userName.trim().length < 2) {
+        newErrors.userName = "Please enter your full name (at least 2 characters)";
+      }
+      if (!userPhone) {
+        newErrors.userPhone = "Please enter your phone number";
+      } else if (!/^[6-9]\d{9}$/.test(userPhone.replace(/\s/g, ''))) {
+        newErrors.userPhone = "Please enter a valid 10-digit Indian mobile number";
+      }
+      if (!userEmail) {
+        newErrors.userEmail = "Please enter your email address";
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userEmail)) {
+        newErrors.userEmail = "Please enter a valid email address";
+      }
     }
     
     setErrors(newErrors);
@@ -267,9 +286,17 @@ const CarValuationForm = () => {
     setRegistrationNumber("");
     setChallanPending(false);
     setInsuranceType("");
+    setUserName("");
+    setUserPhone("");
+    setUserEmail("");
     
     setValuationResult(null);
     setStep(1);
+  };
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value.replace(/\D/g, '').slice(0, 10);
+    setUserPhone(value);
   };
 
   if (valuationResult) {
@@ -306,16 +333,33 @@ const CarValuationForm = () => {
           </CardDescription>
         </CardHeader>
         <CardContent className="pt-6">
+          {/* Progress Indicator */}
+          <div className="mb-6">
+            <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
+              <span>Step {step} of 4</span>
+              <span>{Math.round((step / 4) * 100)}% Complete</span>
+            </div>
+            <div className="w-full bg-muted rounded-full h-2">
+              <div 
+                className="bg-primary h-2 rounded-full transition-all duration-300" 
+                style={{ width: `${(step / 4) * 100}%` }}
+              />
+            </div>
+          </div>
+
           <Tabs value={`step-${step}`} className="w-full">
-            <TabsList className="grid w-full grid-cols-3 mb-8">
-              <TabsTrigger value="step-1" disabled={step !== 1}>
+            <TabsList className="grid w-full grid-cols-4 mb-8">
+              <TabsTrigger value="step-1" disabled={step !== 1} className="text-xs sm:text-sm">
                 Car Details
               </TabsTrigger>
-              <TabsTrigger value="step-2" disabled={step !== 2}>
+              <TabsTrigger value="step-2" disabled={step !== 2} className="text-xs sm:text-sm">
                 Usage & Condition
               </TabsTrigger>
-              <TabsTrigger value="step-3" disabled={step !== 3}>
-                Registration & Location
+              <TabsTrigger value="step-3" disabled={step !== 3} className="text-xs sm:text-sm">
+                Registration
+              </TabsTrigger>
+              <TabsTrigger value="step-4" disabled={step !== 4} className="text-xs sm:text-sm">
+                Contact Details
               </TabsTrigger>
             </TabsList>
             
@@ -787,6 +831,75 @@ const CarValuationForm = () => {
                       </span>
                     </div>
                   </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between mt-6">
+                <Button type="button" variant="outline" onClick={previousStep} className="px-6">
+                  Previous Step
+                </Button>
+                <Button type="button" onClick={nextStep}>
+                  Next Step
+                </Button>
+              </div>
+            </TabsContent>
+            
+            <TabsContent value="step-4">
+              <div className="space-y-6">
+                <div className="text-center mb-6">
+                  <h3 className="text-lg font-semibold text-foreground">Your Contact Details</h3>
+                  <p className="text-sm text-muted-foreground">We'll use this to send your valuation report</p>
+                </div>
+                
+                <div className="grid grid-cols-1 gap-6 max-w-md mx-auto">
+                  <div className="space-y-2">
+                    <Label htmlFor="userName">Full Name <span className="text-red-500">*</span></Label>
+                    <Input
+                      id="userName"
+                      placeholder="Enter your full name"
+                      value={userName}
+                      onChange={(e) => setUserName(e.target.value)}
+                      className={errors.userName ? "border-red-500" : ""}
+                    />
+                    {errors.userName && <p className="text-xs text-red-500">{errors.userName}</p>}
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="userPhone">Phone Number <span className="text-red-500">*</span></Label>
+                    <div className="flex">
+                      <span className="inline-flex items-center px-3 rounded-l-md border border-r-0 border-input bg-muted text-muted-foreground text-sm">
+                        +91
+                      </span>
+                      <Input
+                        id="userPhone"
+                        type="tel"
+                        placeholder="10-digit mobile number"
+                        value={userPhone}
+                        onChange={handlePhoneChange}
+                        className={`rounded-l-none ${errors.userPhone ? "border-red-500" : ""}`}
+                      />
+                    </div>
+                    {errors.userPhone && <p className="text-xs text-red-500">{errors.userPhone}</p>}
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="userEmail">Email Address <span className="text-red-500">*</span></Label>
+                    <Input
+                      id="userEmail"
+                      type="email"
+                      placeholder="your@email.com"
+                      value={userEmail}
+                      onChange={(e) => setUserEmail(e.target.value)}
+                      className={errors.userEmail ? "border-red-500" : ""}
+                    />
+                    {errors.userEmail && <p className="text-xs text-red-500">{errors.userEmail}</p>}
+                  </div>
+                </div>
+                
+                <div className="bg-muted/50 rounded-lg p-4 max-w-md mx-auto">
+                  <p className="text-xs text-muted-foreground text-center">
+                    Your information is secure and will only be used to send your car valuation report.
+                  </p>
                 </div>
               </div>
               
