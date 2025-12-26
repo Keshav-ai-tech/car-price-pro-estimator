@@ -233,8 +233,9 @@ export const carModels: CarModel[] = [
   { id: "basalt", makeId: "citroen", name: "Basalt" },
 ];
 
-// Car Trims
+// Car Trims - Comprehensive for all models
 export const carTrims: CarTrim[] = [
+  // ============ MARUTI SUZUKI ============
   // Swift Trims
   { id: "swift-lxi", modelId: "swift", name: "LXi" },
   { id: "swift-vxi", modelId: "swift", name: "VXi" },
@@ -247,12 +248,120 @@ export const carTrims: CarTrim[] = [
   { id: "baleno-zeta", modelId: "baleno", name: "Zeta" },
   { id: "baleno-alpha", modelId: "baleno", name: "Alpha" },
   
+  // Dzire Trims
+  { id: "dzire-lxi", modelId: "dzire", name: "LXi" },
+  { id: "dzire-vxi", modelId: "dzire", name: "VXi" },
+  { id: "dzire-zxi", modelId: "dzire", name: "ZXi" },
+  { id: "dzire-zxi-plus", modelId: "dzire", name: "ZXi Plus" },
+  
+  // Brezza Trims
+  { id: "brezza-lxi", modelId: "brezza", name: "LXi" },
+  { id: "brezza-vxi", modelId: "brezza", name: "VXi" },
+  { id: "brezza-zxi", modelId: "brezza", name: "ZXi" },
+  { id: "brezza-zxi-plus", modelId: "brezza", name: "ZXi Plus" },
+  
+  // Ertiga Trims
+  { id: "ertiga-lxi", modelId: "ertiga", name: "LXi" },
+  { id: "ertiga-vxi", modelId: "ertiga", name: "VXi" },
+  { id: "ertiga-zxi", modelId: "ertiga", name: "ZXi" },
+  { id: "ertiga-zxi-plus", modelId: "ertiga", name: "ZXi Plus" },
+  
+  // Alto Trims
+  { id: "alto-std", modelId: "alto", name: "Std" },
+  { id: "alto-lxi", modelId: "alto", name: "LXi" },
+  { id: "alto-vxi", modelId: "alto", name: "VXi" },
+  { id: "alto-vxi-plus", modelId: "alto", name: "VXi Plus" },
+  
+  // WagonR Trims
+  { id: "wagonr-lxi", modelId: "wagonr", name: "LXi" },
+  { id: "wagonr-vxi", modelId: "wagonr", name: "VXi" },
+  { id: "wagonr-zxi", modelId: "wagonr", name: "ZXi" },
+  { id: "wagonr-zxi-plus", modelId: "wagonr", name: "ZXi Plus" },
+  
+  // Ciaz Trims
+  { id: "ciaz-sigma", modelId: "ciaz", name: "Sigma" },
+  { id: "ciaz-delta", modelId: "ciaz", name: "Delta" },
+  { id: "ciaz-zeta", modelId: "ciaz", name: "Zeta" },
+  { id: "ciaz-alpha", modelId: "ciaz", name: "Alpha" },
+  
+  // XL6 Trims
+  { id: "xl6-zeta", modelId: "xl6", name: "Zeta" },
+  { id: "xl6-alpha", modelId: "xl6", name: "Alpha" },
+  { id: "xl6-alpha-plus", modelId: "xl6", name: "Alpha Plus" },
+  
+  // Ignis Trims
+  { id: "ignis-sigma", modelId: "ignis", name: "Sigma" },
+  { id: "ignis-delta", modelId: "ignis", name: "Delta" },
+  { id: "ignis-zeta", modelId: "ignis", name: "Zeta" },
+  { id: "ignis-alpha", modelId: "ignis", name: "Alpha" },
+  
+  // S-Presso Trims
+  { id: "spresso-std", modelId: "spresso", name: "Std" },
+  { id: "spresso-lxi", modelId: "spresso", name: "LXi" },
+  { id: "spresso-vxi", modelId: "spresso", name: "VXi" },
+  { id: "spresso-vxi-plus", modelId: "spresso", name: "VXi Plus" },
+
+  // ============ HYUNDAI ============
+  // i10 Trims
+  { id: "i10-era", modelId: "i10", name: "Era" },
+  { id: "i10-magna", modelId: "i10", name: "Magna" },
+  { id: "i10-sportz", modelId: "i10", name: "Sportz" },
+  { id: "i10-asta", modelId: "i10", name: "Asta" },
+  
+  // i20 Trims
+  { id: "i20-era", modelId: "i20", name: "Era" },
+  { id: "i20-magna", modelId: "i20", name: "Magna" },
+  { id: "i20-sportz", modelId: "i20", name: "Sportz" },
+  { id: "i20-asta", modelId: "i20", name: "Asta" },
+  { id: "i20-asta-o", modelId: "i20", name: "Asta(O)" },
+  
+  // Venue Trims
+  { id: "venue-e", modelId: "venue", name: "E" },
+  { id: "venue-s", modelId: "venue", name: "S" },
+  { id: "venue-s-plus", modelId: "venue", name: "S+" },
+  { id: "venue-sx", modelId: "venue", name: "SX" },
+  { id: "venue-sx-o", modelId: "venue", name: "SX(O)" },
+  
   // Creta Trims
   { id: "creta-e", modelId: "creta", name: "E" },
   { id: "creta-ex", modelId: "creta", name: "EX" },
   { id: "creta-s", modelId: "creta", name: "S" },
   { id: "creta-sx", modelId: "creta", name: "SX" },
   { id: "creta-sx-o", modelId: "creta", name: "SX(O)" },
+  
+  // Verna Trims
+  { id: "verna-e", modelId: "verna", name: "E" },
+  { id: "verna-s", modelId: "verna", name: "S" },
+  { id: "verna-sx", modelId: "verna", name: "SX" },
+  { id: "verna-sx-o", modelId: "verna", name: "SX(O)" },
+  
+  // Tucson Trims
+  { id: "tucson-gl", modelId: "tucson", name: "GL" },
+  { id: "tucson-gls", modelId: "tucson", name: "GLS" },
+  { id: "tucson-signature", modelId: "tucson", name: "Signature" },
+  
+  // Alcazar Trims
+  { id: "alcazar-prestige", modelId: "alcazar", name: "Prestige" },
+  { id: "alcazar-platinum", modelId: "alcazar", name: "Platinum" },
+  { id: "alcazar-signature", modelId: "alcazar", name: "Signature" },
+  
+  // Kona Trims
+  { id: "kona-premium", modelId: "kona", name: "Premium" },
+  { id: "kona-elite", modelId: "kona", name: "Elite" },
+  
+  // Aura Trims
+  { id: "aura-e", modelId: "aura", name: "E" },
+  { id: "aura-s", modelId: "aura", name: "S" },
+  { id: "aura-sx", modelId: "aura", name: "SX" },
+  { id: "aura-sx-plus", modelId: "aura", name: "SX+" },
+
+  // ============ TATA ============
+  // Tiago Trims
+  { id: "tiago-xe", modelId: "tiago", name: "XE" },
+  { id: "tiago-xm", modelId: "tiago", name: "XM" },
+  { id: "tiago-xt", modelId: "tiago", name: "XT" },
+  { id: "tiago-xz", modelId: "tiago", name: "XZ" },
+  { id: "tiago-xz-plus", modelId: "tiago", name: "XZ+" },
   
   // Nexon Trims
   { id: "nexon-xe", modelId: "nexon", name: "XE" },
@@ -262,6 +371,66 @@ export const carTrims: CarTrim[] = [
   { id: "nexon-xz-plus", modelId: "nexon", name: "XZ+" },
   { id: "nexon-xz-plus-lux", modelId: "nexon", name: "XZ+ Lux" },
   
+  // Harrier Trims
+  { id: "harrier-xe", modelId: "harrier", name: "XE" },
+  { id: "harrier-xm", modelId: "harrier", name: "XM" },
+  { id: "harrier-xms", modelId: "harrier", name: "XMS" },
+  { id: "harrier-xt", modelId: "harrier", name: "XT" },
+  { id: "harrier-xt-plus", modelId: "harrier", name: "XT+" },
+  { id: "harrier-xz", modelId: "harrier", name: "XZ" },
+  { id: "harrier-xz-plus", modelId: "harrier", name: "XZ+" },
+  { id: "harrier-xzas", modelId: "harrier", name: "XZAS" },
+  
+  // Safari Trims
+  { id: "safari-xe", modelId: "safari", name: "XE" },
+  { id: "safari-xm", modelId: "safari", name: "XM" },
+  { id: "safari-xms", modelId: "safari", name: "XMS" },
+  { id: "safari-xt", modelId: "safari", name: "XT" },
+  { id: "safari-xt-plus", modelId: "safari", name: "XT+" },
+  { id: "safari-xz", modelId: "safari", name: "XZ" },
+  { id: "safari-xz-plus", modelId: "safari", name: "XZ+" },
+  
+  // Punch Trims
+  { id: "punch-pure", modelId: "punch", name: "Pure" },
+  { id: "punch-adventure", modelId: "punch", name: "Adventure" },
+  { id: "punch-accomplished", modelId: "punch", name: "Accomplished" },
+  { id: "punch-creative", modelId: "punch", name: "Creative" },
+  
+  // Altroz Trims
+  { id: "altroz-xe", modelId: "altroz", name: "XE" },
+  { id: "altroz-xm", modelId: "altroz", name: "XM" },
+  { id: "altroz-xm-plus", modelId: "altroz", name: "XM+" },
+  { id: "altroz-xt", modelId: "altroz", name: "XT" },
+  { id: "altroz-xz", modelId: "altroz", name: "XZ" },
+  { id: "altroz-xz-plus", modelId: "altroz", name: "XZ+" },
+  
+  // Tigor Trims
+  { id: "tigor-xe", modelId: "tigor", name: "XE" },
+  { id: "tigor-xm", modelId: "tigor", name: "XM" },
+  { id: "tigor-xt", modelId: "tigor", name: "XT" },
+  { id: "tigor-xz", modelId: "tigor", name: "XZ" },
+  { id: "tigor-xz-plus", modelId: "tigor", name: "XZ+" },
+  
+  // Nexon EV Trims
+  { id: "nexonev-prime", modelId: "nexonev", name: "Prime" },
+  { id: "nexonev-max", modelId: "nexonev", name: "Max" },
+  { id: "nexonev-empowered", modelId: "nexonev", name: "Empowered" },
+  { id: "nexonev-empowered-plus", modelId: "nexonev", name: "Empowered+" },
+  { id: "nexonev-fearless", modelId: "nexonev", name: "Fearless" },
+  { id: "nexonev-fearless-plus", modelId: "nexonev", name: "Fearless+" },
+  
+  // Tigor ZEV Trims
+  { id: "tigorzev-xe", modelId: "tigorzev", name: "XE" },
+  { id: "tigorzev-xm", modelId: "tigorzev", name: "XM" },
+  { id: "tigorzev-xz-plus", modelId: "tigorzev", name: "XZ+" },
+  
+  // Curvv Trims
+  { id: "curvv-smart", modelId: "curvv", name: "Smart" },
+  { id: "curvv-pure", modelId: "curvv", name: "Pure" },
+  { id: "curvv-creative", modelId: "curvv", name: "Creative" },
+  { id: "curvv-accomplished", modelId: "curvv", name: "Accomplished" },
+
+  // ============ MAHINDRA ============
   // Scorpio Trims
   { id: "scorpio-s3", modelId: "scorpio", name: "S3" },
   { id: "scorpio-s5", modelId: "scorpio", name: "S5" },
@@ -273,7 +442,44 @@ export const carTrims: CarTrim[] = [
   { id: "thar-ax", modelId: "thar", name: "AX" },
   { id: "thar-ax-o", modelId: "thar", name: "AX(O)" },
   { id: "thar-lx", modelId: "thar", name: "LX" },
+  { id: "thar-roxx", modelId: "thar", name: "ROXX" },
   
+  // XUV700 Trims
+  { id: "xuv700-mx", modelId: "xuv700", name: "MX" },
+  { id: "xuv700-ax3", modelId: "xuv700", name: "AX3" },
+  { id: "xuv700-ax5", modelId: "xuv700", name: "AX5" },
+  { id: "xuv700-ax7", modelId: "xuv700", name: "AX7" },
+  { id: "xuv700-ax7l", modelId: "xuv700", name: "AX7 L" },
+  
+  // XUV300 Trims
+  { id: "xuv300-w4", modelId: "xuv300", name: "W4" },
+  { id: "xuv300-w6", modelId: "xuv300", name: "W6" },
+  { id: "xuv300-w8", modelId: "xuv300", name: "W8" },
+  { id: "xuv300-w8-o", modelId: "xuv300", name: "W8(O)" },
+  
+  // Bolero Trims
+  { id: "bolero-b4", modelId: "bolero", name: "B4" },
+  { id: "bolero-b6", modelId: "bolero", name: "B6" },
+  { id: "bolero-b6-o", modelId: "bolero", name: "B6(O)" },
+  
+  // Marazzo Trims
+  { id: "marazzo-m2", modelId: "marazzo", name: "M2" },
+  { id: "marazzo-m4", modelId: "marazzo", name: "M4" },
+  { id: "marazzo-m6", modelId: "marazzo", name: "M6" },
+  { id: "marazzo-m8", modelId: "marazzo", name: "M8" },
+  
+  // Scorpio-N Trims
+  { id: "scorpion-z4", modelId: "scorpioN", name: "Z4" },
+  { id: "scorpion-z6", modelId: "scorpioN", name: "Z6" },
+  { id: "scorpion-z8", modelId: "scorpioN", name: "Z8" },
+  { id: "scorpion-z8l", modelId: "scorpioN", name: "Z8 L" },
+  
+  // XUV400 EV Trims
+  { id: "xuv400ev-ec", modelId: "xuv400ev", name: "EC" },
+  { id: "xuv400ev-el", modelId: "xuv400ev", name: "EL" },
+  { id: "xuv400ev-el-pro", modelId: "xuv400ev", name: "EL Pro" },
+
+  // ============ KIA ============
   // Seltos Trims
   { id: "seltos-hte", modelId: "seltos", name: "HTE" },
   { id: "seltos-hte-plus", modelId: "seltos", name: "HTE+" },
@@ -285,16 +491,112 @@ export const carTrims: CarTrim[] = [
   { id: "seltos-gtx", modelId: "seltos", name: "GTX" },
   { id: "seltos-gtx-plus", modelId: "seltos", name: "GTX+" },
   
+  // Sonet Trims
+  { id: "sonet-hte", modelId: "sonet", name: "HTE" },
+  { id: "sonet-htk", modelId: "sonet", name: "HTK" },
+  { id: "sonet-htk-plus", modelId: "sonet", name: "HTK+" },
+  { id: "sonet-htx", modelId: "sonet", name: "HTX" },
+  { id: "sonet-htx-plus", modelId: "sonet", name: "HTX+" },
+  { id: "sonet-gtx", modelId: "sonet", name: "GTX" },
+  { id: "sonet-gtx-plus", modelId: "sonet", name: "GTX+" },
+  
+  // Carnival Trims
+  { id: "carnival-premium", modelId: "carnival", name: "Premium" },
+  { id: "carnival-prestige", modelId: "carnival", name: "Prestige" },
+  { id: "carnival-limousine", modelId: "carnival", name: "Limousine" },
+  { id: "carnival-limousine-plus", modelId: "carnival", name: "Limousine Plus" },
+  
+  // Carens Trims
+  { id: "carens-premium", modelId: "carens", name: "Premium" },
+  { id: "carens-prestige", modelId: "carens", name: "Prestige" },
+  { id: "carens-prestige-plus", modelId: "carens", name: "Prestige Plus" },
+  { id: "carens-luxury", modelId: "carens", name: "Luxury" },
+  { id: "carens-luxury-plus", modelId: "carens", name: "Luxury Plus" },
+  
+  // EV6 Trims
+  { id: "ev6-gt-line", modelId: "ev6", name: "GT Line" },
+  { id: "ev6-gt-line-awd", modelId: "ev6", name: "GT Line AWD" },
+  { id: "ev6-gt", modelId: "ev6", name: "GT" },
+
+  // ============ HONDA ============
   // City Trims
   { id: "city-v", modelId: "city", name: "V" },
   { id: "city-vx", modelId: "city", name: "VX" },
   { id: "city-zx", modelId: "city", name: "ZX" },
   
+  // Amaze Trims
+  { id: "amaze-e", modelId: "amaze", name: "E" },
+  { id: "amaze-s", modelId: "amaze", name: "S" },
+  { id: "amaze-vx", modelId: "amaze", name: "VX" },
+  { id: "amaze-zx", modelId: "amaze", name: "ZX" },
+  
+  // Elevate Trims
+  { id: "elevate-sv", modelId: "elevate", name: "SV" },
+  { id: "elevate-v", modelId: "elevate", name: "V" },
+  { id: "elevate-vx", modelId: "elevate", name: "VX" },
+  { id: "elevate-zx", modelId: "elevate", name: "ZX" },
+  
+  // Jazz Trims
+  { id: "jazz-v", modelId: "jazz", name: "V" },
+  { id: "jazz-vx", modelId: "jazz", name: "VX" },
+  { id: "jazz-zx", modelId: "jazz", name: "ZX" },
+  
+  // WR-V Trims
+  { id: "wrv-sv", modelId: "wrv", name: "SV" },
+  { id: "wrv-vx", modelId: "wrv", name: "VX" },
+  { id: "wrv-zx", modelId: "wrv", name: "ZX" },
+  
+  // CR-V Trims
+  { id: "crv-2wd", modelId: "crv", name: "2WD" },
+  { id: "crv-awd", modelId: "crv", name: "AWD" },
+
+  // ============ TOYOTA ============
   // Innova Trims
   { id: "innova-g", modelId: "innova", name: "G" },
   { id: "innova-gx", modelId: "innova", name: "GX" },
   { id: "innova-vx", modelId: "innova", name: "VX" },
   { id: "innova-zx", modelId: "innova", name: "ZX" },
+  
+  // Fortuner Trims
+  { id: "fortuner-4x2-at", modelId: "fortuner", name: "4x2 AT" },
+  { id: "fortuner-4x2-mt", modelId: "fortuner", name: "4x2 MT" },
+  { id: "fortuner-4x4-at", modelId: "fortuner", name: "4x4 AT" },
+  { id: "fortuner-legender", modelId: "fortuner", name: "Legender" },
+  { id: "fortuner-gr-sport", modelId: "fortuner", name: "GR Sport" },
+  
+  // Glanza Trims
+  { id: "glanza-e", modelId: "glanza", name: "E" },
+  { id: "glanza-g", modelId: "glanza", name: "G" },
+  { id: "glanza-v", modelId: "glanza", name: "V" },
+  
+  // Urban Cruiser Trims
+  { id: "urban_cruiser-e", modelId: "urban_cruiser", name: "E" },
+  { id: "urban_cruiser-s", modelId: "urban_cruiser", name: "S" },
+  { id: "urban_cruiser-g", modelId: "urban_cruiser", name: "G" },
+  { id: "urban_cruiser-v", modelId: "urban_cruiser", name: "V" },
+  
+  // Camry Trims
+  { id: "camry-hybrid", modelId: "camry", name: "Hybrid" },
+  
+  // Vellfire Trims
+  { id: "vellfire-executive-lounge", modelId: "vellfire", name: "Executive Lounge" },
+  { id: "vellfire-hybrid", modelId: "vellfire", name: "Hybrid" },
+  
+  // Hilux Trims
+  { id: "hilux-std", modelId: "hilux", name: "Standard" },
+  { id: "hilux-high", modelId: "hilux", name: "High" },
+  
+  // Innova Hycross Trims
+  { id: "hycross-gx", modelId: "hycross", name: "GX" },
+  { id: "hycross-vx", modelId: "hycross", name: "VX" },
+  { id: "hycross-zx", modelId: "hycross", name: "ZX" },
+  { id: "hycross-zx-o", modelId: "hycross", name: "ZX(O)" },
+
+  // ============ MERCEDES-BENZ ============
+  // A-Class Trims
+  { id: "a-class-a200", modelId: "a-class", name: "A 200" },
+  { id: "a-class-a200d", modelId: "a-class", name: "A 200d" },
+  { id: "a-class-amg-a35", modelId: "a-class", name: "AMG A 35" },
   
   // C-Class Trims
   { id: "c-class-c200", modelId: "c-class", name: "C 200 Progressive" },
@@ -313,137 +615,361 @@ export const carTrims: CarTrim[] = [
   { id: "s-class-s450", modelId: "s-class", name: "S 450" },
   { id: "s-class-maybach", modelId: "s-class", name: "Mercedes-Maybach S 580" },
   
+  // GLC Trims
+  { id: "glc-200", modelId: "glc", name: "GLC 200" },
+  { id: "glc-220d", modelId: "glc", name: "GLC 220d" },
+  { id: "glc-300", modelId: "glc", name: "GLC 300" },
+  { id: "glc-amg-43", modelId: "glc", name: "AMG GLC 43" },
+  
+  // GLA Trims
+  { id: "gla-200", modelId: "gla", name: "GLA 200" },
+  { id: "gla-220d", modelId: "gla", name: "GLA 220d" },
+  { id: "gla-amg-35", modelId: "gla", name: "AMG GLA 35" },
+  
+  // GLE Trims
+  { id: "gle-300d", modelId: "gle", name: "GLE 300d" },
+  { id: "gle-400d", modelId: "gle", name: "GLE 400d" },
+  { id: "gle-450", modelId: "gle", name: "GLE 450" },
+  { id: "gle-amg-53", modelId: "gle", name: "AMG GLE 53" },
+  { id: "gle-amg-63s", modelId: "gle", name: "AMG GLE 63 S" },
+  
+  // GLS Trims
+  { id: "gls-400d", modelId: "gls", name: "GLS 400d" },
+  { id: "gls-450", modelId: "gls", name: "GLS 450" },
+  { id: "gls-maybach-600", modelId: "gls", name: "Mercedes-Maybach GLS 600" },
+  
+  // AMG GT Trims
+  { id: "amg-gt-coupe", modelId: "amg-gt", name: "AMG GT Coupe" },
+  { id: "amg-gt-roadster", modelId: "amg-gt", name: "AMG GT Roadster" },
+  { id: "amg-gt-63s", modelId: "amg-gt", name: "AMG GT 63 S" },
+  
+  // EQC Trims
+  { id: "eqc-400", modelId: "eqc", name: "EQC 400" },
+
+  // ============ BMW ============
+  // 1 Series Trims
+  { id: "1-series-118i", modelId: "1-series", name: "118i M Sport" },
+  
+  // 2 Series Trims
+  { id: "2-series-220d", modelId: "2-series", name: "220d M Sport" },
+  { id: "2-series-gran-coupe", modelId: "2-series", name: "220i Gran Coupe" },
+  
   // 3 Series Trims
   { id: "3-series-320d", modelId: "3-series", name: "320d Sport" },
   { id: "3-series-330i", modelId: "3-series", name: "330i M Sport" },
   { id: "3-series-320ld", modelId: "3-series", name: "320Ld Luxury Line" },
+  { id: "3-series-m340i", modelId: "3-series", name: "M340i" },
   
   // 5 Series Trims
   { id: "5-series-520d", modelId: "5-series", name: "520d Luxury Line" },
   { id: "5-series-530i", modelId: "5-series", name: "530i M Sport" },
   { id: "5-series-530d", modelId: "5-series", name: "530d M Sport" },
+  { id: "5-series-m550i", modelId: "5-series", name: "M550i" },
+  
+  // 7 Series Trims
+  { id: "7-series-730ld", modelId: "7-series", name: "730Ld" },
+  { id: "7-series-740i", modelId: "7-series", name: "740i" },
+  { id: "7-series-745le", modelId: "7-series", name: "745Le" },
+  { id: "7-series-m760li", modelId: "7-series", name: "M760Li" },
+  
+  // X1 Trims
+  { id: "x1-sdrive18i", modelId: "x1", name: "sDrive18i" },
+  { id: "x1-sdrive20d", modelId: "x1", name: "sDrive20d" },
+  { id: "x1-xdrive20d", modelId: "x1", name: "xDrive20d" },
+  
+  // X3 Trims
+  { id: "x3-xdrive20d", modelId: "x3", name: "xDrive20d" },
+  { id: "x3-xdrive30i", modelId: "x3", name: "xDrive30i" },
+  { id: "x3-m40i", modelId: "x3", name: "M40i" },
+  
+  // X5 Trims
+  { id: "x5-xdrive30d", modelId: "x5", name: "xDrive30d" },
+  { id: "x5-xdrive40i", modelId: "x5", name: "xDrive40i" },
+  { id: "x5-m50i", modelId: "x5", name: "M50i" },
+  { id: "x5-m", modelId: "x5", name: "X5 M" },
+  
+  // X7 Trims
+  { id: "x7-xdrive30d", modelId: "x7", name: "xDrive30d" },
+  { id: "x7-xdrive40i", modelId: "x7", name: "xDrive40i" },
+  { id: "x7-m60i", modelId: "x7", name: "M60i" },
+  
+  // iX Trims
+  { id: "ix-xdrive40", modelId: "ix", name: "xDrive40" },
+  { id: "ix-xdrive50", modelId: "ix", name: "xDrive50" },
+  { id: "ix-m60", modelId: "ix", name: "M60" },
+  
+  // i4 Trims
+  { id: "i4-edrive40", modelId: "i4", name: "eDrive40" },
+  { id: "i4-m50", modelId: "i4", name: "M50" },
+  
+  // i7 Trims
+  { id: "i7-xdrive60", modelId: "i7", name: "xDrive60" },
+  { id: "i7-m70", modelId: "i7", name: "M70 xDrive" },
+
+  // ============ AUDI ============
+  // A3 Trims
+  { id: "a3-premium", modelId: "a3", name: "Premium" },
+  { id: "a3-premium-plus", modelId: "a3", name: "Premium Plus" },
+  { id: "a3-technology", modelId: "a3", name: "Technology" },
   
   // A4 Trims
   { id: "a4-premium", modelId: "a4", name: "Premium" },
   { id: "a4-premium-plus", modelId: "a4", name: "Premium Plus" },
   { id: "a4-technology", modelId: "a4", name: "Technology" },
   
+  // A6 Trims
+  { id: "a6-premium", modelId: "a6", name: "Premium" },
+  { id: "a6-premium-plus", modelId: "a6", name: "Premium Plus" },
+  { id: "a6-technology", modelId: "a6", name: "Technology" },
+  
+  // A8 Trims
+  { id: "a8-l", modelId: "a8", name: "A8 L" },
+  { id: "a8-l-plus", modelId: "a8", name: "A8 L Plus" },
+  
+  // Q2 Trims
+  { id: "q2-premium", modelId: "q2", name: "Premium" },
+  { id: "q2-technology", modelId: "q2", name: "Technology" },
+  
+  // Q3 Trims
+  { id: "q3-premium", modelId: "q3", name: "Premium" },
+  { id: "q3-premium-plus", modelId: "q3", name: "Premium Plus" },
+  { id: "q3-technology", modelId: "q3", name: "Technology" },
+  
   // Q5 Trims
   { id: "q5-premium-plus", modelId: "q5", name: "Premium Plus" },
   { id: "q5-technology", modelId: "q5", name: "Technology" },
   
-  // Volkswagen Polo Trims (previously missing)
+  // Q7 Trims
+  { id: "q7-premium", modelId: "q7", name: "Premium" },
+  { id: "q7-premium-plus", modelId: "q7", name: "Premium Plus" },
+  { id: "q7-technology", modelId: "q7", name: "Technology" },
+  
+  // Q8 Trims
+  { id: "q8-celebration", modelId: "q8", name: "Celebration" },
+  { id: "q8-technology", modelId: "q8", name: "Technology" },
+  
+  // e-tron Trims
+  { id: "etron-50", modelId: "etron", name: "e-tron 50" },
+  { id: "etron-55", modelId: "etron", name: "e-tron 55" },
+  { id: "etron-gt", modelId: "etron", name: "e-tron GT" },
+  { id: "etron-rs-gt", modelId: "etron", name: "RS e-tron GT" },
+
+  // ============ VOLKSWAGEN ============
+  // Polo Trims
   { id: "polo-trendline", modelId: "polo", name: "Trendline" },
   { id: "polo-comfortline", modelId: "polo", name: "Comfortline" },
   { id: "polo-highline", modelId: "polo", name: "Highline" },
   { id: "polo-gt", modelId: "polo", name: "GT" },
   
-  // Volkswagen Virtus Trims
+  // Virtus Trims
   { id: "virtus-comfortline", modelId: "virtus", name: "Comfortline" },
   { id: "virtus-highline", modelId: "virtus", name: "Highline" },
   { id: "virtus-topline", modelId: "virtus", name: "Topline" },
   { id: "virtus-gt", modelId: "virtus", name: "GT" },
+  { id: "virtus-gt-plus", modelId: "virtus", name: "GT Plus" },
   
-  // Volkswagen Taigun Trims
+  // Taigun Trims
   { id: "taigun-comfortline", modelId: "taigun", name: "Comfortline" },
   { id: "taigun-highline", modelId: "taigun", name: "Highline" },
   { id: "taigun-topline", modelId: "taigun", name: "Topline" },
   { id: "taigun-gt", modelId: "taigun", name: "GT" },
   { id: "taigun-gt-plus", modelId: "taigun", name: "GT Plus" },
   
-  // Volkswagen Tiguan Trims
+  // Tiguan Trims
   { id: "tiguan-elegance", modelId: "tiguan", name: "Elegance" },
   { id: "tiguan-r-line", modelId: "tiguan", name: "R-Line" },
   
-  // Volkswagen Vento Trims
+  // Vento Trims
   { id: "vento-trendline", modelId: "vento", name: "Trendline" },
   { id: "vento-comfortline", modelId: "vento", name: "Comfortline" },
   { id: "vento-highline", modelId: "vento", name: "Highline" },
   { id: "vento-highline-plus", modelId: "vento", name: "Highline Plus" },
   
-  // Volkswagen Passat Trims
+  // Passat Trims
   { id: "passat-comfortline", modelId: "passat", name: "Comfortline" },
   { id: "passat-highline", modelId: "passat", name: "Highline" },
+
+  // ============ SKODA ============
+  // Slavia Trims
+  { id: "slavia-active", modelId: "slavia", name: "Active" },
+  { id: "slavia-ambition", modelId: "slavia", name: "Ambition" },
+  { id: "slavia-style", modelId: "slavia", name: "Style" },
+  { id: "slavia-monte-carlo", modelId: "slavia", name: "Monte Carlo" },
   
-  // Ford EcoSport Trims
-  { id: "ecosport-ambiente", modelId: "ecosport", name: "Ambiente" },
-  { id: "ecosport-trend", modelId: "ecosport", name: "Trend" },
-  { id: "ecosport-titanium", modelId: "ecosport", name: "Titanium" },
-  { id: "ecosport-s", modelId: "ecosport", name: "S" },
+  // Kushaq Trims
+  { id: "kushaq-active", modelId: "kushaq", name: "Active" },
+  { id: "kushaq-ambition", modelId: "kushaq", name: "Ambition" },
+  { id: "kushaq-style", modelId: "kushaq", name: "Style" },
+  { id: "kushaq-monte-carlo", modelId: "kushaq", name: "Monte Carlo" },
   
-  // Ford Figo Trims
-  { id: "figo-ambiente", modelId: "figo", name: "Ambiente" },
-  { id: "figo-trend", modelId: "figo", name: "Trend" },
-  { id: "figo-titanium", modelId: "figo", name: "Titanium" },
-  { id: "figo-titanium-blu", modelId: "figo", name: "Titanium Blu" },
+  // Octavia Trims
+  { id: "octavia-ambition", modelId: "octavia", name: "Ambition" },
+  { id: "octavia-style", modelId: "octavia", name: "Style" },
+  { id: "octavia-l-k", modelId: "octavia", name: "L&K" },
+  { id: "octavia-rs", modelId: "octavia", name: "RS" },
   
-  // Ford Aspire Trims
-  { id: "aspire-ambiente", modelId: "aspire", name: "Ambiente" },
-  { id: "aspire-trend", modelId: "aspire", name: "Trend" },
-  { id: "aspire-titanium", modelId: "aspire", name: "Titanium" },
-  { id: "aspire-titanium-plus", modelId: "aspire", name: "Titanium Plus" },
+  // Superb Trims
+  { id: "superb-sportline", modelId: "superb", name: "Sportline" },
+  { id: "superb-l-k", modelId: "superb", name: "L&K" },
   
-  // Ford Endeavour Trims
-  { id: "endeavour-trend", modelId: "endeavour", name: "Trend" },
-  { id: "endeavour-titanium", modelId: "endeavour", name: "Titanium" },
-  { id: "endeavour-titanium-plus", modelId: "endeavour", name: "Titanium Plus" },
-  { id: "endeavour-sport", modelId: "endeavour", name: "Sport" },
+  // Kodiaq Trims
+  { id: "kodiaq-style", modelId: "kodiaq", name: "Style" },
+  { id: "kodiaq-l-k", modelId: "kodiaq", name: "L&K" },
+  { id: "kodiaq-sportline", modelId: "kodiaq", name: "Sportline" },
+
+  // ============ RENAULT ============
+  // Kwid Trims
+  { id: "kwid-rxe", modelId: "kwid", name: "RXE" },
+  { id: "kwid-rxl", modelId: "kwid", name: "RXL" },
+  { id: "kwid-rxt", modelId: "kwid", name: "RXT" },
+  { id: "kwid-rxt-o", modelId: "kwid", name: "RXT(O)" },
+  { id: "kwid-climber", modelId: "kwid", name: "Climber" },
   
-  // Citroen C3 Trims
-  { id: "c3-live", modelId: "c3", name: "Live" },
-  { id: "c3-feel", modelId: "c3", name: "Feel" },
-  { id: "c3-shine", modelId: "c3", name: "Shine" },
+  // Triber Trims
+  { id: "triber-rxe", modelId: "triber", name: "RXE" },
+  { id: "triber-rxl", modelId: "triber", name: "RXL" },
+  { id: "triber-rxt", modelId: "triber", name: "RXT" },
+  { id: "triber-rxz", modelId: "triber", name: "RXZ" },
   
-  // Citroen C5 Aircross Trims
-  { id: "c5-aircross-feel", modelId: "c5-aircross", name: "Feel" },
-  { id: "c5-aircross-shine", modelId: "c5-aircross", name: "Shine" },
+  // Kiger Trims
+  { id: "kiger-rxe", modelId: "kiger", name: "RXE" },
+  { id: "kiger-rxl", modelId: "kiger", name: "RXL" },
+  { id: "kiger-rxt", modelId: "kiger", name: "RXT" },
+  { id: "kiger-rxz", modelId: "kiger", name: "RXZ" },
   
-  // Citroen C3 Aircross Trims
-  { id: "c3-aircross-you", modelId: "c3-aircross", name: "You" },
-  { id: "c3-aircross-plus", modelId: "c3-aircross", name: "Plus" },
-  { id: "c3-aircross-max", modelId: "c3-aircross", name: "Max" },
+  // Duster Trims
+  { id: "duster-rxe", modelId: "duster", name: "RXE" },
+  { id: "duster-rxs", modelId: "duster", name: "RXS" },
+  { id: "duster-rxz", modelId: "duster", name: "RXZ" },
+
+  // ============ NISSAN ============
+  // Magnite Trims
+  { id: "magnite-xe", modelId: "magnite", name: "XE" },
+  { id: "magnite-xl", modelId: "magnite", name: "XL" },
+  { id: "magnite-xv", modelId: "magnite", name: "XV" },
+  { id: "magnite-xv-premium", modelId: "magnite", name: "XV Premium" },
   
-  // Citroen Basalt Trims
-  { id: "basalt-live", modelId: "basalt", name: "Live" },
-  { id: "basalt-feel", modelId: "basalt", name: "Feel" },
-  { id: "basalt-shine", modelId: "basalt", name: "Shine" },
+  // Kicks Trims
+  { id: "kicks-xl", modelId: "kicks", name: "XL" },
+  { id: "kicks-xv", modelId: "kicks", name: "XV" },
+  { id: "kicks-xv-premium", modelId: "kicks", name: "XV Premium" },
   
-  // MG Hector Trims
+  // X-Trail Trims
+  { id: "xtrail-sv", modelId: "xtrail", name: "SV" },
+  { id: "xtrail-sl", modelId: "xtrail", name: "SL" },
+
+  // ============ MG ============
+  // Hector Trims
   { id: "hector-style", modelId: "hector", name: "Style" },
   { id: "hector-shine", modelId: "hector", name: "Shine" },
   { id: "hector-smart", modelId: "hector", name: "Smart" },
   { id: "hector-sharp", modelId: "hector", name: "Sharp" },
   { id: "hector-select", modelId: "hector", name: "Select" },
+  { id: "hector-blackstorm", modelId: "hector", name: "Blackstorm" },
   
-  // MG Astor Trims
+  // Astor Trims
   { id: "astor-style", modelId: "astor", name: "Style" },
   { id: "astor-super", modelId: "astor", name: "Super" },
   { id: "astor-smart", modelId: "astor", name: "Smart" },
   { id: "astor-sharp", modelId: "astor", name: "Sharp" },
   { id: "astor-savvy", modelId: "astor", name: "Savvy" },
   
-  // MG ZS EV Trims
+  // ZS EV Trims
   { id: "zs-ev-excite", modelId: "zs-ev", name: "Excite" },
   { id: "zs-ev-exclusive", modelId: "zs-ev", name: "Exclusive" },
+  { id: "zs-ev-essence", modelId: "zs-ev", name: "Essence" },
   
-  // MG Gloster Trims
+  // Gloster Trims
   { id: "gloster-super", modelId: "gloster", name: "Super" },
   { id: "gloster-smart", modelId: "gloster", name: "Smart" },
   { id: "gloster-sharp", modelId: "gloster", name: "Sharp" },
   { id: "gloster-savvy", modelId: "gloster", name: "Savvy" },
+  { id: "gloster-storm-track", modelId: "gloster", name: "Storm Track" },
   
-  // MG Comet Trims
+  // Comet Trims
   { id: "comet-pace", modelId: "comet", name: "Pace" },
   { id: "comet-play", modelId: "comet", name: "Play" },
   { id: "comet-plush", modelId: "comet", name: "Plush" },
+
+  // ============ JEEP ============
+  // Compass Trims
+  { id: "compass-sport", modelId: "compass", name: "Sport" },
+  { id: "compass-longitude", modelId: "compass", name: "Longitude" },
+  { id: "compass-limited", modelId: "compass", name: "Limited" },
+  { id: "compass-limited-o", modelId: "compass", name: "Limited (O)" },
+  { id: "compass-model-s", modelId: "compass", name: "Model S" },
+  { id: "compass-trailhawk", modelId: "compass", name: "Trailhawk" },
+  
+  // Meridian Trims
+  { id: "meridian-limited", modelId: "meridian", name: "Limited" },
+  { id: "meridian-limited-o", modelId: "meridian", name: "Limited (O)" },
+  { id: "meridian-overland", modelId: "meridian", name: "Overland" },
+  
+  // Wrangler Trims
+  { id: "wrangler-sport", modelId: "wrangler", name: "Sport" },
+  { id: "wrangler-rubicon", modelId: "wrangler", name: "Rubicon" },
+  { id: "wrangler-sahara", modelId: "wrangler", name: "Sahara" },
+  
+  // Grand Cherokee Trims
+  { id: "grand-cherokee-limited", modelId: "grand-cherokee", name: "Limited" },
+  { id: "grand-cherokee-limited-o", modelId: "grand-cherokee", name: "Limited (O)" },
+  { id: "grand-cherokee-overland", modelId: "grand-cherokee", name: "Overland" },
+  { id: "grand-cherokee-summit", modelId: "grand-cherokee", name: "Summit Reserve" },
+
+  // ============ FORD ============
+  // EcoSport Trims
+  { id: "ecosport-ambiente", modelId: "ecosport", name: "Ambiente" },
+  { id: "ecosport-trend", modelId: "ecosport", name: "Trend" },
+  { id: "ecosport-titanium", modelId: "ecosport", name: "Titanium" },
+  { id: "ecosport-s", modelId: "ecosport", name: "S" },
+  
+  // Figo Trims
+  { id: "figo-ambiente", modelId: "figo", name: "Ambiente" },
+  { id: "figo-trend", modelId: "figo", name: "Trend" },
+  { id: "figo-titanium", modelId: "figo", name: "Titanium" },
+  { id: "figo-titanium-blu", modelId: "figo", name: "Titanium Blu" },
+  
+  // Aspire Trims
+  { id: "aspire-ambiente", modelId: "aspire", name: "Ambiente" },
+  { id: "aspire-trend", modelId: "aspire", name: "Trend" },
+  { id: "aspire-titanium", modelId: "aspire", name: "Titanium" },
+  { id: "aspire-titanium-plus", modelId: "aspire", name: "Titanium Plus" },
+  
+  // Endeavour Trims
+  { id: "endeavour-trend", modelId: "endeavour", name: "Trend" },
+  { id: "endeavour-titanium", modelId: "endeavour", name: "Titanium" },
+  { id: "endeavour-titanium-plus", modelId: "endeavour", name: "Titanium Plus" },
+  { id: "endeavour-sport", modelId: "endeavour", name: "Sport" },
+
+  // ============ CITROEN ============
+  // C3 Trims
+  { id: "c3-live", modelId: "c3", name: "Live" },
+  { id: "c3-feel", modelId: "c3", name: "Feel" },
+  { id: "c3-shine", modelId: "c3", name: "Shine" },
+  
+  // C5 Aircross Trims
+  { id: "c5-aircross-feel", modelId: "c5-aircross", name: "Feel" },
+  { id: "c5-aircross-shine", modelId: "c5-aircross", name: "Shine" },
+  
+  // C3 Aircross Trims
+  { id: "c3-aircross-you", modelId: "c3-aircross", name: "You" },
+  { id: "c3-aircross-plus", modelId: "c3-aircross", name: "Plus" },
+  { id: "c3-aircross-max", modelId: "c3-aircross", name: "Max" },
+  
+  // Basalt Trims
+  { id: "basalt-you", modelId: "basalt", name: "You" },
+  { id: "basalt-plus", modelId: "basalt", name: "Plus" },
+  { id: "basalt-max", modelId: "basalt", name: "Max" },
 ];
 
-// Car Variants (engine & feature combinations)
+// Car Variants - Comprehensive engine & transmission combinations
 export const carVariants: CarVariant[] = [
+  // ============ MARUTI SUZUKI VARIANTS ============
   // Swift Variants
   { id: "swift-lxi-petrol", trimId: "swift-lxi", name: "1.2L Petrol MT" },
   { id: "swift-vxi-petrol", trimId: "swift-vxi", name: "1.2L Petrol MT" },
   { id: "swift-vxi-amt", trimId: "swift-vxi", name: "1.2L Petrol AMT" },
+  { id: "swift-vxi-cng", trimId: "swift-vxi", name: "1.2L CNG MT" },
   { id: "swift-zxi-petrol", trimId: "swift-zxi", name: "1.2L Petrol MT" },
   { id: "swift-zxi-amt", trimId: "swift-zxi", name: "1.2L Petrol AMT" },
   { id: "swift-zxi-plus-petrol", trimId: "swift-zxi-plus", name: "1.2L Petrol MT" },
@@ -453,10 +979,126 @@ export const carVariants: CarVariant[] = [
   { id: "baleno-sigma-petrol", trimId: "baleno-sigma", name: "1.2L Petrol MT" },
   { id: "baleno-delta-petrol", trimId: "baleno-delta", name: "1.2L Petrol MT" },
   { id: "baleno-delta-amt", trimId: "baleno-delta", name: "1.2L Petrol AMT" },
+  { id: "baleno-delta-cng", trimId: "baleno-delta", name: "1.2L CNG MT" },
   { id: "baleno-zeta-petrol", trimId: "baleno-zeta", name: "1.2L Petrol MT" },
   { id: "baleno-zeta-amt", trimId: "baleno-zeta", name: "1.2L Petrol AMT" },
   { id: "baleno-alpha-petrol", trimId: "baleno-alpha", name: "1.2L Petrol MT" },
   { id: "baleno-alpha-amt", trimId: "baleno-alpha", name: "1.2L Petrol AMT" },
+  
+  // Dzire Variants
+  { id: "dzire-lxi-petrol", trimId: "dzire-lxi", name: "1.2L Petrol MT" },
+  { id: "dzire-vxi-petrol", trimId: "dzire-vxi", name: "1.2L Petrol MT" },
+  { id: "dzire-vxi-amt", trimId: "dzire-vxi", name: "1.2L Petrol AMT" },
+  { id: "dzire-vxi-cng", trimId: "dzire-vxi", name: "1.2L CNG MT" },
+  { id: "dzire-zxi-petrol", trimId: "dzire-zxi", name: "1.2L Petrol MT" },
+  { id: "dzire-zxi-amt", trimId: "dzire-zxi", name: "1.2L Petrol AMT" },
+  { id: "dzire-zxi-plus-petrol", trimId: "dzire-zxi-plus", name: "1.2L Petrol MT" },
+  { id: "dzire-zxi-plus-amt", trimId: "dzire-zxi-plus", name: "1.2L Petrol AMT" },
+  
+  // Brezza Variants
+  { id: "brezza-lxi-petrol", trimId: "brezza-lxi", name: "1.5L Petrol MT" },
+  { id: "brezza-vxi-petrol", trimId: "brezza-vxi", name: "1.5L Petrol MT" },
+  { id: "brezza-vxi-at", trimId: "brezza-vxi", name: "1.5L Petrol AT" },
+  { id: "brezza-vxi-cng", trimId: "brezza-vxi", name: "1.5L CNG MT" },
+  { id: "brezza-zxi-petrol", trimId: "brezza-zxi", name: "1.5L Petrol MT" },
+  { id: "brezza-zxi-at", trimId: "brezza-zxi", name: "1.5L Petrol AT" },
+  { id: "brezza-zxi-plus-petrol", trimId: "brezza-zxi-plus", name: "1.5L Petrol MT" },
+  { id: "brezza-zxi-plus-at", trimId: "brezza-zxi-plus", name: "1.5L Petrol AT" },
+  
+  // Ertiga Variants
+  { id: "ertiga-lxi-petrol", trimId: "ertiga-lxi", name: "1.5L Petrol MT" },
+  { id: "ertiga-vxi-petrol", trimId: "ertiga-vxi", name: "1.5L Petrol MT" },
+  { id: "ertiga-vxi-at", trimId: "ertiga-vxi", name: "1.5L Petrol AT" },
+  { id: "ertiga-vxi-cng", trimId: "ertiga-vxi", name: "1.5L CNG MT" },
+  { id: "ertiga-zxi-petrol", trimId: "ertiga-zxi", name: "1.5L Petrol MT" },
+  { id: "ertiga-zxi-at", trimId: "ertiga-zxi", name: "1.5L Petrol AT" },
+  { id: "ertiga-zxi-plus-petrol", trimId: "ertiga-zxi-plus", name: "1.5L Petrol MT" },
+  { id: "ertiga-zxi-plus-at", trimId: "ertiga-zxi-plus", name: "1.5L Petrol AT" },
+  
+  // Alto Variants
+  { id: "alto-std-petrol", trimId: "alto-std", name: "0.8L Petrol MT" },
+  { id: "alto-lxi-petrol", trimId: "alto-lxi", name: "0.8L Petrol MT" },
+  { id: "alto-vxi-petrol", trimId: "alto-vxi", name: "1.0L Petrol MT" },
+  { id: "alto-vxi-amt", trimId: "alto-vxi", name: "1.0L Petrol AMT" },
+  { id: "alto-vxi-cng", trimId: "alto-vxi", name: "1.0L CNG MT" },
+  { id: "alto-vxi-plus-petrol", trimId: "alto-vxi-plus", name: "1.0L Petrol MT" },
+  { id: "alto-vxi-plus-amt", trimId: "alto-vxi-plus", name: "1.0L Petrol AMT" },
+  
+  // WagonR Variants
+  { id: "wagonr-lxi-petrol", trimId: "wagonr-lxi", name: "1.0L Petrol MT" },
+  { id: "wagonr-vxi-petrol", trimId: "wagonr-vxi", name: "1.0L Petrol MT" },
+  { id: "wagonr-vxi-amt", trimId: "wagonr-vxi", name: "1.0L Petrol AMT" },
+  { id: "wagonr-vxi-cng", trimId: "wagonr-vxi", name: "1.0L CNG MT" },
+  { id: "wagonr-zxi-petrol", trimId: "wagonr-zxi", name: "1.2L Petrol MT" },
+  { id: "wagonr-zxi-amt", trimId: "wagonr-zxi", name: "1.2L Petrol AMT" },
+  { id: "wagonr-zxi-plus-petrol", trimId: "wagonr-zxi-plus", name: "1.2L Petrol MT" },
+  { id: "wagonr-zxi-plus-amt", trimId: "wagonr-zxi-plus", name: "1.2L Petrol AMT" },
+  
+  // Ciaz Variants
+  { id: "ciaz-sigma-petrol", trimId: "ciaz-sigma", name: "1.5L Petrol MT" },
+  { id: "ciaz-delta-petrol", trimId: "ciaz-delta", name: "1.5L Petrol MT" },
+  { id: "ciaz-delta-at", trimId: "ciaz-delta", name: "1.5L Petrol AT" },
+  { id: "ciaz-zeta-petrol", trimId: "ciaz-zeta", name: "1.5L Petrol MT" },
+  { id: "ciaz-zeta-at", trimId: "ciaz-zeta", name: "1.5L Petrol AT" },
+  { id: "ciaz-alpha-petrol", trimId: "ciaz-alpha", name: "1.5L Petrol MT" },
+  { id: "ciaz-alpha-at", trimId: "ciaz-alpha", name: "1.5L Petrol AT" },
+  
+  // XL6 Variants
+  { id: "xl6-zeta-petrol", trimId: "xl6-zeta", name: "1.5L Petrol MT" },
+  { id: "xl6-zeta-at", trimId: "xl6-zeta", name: "1.5L Petrol AT" },
+  { id: "xl6-alpha-petrol", trimId: "xl6-alpha", name: "1.5L Petrol MT" },
+  { id: "xl6-alpha-at", trimId: "xl6-alpha", name: "1.5L Petrol AT" },
+  { id: "xl6-alpha-plus-petrol", trimId: "xl6-alpha-plus", name: "1.5L Petrol MT" },
+  { id: "xl6-alpha-plus-at", trimId: "xl6-alpha-plus", name: "1.5L Petrol AT" },
+  
+  // Ignis Variants
+  { id: "ignis-sigma-petrol", trimId: "ignis-sigma", name: "1.2L Petrol MT" },
+  { id: "ignis-delta-petrol", trimId: "ignis-delta", name: "1.2L Petrol MT" },
+  { id: "ignis-delta-amt", trimId: "ignis-delta", name: "1.2L Petrol AMT" },
+  { id: "ignis-zeta-petrol", trimId: "ignis-zeta", name: "1.2L Petrol MT" },
+  { id: "ignis-zeta-amt", trimId: "ignis-zeta", name: "1.2L Petrol AMT" },
+  { id: "ignis-alpha-petrol", trimId: "ignis-alpha", name: "1.2L Petrol MT" },
+  { id: "ignis-alpha-amt", trimId: "ignis-alpha", name: "1.2L Petrol AMT" },
+  
+  // S-Presso Variants
+  { id: "spresso-std-petrol", trimId: "spresso-std", name: "1.0L Petrol MT" },
+  { id: "spresso-lxi-petrol", trimId: "spresso-lxi", name: "1.0L Petrol MT" },
+  { id: "spresso-vxi-petrol", trimId: "spresso-vxi", name: "1.0L Petrol MT" },
+  { id: "spresso-vxi-amt", trimId: "spresso-vxi", name: "1.0L Petrol AMT" },
+  { id: "spresso-vxi-cng", trimId: "spresso-vxi", name: "1.0L CNG MT" },
+  { id: "spresso-vxi-plus-petrol", trimId: "spresso-vxi-plus", name: "1.0L Petrol MT" },
+  { id: "spresso-vxi-plus-amt", trimId: "spresso-vxi-plus", name: "1.0L Petrol AMT" },
+
+  // ============ HYUNDAI VARIANTS ============
+  // i10 Variants
+  { id: "i10-era-petrol", trimId: "i10-era", name: "1.2L Petrol MT" },
+  { id: "i10-magna-petrol", trimId: "i10-magna", name: "1.2L Petrol MT" },
+  { id: "i10-magna-amt", trimId: "i10-magna", name: "1.2L Petrol AMT" },
+  { id: "i10-magna-cng", trimId: "i10-magna", name: "1.2L CNG MT" },
+  { id: "i10-sportz-petrol", trimId: "i10-sportz", name: "1.2L Petrol MT" },
+  { id: "i10-sportz-amt", trimId: "i10-sportz", name: "1.2L Petrol AMT" },
+  { id: "i10-asta-petrol", trimId: "i10-asta", name: "1.2L Petrol MT" },
+  { id: "i10-asta-amt", trimId: "i10-asta", name: "1.2L Petrol AMT" },
+  
+  // i20 Variants
+  { id: "i20-era-petrol", trimId: "i20-era", name: "1.2L Petrol MT" },
+  { id: "i20-magna-petrol", trimId: "i20-magna", name: "1.2L Petrol MT" },
+  { id: "i20-magna-cvt", trimId: "i20-magna", name: "1.2L Petrol CVT" },
+  { id: "i20-sportz-petrol", trimId: "i20-sportz", name: "1.2L Petrol MT" },
+  { id: "i20-sportz-turbo", trimId: "i20-sportz", name: "1.0L Turbo Petrol iMT" },
+  { id: "i20-asta-petrol", trimId: "i20-asta", name: "1.2L Petrol MT" },
+  { id: "i20-asta-turbo-dct", trimId: "i20-asta", name: "1.0L Turbo Petrol DCT" },
+  { id: "i20-asta-o-turbo-dct", trimId: "i20-asta-o", name: "1.0L Turbo Petrol DCT" },
+  
+  // Venue Variants
+  { id: "venue-e-petrol", trimId: "venue-e", name: "1.2L Petrol MT" },
+  { id: "venue-s-petrol", trimId: "venue-s", name: "1.2L Petrol MT" },
+  { id: "venue-s-plus-petrol", trimId: "venue-s-plus", name: "1.2L Petrol MT" },
+  { id: "venue-s-plus-turbo", trimId: "venue-s-plus", name: "1.0L Turbo Petrol iMT" },
+  { id: "venue-sx-petrol", trimId: "venue-sx", name: "1.2L Petrol MT" },
+  { id: "venue-sx-turbo-imt", trimId: "venue-sx", name: "1.0L Turbo Petrol iMT" },
+  { id: "venue-sx-turbo-dct", trimId: "venue-sx", name: "1.0L Turbo Petrol DCT" },
+  { id: "venue-sx-o-turbo-dct", trimId: "venue-sx-o", name: "1.0L Turbo Petrol DCT" },
   
   // Creta Variants
   { id: "creta-e-petrol", trimId: "creta-e", name: "1.5L Petrol MT" },
@@ -465,7 +1107,830 @@ export const carVariants: CarVariant[] = [
   { id: "creta-s-diesel", trimId: "creta-s", name: "1.5L Diesel MT" },
   { id: "creta-sx-petrol", trimId: "creta-sx", name: "1.5L Petrol MT" },
   { id: "creta-sx-ivt", trimId: "creta-sx", name: "1.5L Petrol IVT" },
-  { id: "creta-sx-diesel", trimId: "creta-sx", name: "1.5L Diesel MT" }
+  { id: "creta-sx-diesel", trimId: "creta-sx", name: "1.5L Diesel MT" },
+  { id: "creta-sx-diesel-at", trimId: "creta-sx", name: "1.5L Diesel AT" },
+  { id: "creta-sx-turbo-dct", trimId: "creta-sx", name: "1.4L Turbo Petrol DCT" },
+  { id: "creta-sx-o-petrol-ivt", trimId: "creta-sx-o", name: "1.5L Petrol IVT" },
+  { id: "creta-sx-o-diesel-at", trimId: "creta-sx-o", name: "1.5L Diesel AT" },
+  { id: "creta-sx-o-turbo-dct", trimId: "creta-sx-o", name: "1.4L Turbo Petrol DCT" },
+  
+  // Verna Variants
+  { id: "verna-e-petrol", trimId: "verna-e", name: "1.5L Petrol MT" },
+  { id: "verna-s-petrol", trimId: "verna-s", name: "1.5L Petrol MT" },
+  { id: "verna-sx-petrol", trimId: "verna-sx", name: "1.5L Petrol MT" },
+  { id: "verna-sx-ivt", trimId: "verna-sx", name: "1.5L Petrol IVT" },
+  { id: "verna-sx-turbo-dct", trimId: "verna-sx", name: "1.5L Turbo Petrol DCT" },
+  { id: "verna-sx-o-turbo-dct", trimId: "verna-sx-o", name: "1.5L Turbo Petrol DCT" },
+  
+  // Tucson Variants
+  { id: "tucson-gl-petrol", trimId: "tucson-gl", name: "2.0L Petrol AT" },
+  { id: "tucson-gls-diesel", trimId: "tucson-gls", name: "2.0L Diesel AT" },
+  { id: "tucson-signature-diesel-awd", trimId: "tucson-signature", name: "2.0L Diesel AT AWD" },
+  
+  // Alcazar Variants
+  { id: "alcazar-prestige-petrol", trimId: "alcazar-prestige", name: "1.5L Turbo Petrol DCT" },
+  { id: "alcazar-prestige-diesel", trimId: "alcazar-prestige", name: "1.5L Diesel AT" },
+  { id: "alcazar-platinum-petrol", trimId: "alcazar-platinum", name: "1.5L Turbo Petrol DCT" },
+  { id: "alcazar-platinum-diesel", trimId: "alcazar-platinum", name: "1.5L Diesel AT" },
+  { id: "alcazar-signature-petrol", trimId: "alcazar-signature", name: "1.5L Turbo Petrol DCT" },
+  { id: "alcazar-signature-diesel", trimId: "alcazar-signature", name: "1.5L Diesel AT" },
+  
+  // Kona Variants
+  { id: "kona-premium-ev", trimId: "kona-premium", name: "39.2 kWh Electric" },
+  { id: "kona-elite-ev", trimId: "kona-elite", name: "39.2 kWh Electric" },
+  
+  // Aura Variants
+  { id: "aura-e-petrol", trimId: "aura-e", name: "1.2L Petrol MT" },
+  { id: "aura-s-petrol", trimId: "aura-s", name: "1.2L Petrol MT" },
+  { id: "aura-s-cng", trimId: "aura-s", name: "1.2L CNG MT" },
+  { id: "aura-sx-petrol", trimId: "aura-sx", name: "1.2L Petrol MT" },
+  { id: "aura-sx-amt", trimId: "aura-sx", name: "1.2L Petrol AMT" },
+  { id: "aura-sx-plus-petrol", trimId: "aura-sx-plus", name: "1.2L Petrol MT" },
+  { id: "aura-sx-plus-amt", trimId: "aura-sx-plus", name: "1.2L Petrol AMT" },
+
+  // ============ TATA VARIANTS ============
+  // Tiago Variants
+  { id: "tiago-xe-petrol", trimId: "tiago-xe", name: "1.2L Petrol MT" },
+  { id: "tiago-xm-petrol", trimId: "tiago-xm", name: "1.2L Petrol MT" },
+  { id: "tiago-xm-cng", trimId: "tiago-xm", name: "1.2L CNG MT" },
+  { id: "tiago-xt-petrol", trimId: "tiago-xt", name: "1.2L Petrol MT" },
+  { id: "tiago-xt-amt", trimId: "tiago-xt", name: "1.2L Petrol AMT" },
+  { id: "tiago-xz-petrol", trimId: "tiago-xz", name: "1.2L Petrol MT" },
+  { id: "tiago-xz-amt", trimId: "tiago-xz", name: "1.2L Petrol AMT" },
+  { id: "tiago-xz-plus-petrol", trimId: "tiago-xz-plus", name: "1.2L Petrol MT" },
+  { id: "tiago-xz-plus-amt", trimId: "tiago-xz-plus", name: "1.2L Petrol AMT" },
+  
+  // Nexon Variants
+  { id: "nexon-xe-petrol", trimId: "nexon-xe", name: "1.2L Turbo Petrol MT" },
+  { id: "nexon-xm-petrol", trimId: "nexon-xm", name: "1.2L Turbo Petrol MT" },
+  { id: "nexon-xm-diesel", trimId: "nexon-xm", name: "1.5L Diesel MT" },
+  { id: "nexon-xms-petrol", trimId: "nexon-xms", name: "1.2L Turbo Petrol MT" },
+  { id: "nexon-xz-petrol", trimId: "nexon-xz", name: "1.2L Turbo Petrol MT" },
+  { id: "nexon-xz-amt", trimId: "nexon-xz", name: "1.2L Turbo Petrol AMT" },
+  { id: "nexon-xz-diesel", trimId: "nexon-xz", name: "1.5L Diesel MT" },
+  { id: "nexon-xz-diesel-amt", trimId: "nexon-xz", name: "1.5L Diesel AMT" },
+  { id: "nexon-xz-plus-petrol", trimId: "nexon-xz-plus", name: "1.2L Turbo Petrol MT" },
+  { id: "nexon-xz-plus-amt", trimId: "nexon-xz-plus", name: "1.2L Turbo Petrol AMT" },
+  { id: "nexon-xz-plus-diesel", trimId: "nexon-xz-plus", name: "1.5L Diesel MT" },
+  { id: "nexon-xz-plus-diesel-amt", trimId: "nexon-xz-plus", name: "1.5L Diesel AMT" },
+  { id: "nexon-xz-plus-lux-petrol", trimId: "nexon-xz-plus-lux", name: "1.2L Turbo Petrol AMT" },
+  { id: "nexon-xz-plus-lux-diesel", trimId: "nexon-xz-plus-lux", name: "1.5L Diesel AMT" },
+  
+  // Harrier Variants
+  { id: "harrier-xe-diesel", trimId: "harrier-xe", name: "2.0L Diesel MT" },
+  { id: "harrier-xm-diesel", trimId: "harrier-xm", name: "2.0L Diesel MT" },
+  { id: "harrier-xms-diesel", trimId: "harrier-xms", name: "2.0L Diesel MT" },
+  { id: "harrier-xt-diesel", trimId: "harrier-xt", name: "2.0L Diesel MT" },
+  { id: "harrier-xt-diesel-at", trimId: "harrier-xt", name: "2.0L Diesel AT" },
+  { id: "harrier-xt-plus-diesel", trimId: "harrier-xt-plus", name: "2.0L Diesel MT" },
+  { id: "harrier-xz-diesel", trimId: "harrier-xz", name: "2.0L Diesel MT" },
+  { id: "harrier-xz-diesel-at", trimId: "harrier-xz", name: "2.0L Diesel AT" },
+  { id: "harrier-xz-plus-diesel", trimId: "harrier-xz-plus", name: "2.0L Diesel MT" },
+  { id: "harrier-xz-plus-diesel-at", trimId: "harrier-xz-plus", name: "2.0L Diesel AT" },
+  { id: "harrier-xzas-diesel-at", trimId: "harrier-xzas", name: "2.0L Diesel AT" },
+  
+  // Safari Variants
+  { id: "safari-xe-diesel", trimId: "safari-xe", name: "2.0L Diesel MT" },
+  { id: "safari-xm-diesel", trimId: "safari-xm", name: "2.0L Diesel MT" },
+  { id: "safari-xms-diesel", trimId: "safari-xms", name: "2.0L Diesel MT" },
+  { id: "safari-xt-diesel", trimId: "safari-xt", name: "2.0L Diesel MT" },
+  { id: "safari-xt-diesel-at", trimId: "safari-xt", name: "2.0L Diesel AT" },
+  { id: "safari-xt-plus-diesel", trimId: "safari-xt-plus", name: "2.0L Diesel MT" },
+  { id: "safari-xz-diesel", trimId: "safari-xz", name: "2.0L Diesel MT" },
+  { id: "safari-xz-diesel-at", trimId: "safari-xz", name: "2.0L Diesel AT" },
+  { id: "safari-xz-plus-diesel", trimId: "safari-xz-plus", name: "2.0L Diesel MT" },
+  { id: "safari-xz-plus-diesel-at", trimId: "safari-xz-plus", name: "2.0L Diesel AT" },
+  
+  // Punch Variants
+  { id: "punch-pure-petrol", trimId: "punch-pure", name: "1.2L Petrol MT" },
+  { id: "punch-adventure-petrol", trimId: "punch-adventure", name: "1.2L Petrol MT" },
+  { id: "punch-adventure-amt", trimId: "punch-adventure", name: "1.2L Petrol AMT" },
+  { id: "punch-accomplished-petrol", trimId: "punch-accomplished", name: "1.2L Petrol MT" },
+  { id: "punch-accomplished-amt", trimId: "punch-accomplished", name: "1.2L Petrol AMT" },
+  { id: "punch-creative-petrol", trimId: "punch-creative", name: "1.2L Petrol MT" },
+  { id: "punch-creative-amt", trimId: "punch-creative", name: "1.2L Petrol AMT" },
+  
+  // Altroz Variants
+  { id: "altroz-xe-petrol", trimId: "altroz-xe", name: "1.2L Petrol MT" },
+  { id: "altroz-xm-petrol", trimId: "altroz-xm", name: "1.2L Petrol MT" },
+  { id: "altroz-xm-plus-petrol", trimId: "altroz-xm-plus", name: "1.2L Petrol MT" },
+  { id: "altroz-xt-petrol", trimId: "altroz-xt", name: "1.2L Petrol MT" },
+  { id: "altroz-xt-diesel", trimId: "altroz-xt", name: "1.5L Diesel MT" },
+  { id: "altroz-xz-petrol", trimId: "altroz-xz", name: "1.2L Petrol MT" },
+  { id: "altroz-xz-turbo-dct", trimId: "altroz-xz", name: "1.2L Turbo Petrol DCT" },
+  { id: "altroz-xz-diesel", trimId: "altroz-xz", name: "1.5L Diesel MT" },
+  { id: "altroz-xz-plus-petrol", trimId: "altroz-xz-plus", name: "1.2L Petrol MT" },
+  { id: "altroz-xz-plus-turbo-dct", trimId: "altroz-xz-plus", name: "1.2L Turbo Petrol DCT" },
+  { id: "altroz-xz-plus-diesel", trimId: "altroz-xz-plus", name: "1.5L Diesel MT" },
+  
+  // Tigor Variants
+  { id: "tigor-xe-petrol", trimId: "tigor-xe", name: "1.2L Petrol MT" },
+  { id: "tigor-xm-petrol", trimId: "tigor-xm", name: "1.2L Petrol MT" },
+  { id: "tigor-xm-cng", trimId: "tigor-xm", name: "1.2L CNG MT" },
+  { id: "tigor-xt-petrol", trimId: "tigor-xt", name: "1.2L Petrol MT" },
+  { id: "tigor-xt-amt", trimId: "tigor-xt", name: "1.2L Petrol AMT" },
+  { id: "tigor-xz-petrol", trimId: "tigor-xz", name: "1.2L Petrol MT" },
+  { id: "tigor-xz-amt", trimId: "tigor-xz", name: "1.2L Petrol AMT" },
+  { id: "tigor-xz-plus-petrol", trimId: "tigor-xz-plus", name: "1.2L Petrol MT" },
+  { id: "tigor-xz-plus-amt", trimId: "tigor-xz-plus", name: "1.2L Petrol AMT" },
+  
+  // Nexon EV Variants
+  { id: "nexonev-prime-lr", trimId: "nexonev-prime", name: "Long Range 40.5 kWh" },
+  { id: "nexonev-max-lr", trimId: "nexonev-max", name: "Long Range 40.5 kWh" },
+  { id: "nexonev-empowered-mr", trimId: "nexonev-empowered", name: "Medium Range 30 kWh" },
+  { id: "nexonev-empowered-lr", trimId: "nexonev-empowered", name: "Long Range 40.5 kWh" },
+  { id: "nexonev-empowered-plus-lr", trimId: "nexonev-empowered-plus", name: "Long Range 40.5 kWh" },
+  { id: "nexonev-fearless-lr", trimId: "nexonev-fearless", name: "Long Range 40.5 kWh" },
+  { id: "nexonev-fearless-plus-lr", trimId: "nexonev-fearless-plus", name: "Long Range Plus 45 kWh" },
+  
+  // Tigor ZEV Variants
+  { id: "tigorzev-xe-ev", trimId: "tigorzev-xe", name: "26 kWh Electric" },
+  { id: "tigorzev-xm-ev", trimId: "tigorzev-xm", name: "26 kWh Electric" },
+  { id: "tigorzev-xz-plus-ev", trimId: "tigorzev-xz-plus", name: "26 kWh Electric" },
+  
+  // Curvv Variants
+  { id: "curvv-smart-petrol", trimId: "curvv-smart", name: "1.2L Turbo Petrol MT" },
+  { id: "curvv-pure-petrol", trimId: "curvv-pure", name: "1.2L Turbo Petrol MT" },
+  { id: "curvv-pure-diesel", trimId: "curvv-pure", name: "1.5L Diesel MT" },
+  { id: "curvv-creative-petrol", trimId: "curvv-creative", name: "1.2L Turbo Petrol DCT" },
+  { id: "curvv-creative-diesel", trimId: "curvv-creative", name: "1.5L Diesel AT" },
+  { id: "curvv-accomplished-petrol", trimId: "curvv-accomplished", name: "1.2L Turbo Petrol DCT" },
+  { id: "curvv-accomplished-diesel", trimId: "curvv-accomplished", name: "1.5L Diesel AT" },
+
+  // ============ MAHINDRA VARIANTS ============
+  // Scorpio Variants
+  { id: "scorpio-s3-diesel", trimId: "scorpio-s3", name: "2.2L Diesel MT" },
+  { id: "scorpio-s5-diesel", trimId: "scorpio-s5", name: "2.2L Diesel MT" },
+  { id: "scorpio-s7-diesel", trimId: "scorpio-s7", name: "2.2L Diesel MT" },
+  { id: "scorpio-s9-diesel", trimId: "scorpio-s9", name: "2.2L Diesel MT" },
+  { id: "scorpio-s11-diesel", trimId: "scorpio-s11", name: "2.2L Diesel MT" },
+  { id: "scorpio-s11-diesel-at", trimId: "scorpio-s11", name: "2.2L Diesel AT" },
+  
+  // Thar Variants
+  { id: "thar-ax-petrol", trimId: "thar-ax", name: "2.0L Petrol MT" },
+  { id: "thar-ax-diesel", trimId: "thar-ax", name: "2.2L Diesel MT" },
+  { id: "thar-ax-o-petrol", trimId: "thar-ax-o", name: "2.0L Petrol MT" },
+  { id: "thar-ax-o-diesel", trimId: "thar-ax-o", name: "2.2L Diesel MT" },
+  { id: "thar-lx-petrol", trimId: "thar-lx", name: "2.0L Petrol MT" },
+  { id: "thar-lx-petrol-at", trimId: "thar-lx", name: "2.0L Petrol AT" },
+  { id: "thar-lx-diesel", trimId: "thar-lx", name: "2.2L Diesel MT" },
+  { id: "thar-lx-diesel-at", trimId: "thar-lx", name: "2.2L Diesel AT" },
+  { id: "thar-roxx-diesel", trimId: "thar-roxx", name: "2.2L Diesel MT" },
+  { id: "thar-roxx-diesel-at", trimId: "thar-roxx", name: "2.2L Diesel AT" },
+  
+  // XUV700 Variants
+  { id: "xuv700-mx-petrol", trimId: "xuv700-mx", name: "2.0L Petrol MT" },
+  { id: "xuv700-ax3-petrol", trimId: "xuv700-ax3", name: "2.0L Petrol MT" },
+  { id: "xuv700-ax3-diesel", trimId: "xuv700-ax3", name: "2.2L Diesel MT" },
+  { id: "xuv700-ax5-petrol", trimId: "xuv700-ax5", name: "2.0L Petrol MT" },
+  { id: "xuv700-ax5-petrol-at", trimId: "xuv700-ax5", name: "2.0L Petrol AT" },
+  { id: "xuv700-ax5-diesel", trimId: "xuv700-ax5", name: "2.2L Diesel MT" },
+  { id: "xuv700-ax5-diesel-at", trimId: "xuv700-ax5", name: "2.2L Diesel AT" },
+  { id: "xuv700-ax7-petrol", trimId: "xuv700-ax7", name: "2.0L Petrol MT" },
+  { id: "xuv700-ax7-petrol-at", trimId: "xuv700-ax7", name: "2.0L Petrol AT" },
+  { id: "xuv700-ax7-diesel", trimId: "xuv700-ax7", name: "2.2L Diesel MT" },
+  { id: "xuv700-ax7-diesel-at", trimId: "xuv700-ax7", name: "2.2L Diesel AT" },
+  { id: "xuv700-ax7-diesel-awd", trimId: "xuv700-ax7", name: "2.2L Diesel AT AWD" },
+  { id: "xuv700-ax7l-diesel-at", trimId: "xuv700-ax7l", name: "2.2L Diesel AT" },
+  { id: "xuv700-ax7l-diesel-awd", trimId: "xuv700-ax7l", name: "2.2L Diesel AT AWD" },
+  
+  // XUV300 Variants
+  { id: "xuv300-w4-petrol", trimId: "xuv300-w4", name: "1.2L Turbo Petrol MT" },
+  { id: "xuv300-w6-petrol", trimId: "xuv300-w6", name: "1.2L Turbo Petrol MT" },
+  { id: "xuv300-w6-diesel", trimId: "xuv300-w6", name: "1.5L Diesel MT" },
+  { id: "xuv300-w8-petrol", trimId: "xuv300-w8", name: "1.2L Turbo Petrol MT" },
+  { id: "xuv300-w8-petrol-amt", trimId: "xuv300-w8", name: "1.2L Turbo Petrol AMT" },
+  { id: "xuv300-w8-diesel", trimId: "xuv300-w8", name: "1.5L Diesel MT" },
+  { id: "xuv300-w8-diesel-amt", trimId: "xuv300-w8", name: "1.5L Diesel AMT" },
+  { id: "xuv300-w8-o-petrol", trimId: "xuv300-w8-o", name: "1.2L Turbo Petrol MT" },
+  { id: "xuv300-w8-o-diesel", trimId: "xuv300-w8-o", name: "1.5L Diesel MT" },
+  
+  // Bolero Variants
+  { id: "bolero-b4-diesel", trimId: "bolero-b4", name: "1.5L Diesel MT" },
+  { id: "bolero-b6-diesel", trimId: "bolero-b6", name: "1.5L Diesel MT" },
+  { id: "bolero-b6-o-diesel", trimId: "bolero-b6-o", name: "1.5L Diesel MT" },
+  
+  // Marazzo Variants
+  { id: "marazzo-m2-diesel", trimId: "marazzo-m2", name: "1.5L Diesel MT" },
+  { id: "marazzo-m4-diesel", trimId: "marazzo-m4", name: "1.5L Diesel MT" },
+  { id: "marazzo-m6-diesel", trimId: "marazzo-m6", name: "1.5L Diesel MT" },
+  { id: "marazzo-m8-diesel", trimId: "marazzo-m8", name: "1.5L Diesel MT" },
+  
+  // Scorpio-N Variants
+  { id: "scorpion-z4-petrol", trimId: "scorpion-z4", name: "2.0L Turbo Petrol MT" },
+  { id: "scorpion-z4-diesel", trimId: "scorpion-z4", name: "2.2L Diesel MT" },
+  { id: "scorpion-z6-petrol", trimId: "scorpion-z6", name: "2.0L Turbo Petrol MT" },
+  { id: "scorpion-z6-diesel", trimId: "scorpion-z6", name: "2.2L Diesel MT" },
+  { id: "scorpion-z8-petrol", trimId: "scorpion-z8", name: "2.0L Turbo Petrol MT" },
+  { id: "scorpion-z8-petrol-at", trimId: "scorpion-z8", name: "2.0L Turbo Petrol AT" },
+  { id: "scorpion-z8-diesel", trimId: "scorpion-z8", name: "2.2L Diesel MT" },
+  { id: "scorpion-z8-diesel-at", trimId: "scorpion-z8", name: "2.2L Diesel AT" },
+  { id: "scorpion-z8l-diesel", trimId: "scorpion-z8l", name: "2.2L Diesel MT" },
+  { id: "scorpion-z8l-diesel-at", trimId: "scorpion-z8l", name: "2.2L Diesel AT" },
+  { id: "scorpion-z8l-diesel-awd", trimId: "scorpion-z8l", name: "2.2L Diesel AT 4WD" },
+  
+  // XUV400 EV Variants
+  { id: "xuv400ev-ec-ev", trimId: "xuv400ev-ec", name: "34.5 kWh Electric" },
+  { id: "xuv400ev-el-ev", trimId: "xuv400ev-el", name: "39.4 kWh Electric" },
+  { id: "xuv400ev-el-pro-ev", trimId: "xuv400ev-el-pro", name: "39.4 kWh Electric" },
+
+  // ============ KIA VARIANTS ============
+  // Seltos Variants
+  { id: "seltos-hte-petrol", trimId: "seltos-hte", name: "1.5L Petrol MT" },
+  { id: "seltos-hte-plus-petrol", trimId: "seltos-hte-plus", name: "1.5L Petrol MT" },
+  { id: "seltos-htm-diesel", trimId: "seltos-htm", name: "1.5L Diesel MT" },
+  { id: "seltos-htk-petrol", trimId: "seltos-htk", name: "1.5L Petrol MT" },
+  { id: "seltos-htk-diesel", trimId: "seltos-htk", name: "1.5L Diesel MT" },
+  { id: "seltos-htk-plus-petrol", trimId: "seltos-htk-plus", name: "1.5L Petrol MT" },
+  { id: "seltos-htk-plus-ivt", trimId: "seltos-htk-plus", name: "1.5L Petrol IVT" },
+  { id: "seltos-htk-plus-diesel", trimId: "seltos-htk-plus", name: "1.5L Diesel MT" },
+  { id: "seltos-htx-petrol", trimId: "seltos-htx", name: "1.5L Petrol MT" },
+  { id: "seltos-htx-ivt", trimId: "seltos-htx", name: "1.5L Petrol IVT" },
+  { id: "seltos-htx-diesel", trimId: "seltos-htx", name: "1.5L Diesel MT" },
+  { id: "seltos-htx-diesel-at", trimId: "seltos-htx", name: "1.5L Diesel AT" },
+  { id: "seltos-htx-turbo-dct", trimId: "seltos-htx", name: "1.4L Turbo Petrol DCT" },
+  { id: "seltos-htx-plus-ivt", trimId: "seltos-htx-plus", name: "1.5L Petrol IVT" },
+  { id: "seltos-htx-plus-diesel-at", trimId: "seltos-htx-plus", name: "1.5L Diesel AT" },
+  { id: "seltos-htx-plus-turbo-dct", trimId: "seltos-htx-plus", name: "1.4L Turbo Petrol DCT" },
+  { id: "seltos-gtx-turbo-dct", trimId: "seltos-gtx", name: "1.4L Turbo Petrol DCT" },
+  { id: "seltos-gtx-plus-ivt", trimId: "seltos-gtx-plus", name: "1.5L Petrol IVT" },
+  { id: "seltos-gtx-plus-diesel-at", trimId: "seltos-gtx-plus", name: "1.5L Diesel AT" },
+  { id: "seltos-gtx-plus-turbo-dct", trimId: "seltos-gtx-plus", name: "1.4L Turbo Petrol DCT" },
+  
+  // Sonet Variants
+  { id: "sonet-hte-petrol", trimId: "sonet-hte", name: "1.2L Petrol MT" },
+  { id: "sonet-htk-petrol", trimId: "sonet-htk", name: "1.2L Petrol MT" },
+  { id: "sonet-htk-plus-petrol", trimId: "sonet-htk-plus", name: "1.2L Petrol MT" },
+  { id: "sonet-htk-plus-diesel", trimId: "sonet-htk-plus", name: "1.5L Diesel MT" },
+  { id: "sonet-htk-plus-turbo-imt", trimId: "sonet-htk-plus", name: "1.0L Turbo Petrol iMT" },
+  { id: "sonet-htx-petrol", trimId: "sonet-htx", name: "1.2L Petrol MT" },
+  { id: "sonet-htx-diesel", trimId: "sonet-htx", name: "1.5L Diesel MT" },
+  { id: "sonet-htx-turbo-imt", trimId: "sonet-htx", name: "1.0L Turbo Petrol iMT" },
+  { id: "sonet-htx-plus-diesel-at", trimId: "sonet-htx-plus", name: "1.5L Diesel AT" },
+  { id: "sonet-htx-plus-turbo-dct", trimId: "sonet-htx-plus", name: "1.0L Turbo Petrol DCT" },
+  { id: "sonet-gtx-turbo-dct", trimId: "sonet-gtx", name: "1.0L Turbo Petrol DCT" },
+  { id: "sonet-gtx-diesel-at", trimId: "sonet-gtx", name: "1.5L Diesel AT" },
+  { id: "sonet-gtx-plus-turbo-dct", trimId: "sonet-gtx-plus", name: "1.0L Turbo Petrol DCT" },
+  { id: "sonet-gtx-plus-diesel-at", trimId: "sonet-gtx-plus", name: "1.5L Diesel AT" },
+  
+  // Carnival Variants
+  { id: "carnival-premium-diesel", trimId: "carnival-premium", name: "2.2L Diesel AT" },
+  { id: "carnival-prestige-diesel", trimId: "carnival-prestige", name: "2.2L Diesel AT" },
+  { id: "carnival-limousine-diesel", trimId: "carnival-limousine", name: "2.2L Diesel AT" },
+  { id: "carnival-limousine-plus-diesel", trimId: "carnival-limousine-plus", name: "2.2L Diesel AT" },
+  
+  // Carens Variants
+  { id: "carens-premium-petrol", trimId: "carens-premium", name: "1.5L Petrol MT" },
+  { id: "carens-prestige-petrol", trimId: "carens-prestige", name: "1.5L Petrol MT" },
+  { id: "carens-prestige-diesel", trimId: "carens-prestige", name: "1.5L Diesel MT" },
+  { id: "carens-prestige-turbo", trimId: "carens-prestige", name: "1.4L Turbo Petrol DCT" },
+  { id: "carens-prestige-plus-diesel", trimId: "carens-prestige-plus", name: "1.5L Diesel MT" },
+  { id: "carens-prestige-plus-turbo", trimId: "carens-prestige-plus", name: "1.4L Turbo Petrol DCT" },
+  { id: "carens-luxury-diesel-at", trimId: "carens-luxury", name: "1.5L Diesel AT" },
+  { id: "carens-luxury-turbo", trimId: "carens-luxury", name: "1.4L Turbo Petrol DCT" },
+  { id: "carens-luxury-plus-diesel-at", trimId: "carens-luxury-plus", name: "1.5L Diesel AT" },
+  { id: "carens-luxury-plus-turbo", trimId: "carens-luxury-plus", name: "1.4L Turbo Petrol DCT" },
+  
+  // EV6 Variants
+  { id: "ev6-gt-line-rwd", trimId: "ev6-gt-line", name: "77.4 kWh RWD" },
+  { id: "ev6-gt-line-awd-ev", trimId: "ev6-gt-line-awd", name: "77.4 kWh AWD" },
+  { id: "ev6-gt-ev", trimId: "ev6-gt", name: "77.4 kWh AWD GT" },
+
+  // ============ HONDA VARIANTS ============
+  // City Variants
+  { id: "city-v-petrol", trimId: "city-v", name: "1.5L Petrol MT" },
+  { id: "city-v-cvt", trimId: "city-v", name: "1.5L Petrol CVT" },
+  { id: "city-vx-petrol", trimId: "city-vx", name: "1.5L Petrol MT" },
+  { id: "city-vx-cvt", trimId: "city-vx", name: "1.5L Petrol CVT" },
+  { id: "city-zx-petrol", trimId: "city-zx", name: "1.5L Petrol MT" },
+  { id: "city-zx-cvt", trimId: "city-zx", name: "1.5L Petrol CVT" },
+  { id: "city-zx-hybrid", trimId: "city-zx", name: "1.5L e:HEV Hybrid" },
+  
+  // Amaze Variants
+  { id: "amaze-e-petrol", trimId: "amaze-e", name: "1.2L Petrol MT" },
+  { id: "amaze-s-petrol", trimId: "amaze-s", name: "1.2L Petrol MT" },
+  { id: "amaze-s-cvt", trimId: "amaze-s", name: "1.2L Petrol CVT" },
+  { id: "amaze-vx-petrol", trimId: "amaze-vx", name: "1.2L Petrol MT" },
+  { id: "amaze-vx-cvt", trimId: "amaze-vx", name: "1.2L Petrol CVT" },
+  { id: "amaze-zx-petrol", trimId: "amaze-zx", name: "1.2L Petrol MT" },
+  { id: "amaze-zx-cvt", trimId: "amaze-zx", name: "1.2L Petrol CVT" },
+  
+  // Elevate Variants
+  { id: "elevate-sv-petrol", trimId: "elevate-sv", name: "1.5L Petrol MT" },
+  { id: "elevate-v-petrol", trimId: "elevate-v", name: "1.5L Petrol MT" },
+  { id: "elevate-v-cvt", trimId: "elevate-v", name: "1.5L Petrol CVT" },
+  { id: "elevate-vx-petrol", trimId: "elevate-vx", name: "1.5L Petrol MT" },
+  { id: "elevate-vx-cvt", trimId: "elevate-vx", name: "1.5L Petrol CVT" },
+  { id: "elevate-zx-petrol", trimId: "elevate-zx", name: "1.5L Petrol MT" },
+  { id: "elevate-zx-cvt", trimId: "elevate-zx", name: "1.5L Petrol CVT" },
+  
+  // Jazz Variants
+  { id: "jazz-v-petrol", trimId: "jazz-v", name: "1.2L Petrol MT" },
+  { id: "jazz-v-cvt", trimId: "jazz-v", name: "1.2L Petrol CVT" },
+  { id: "jazz-vx-petrol", trimId: "jazz-vx", name: "1.2L Petrol MT" },
+  { id: "jazz-vx-cvt", trimId: "jazz-vx", name: "1.2L Petrol CVT" },
+  { id: "jazz-zx-petrol", trimId: "jazz-zx", name: "1.2L Petrol MT" },
+  { id: "jazz-zx-cvt", trimId: "jazz-zx", name: "1.2L Petrol CVT" },
+  
+  // WR-V Variants
+  { id: "wrv-sv-petrol", trimId: "wrv-sv", name: "1.2L Petrol MT" },
+  { id: "wrv-vx-petrol", trimId: "wrv-vx", name: "1.2L Petrol MT" },
+  { id: "wrv-zx-petrol", trimId: "wrv-zx", name: "1.2L Petrol MT" },
+  
+  // CR-V Variants
+  { id: "crv-2wd-petrol", trimId: "crv-2wd", name: "2.0L Petrol CVT" },
+  { id: "crv-awd-petrol", trimId: "crv-awd", name: "2.0L Petrol CVT AWD" },
+
+  // ============ TOYOTA VARIANTS ============
+  // Innova Variants
+  { id: "innova-g-petrol", trimId: "innova-g", name: "2.7L Petrol MT" },
+  { id: "innova-g-diesel", trimId: "innova-g", name: "2.4L Diesel MT" },
+  { id: "innova-gx-petrol", trimId: "innova-gx", name: "2.7L Petrol MT" },
+  { id: "innova-gx-diesel", trimId: "innova-gx", name: "2.4L Diesel MT" },
+  { id: "innova-vx-diesel", trimId: "innova-vx", name: "2.4L Diesel MT" },
+  { id: "innova-vx-diesel-at", trimId: "innova-vx", name: "2.4L Diesel AT" },
+  { id: "innova-zx-diesel", trimId: "innova-zx", name: "2.4L Diesel MT" },
+  { id: "innova-zx-diesel-at", trimId: "innova-zx", name: "2.4L Diesel AT" },
+  
+  // Fortuner Variants
+  { id: "fortuner-4x2-at-petrol", trimId: "fortuner-4x2-at", name: "2.7L Petrol AT" },
+  { id: "fortuner-4x2-at-diesel", trimId: "fortuner-4x2-at", name: "2.8L Diesel AT" },
+  { id: "fortuner-4x2-mt-diesel", trimId: "fortuner-4x2-mt", name: "2.8L Diesel MT" },
+  { id: "fortuner-4x4-at-diesel", trimId: "fortuner-4x4-at", name: "2.8L Diesel AT 4WD" },
+  { id: "fortuner-legender-diesel", trimId: "fortuner-legender", name: "2.8L Diesel AT 4WD" },
+  { id: "fortuner-gr-sport-diesel", trimId: "fortuner-gr-sport", name: "2.8L Diesel AT 4WD" },
+  
+  // Glanza Variants
+  { id: "glanza-e-petrol", trimId: "glanza-e", name: "1.2L Petrol MT" },
+  { id: "glanza-g-petrol", trimId: "glanza-g", name: "1.2L Petrol MT" },
+  { id: "glanza-g-amt", trimId: "glanza-g", name: "1.2L Petrol AMT" },
+  { id: "glanza-g-cng", trimId: "glanza-g", name: "1.2L CNG MT" },
+  { id: "glanza-v-petrol", trimId: "glanza-v", name: "1.2L Petrol MT" },
+  { id: "glanza-v-amt", trimId: "glanza-v", name: "1.2L Petrol AMT" },
+  
+  // Urban Cruiser Variants
+  { id: "urban_cruiser-e-petrol", trimId: "urban_cruiser-e", name: "1.5L Petrol MT" },
+  { id: "urban_cruiser-s-petrol", trimId: "urban_cruiser-s", name: "1.5L Petrol MT" },
+  { id: "urban_cruiser-g-petrol", trimId: "urban_cruiser-g", name: "1.5L Petrol MT" },
+  { id: "urban_cruiser-g-at", trimId: "urban_cruiser-g", name: "1.5L Petrol AT" },
+  { id: "urban_cruiser-v-petrol", trimId: "urban_cruiser-v", name: "1.5L Petrol MT" },
+  { id: "urban_cruiser-v-at", trimId: "urban_cruiser-v", name: "1.5L Petrol AT" },
+  
+  // Camry Variants
+  { id: "camry-hybrid-ev", trimId: "camry-hybrid", name: "2.5L Hybrid CVT" },
+  
+  // Vellfire Variants
+  { id: "vellfire-executive-lounge-petrol", trimId: "vellfire-executive-lounge", name: "2.5L Petrol AT" },
+  { id: "vellfire-hybrid-ev", trimId: "vellfire-hybrid", name: "2.5L Hybrid CVT" },
+  
+  // Hilux Variants
+  { id: "hilux-std-diesel", trimId: "hilux-std", name: "2.8L Diesel MT" },
+  { id: "hilux-high-diesel", trimId: "hilux-high", name: "2.8L Diesel MT" },
+  { id: "hilux-high-diesel-at", trimId: "hilux-high", name: "2.8L Diesel AT 4WD" },
+  
+  // Innova Hycross Variants
+  { id: "hycross-gx-petrol", trimId: "hycross-gx", name: "2.0L Petrol CVT" },
+  { id: "hycross-gx-hybrid", trimId: "hycross-gx", name: "2.0L Hybrid CVT" },
+  { id: "hycross-vx-petrol", trimId: "hycross-vx", name: "2.0L Petrol CVT" },
+  { id: "hycross-vx-hybrid", trimId: "hycross-vx", name: "2.0L Hybrid CVT" },
+  { id: "hycross-zx-petrol", trimId: "hycross-zx", name: "2.0L Petrol CVT" },
+  { id: "hycross-zx-hybrid", trimId: "hycross-zx", name: "2.0L Hybrid CVT" },
+  { id: "hycross-zx-o-hybrid", trimId: "hycross-zx-o", name: "2.0L Hybrid CVT" },
+
+  // ============ MERCEDES-BENZ VARIANTS ============
+  // A-Class Variants
+  { id: "a-class-a200-petrol", trimId: "a-class-a200", name: "1.3L Turbo Petrol DCT" },
+  { id: "a-class-a200d-diesel", trimId: "a-class-a200d", name: "2.0L Diesel DCT" },
+  { id: "a-class-amg-a35-petrol", trimId: "a-class-amg-a35", name: "2.0L Turbo Petrol DCT AWD" },
+  
+  // C-Class Variants
+  { id: "c-class-c200-petrol", trimId: "c-class-c200", name: "1.5L Turbo Petrol AT" },
+  { id: "c-class-c220d-diesel", trimId: "c-class-c220d", name: "2.0L Diesel AT" },
+  { id: "c-class-c300d-diesel", trimId: "c-class-c300d", name: "2.0L Diesel AT" },
+  
+  // E-Class Variants
+  { id: "e-class-e200-petrol", trimId: "e-class-e200", name: "2.0L Turbo Petrol AT" },
+  { id: "e-class-e200-exclusive-petrol", trimId: "e-class-e200-exclusive", name: "2.0L Turbo Petrol AT" },
+  { id: "e-class-e220d-diesel", trimId: "e-class-e220d", name: "2.0L Diesel AT" },
+  { id: "e-class-e350d-diesel", trimId: "e-class-e350d", name: "3.0L V6 Diesel AT" },
+  
+  // S-Class Variants
+  { id: "s-class-s350d-diesel", trimId: "s-class-s350d", name: "2.9L Diesel AT" },
+  { id: "s-class-s400d-diesel", trimId: "s-class-s400d", name: "3.0L Diesel AT" },
+  { id: "s-class-s450-petrol", trimId: "s-class-s450", name: "3.0L Turbo Petrol AT" },
+  { id: "s-class-maybach-petrol", trimId: "s-class-maybach", name: "4.0L V8 Turbo Petrol AT" },
+  
+  // GLC Variants
+  { id: "glc-200-petrol", trimId: "glc-200", name: "2.0L Turbo Petrol AT" },
+  { id: "glc-220d-diesel", trimId: "glc-220d", name: "2.0L Diesel AT" },
+  { id: "glc-300-petrol", trimId: "glc-300", name: "2.0L Turbo Petrol AT" },
+  { id: "glc-amg-43-petrol", trimId: "glc-amg-43", name: "3.0L V6 Turbo Petrol AT AWD" },
+  
+  // GLA Variants
+  { id: "gla-200-petrol", trimId: "gla-200", name: "1.3L Turbo Petrol DCT" },
+  { id: "gla-220d-diesel", trimId: "gla-220d", name: "2.0L Diesel DCT" },
+  { id: "gla-amg-35-petrol", trimId: "gla-amg-35", name: "2.0L Turbo Petrol DCT AWD" },
+  
+  // GLE Variants
+  { id: "gle-300d-diesel", trimId: "gle-300d", name: "2.0L Diesel AT" },
+  { id: "gle-400d-diesel", trimId: "gle-400d", name: "3.0L V6 Diesel AT AWD" },
+  { id: "gle-450-petrol", trimId: "gle-450", name: "3.0L Turbo Petrol AT AWD" },
+  { id: "gle-amg-53-petrol", trimId: "gle-amg-53", name: "3.0L Turbo Petrol AT AWD" },
+  { id: "gle-amg-63s-petrol", trimId: "gle-amg-63s", name: "4.0L V8 Turbo Petrol AT AWD" },
+  
+  // GLS Variants
+  { id: "gls-400d-diesel", trimId: "gls-400d", name: "3.0L V6 Diesel AT AWD" },
+  { id: "gls-450-petrol", trimId: "gls-450", name: "3.0L Turbo Petrol AT AWD" },
+  { id: "gls-maybach-600-petrol", trimId: "gls-maybach-600", name: "4.0L V8 Turbo Petrol AT AWD" },
+  
+  // AMG GT Variants
+  { id: "amg-gt-coupe-petrol", trimId: "amg-gt-coupe", name: "4.0L V8 Turbo Petrol AT" },
+  { id: "amg-gt-roadster-petrol", trimId: "amg-gt-roadster", name: "4.0L V8 Turbo Petrol AT" },
+  { id: "amg-gt-63s-petrol", trimId: "amg-gt-63s", name: "4.0L V8 Turbo Petrol AT AWD" },
+  
+  // EQC Variants
+  { id: "eqc-400-ev", trimId: "eqc-400", name: "80 kWh Electric AWD" },
+
+  // ============ BMW VARIANTS ============
+  // 1 Series Variants
+  { id: "1-series-118i-petrol", trimId: "1-series-118i", name: "1.5L Turbo Petrol AT" },
+  
+  // 2 Series Variants
+  { id: "2-series-220d-diesel", trimId: "2-series-220d", name: "2.0L Diesel AT" },
+  { id: "2-series-gran-coupe-petrol", trimId: "2-series-gran-coupe", name: "2.0L Turbo Petrol AT" },
+  
+  // 3 Series Variants
+  { id: "3-series-320d-diesel", trimId: "3-series-320d", name: "2.0L Diesel AT" },
+  { id: "3-series-330i-petrol", trimId: "3-series-330i", name: "2.0L Turbo Petrol AT" },
+  { id: "3-series-320ld-diesel", trimId: "3-series-320ld", name: "2.0L Diesel AT" },
+  { id: "3-series-m340i-petrol", trimId: "3-series-m340i", name: "3.0L Turbo Petrol AT AWD" },
+  
+  // 5 Series Variants
+  { id: "5-series-520d-diesel", trimId: "5-series-520d", name: "2.0L Diesel AT" },
+  { id: "5-series-530i-petrol", trimId: "5-series-530i", name: "2.0L Turbo Petrol AT" },
+  { id: "5-series-530d-diesel", trimId: "5-series-530d", name: "3.0L Diesel AT" },
+  { id: "5-series-m550i-petrol", trimId: "5-series-m550i", name: "4.4L V8 Turbo Petrol AT AWD" },
+  
+  // 7 Series Variants
+  { id: "7-series-730ld-diesel", trimId: "7-series-730ld", name: "3.0L Diesel AT" },
+  { id: "7-series-740i-petrol", trimId: "7-series-740i", name: "3.0L Turbo Petrol AT" },
+  { id: "7-series-745le-hybrid", trimId: "7-series-745le", name: "3.0L Plug-in Hybrid AT" },
+  { id: "7-series-m760li-petrol", trimId: "7-series-m760li", name: "6.6L V12 Turbo Petrol AT AWD" },
+  
+  // X1 Variants
+  { id: "x1-sdrive18i-petrol", trimId: "x1-sdrive18i", name: "1.5L Turbo Petrol AT" },
+  { id: "x1-sdrive20d-diesel", trimId: "x1-sdrive20d", name: "2.0L Diesel AT" },
+  { id: "x1-xdrive20d-diesel", trimId: "x1-xdrive20d", name: "2.0L Diesel AT AWD" },
+  
+  // X3 Variants
+  { id: "x3-xdrive20d-diesel", trimId: "x3-xdrive20d", name: "2.0L Diesel AT AWD" },
+  { id: "x3-xdrive30i-petrol", trimId: "x3-xdrive30i", name: "2.0L Turbo Petrol AT AWD" },
+  { id: "x3-m40i-petrol", trimId: "x3-m40i", name: "3.0L Turbo Petrol AT AWD" },
+  
+  // X5 Variants
+  { id: "x5-xdrive30d-diesel", trimId: "x5-xdrive30d", name: "3.0L Diesel AT AWD" },
+  { id: "x5-xdrive40i-petrol", trimId: "x5-xdrive40i", name: "3.0L Turbo Petrol AT AWD" },
+  { id: "x5-m50i-petrol", trimId: "x5-m50i", name: "4.4L V8 Turbo Petrol AT AWD" },
+  { id: "x5-m-petrol", trimId: "x5-m", name: "4.4L V8 Turbo Petrol AT AWD" },
+  
+  // X7 Variants
+  { id: "x7-xdrive30d-diesel", trimId: "x7-xdrive30d", name: "3.0L Diesel AT AWD" },
+  { id: "x7-xdrive40i-petrol", trimId: "x7-xdrive40i", name: "3.0L Turbo Petrol AT AWD" },
+  { id: "x7-m60i-petrol", trimId: "x7-m60i", name: "4.4L V8 Turbo Petrol AT AWD" },
+  
+  // iX Variants
+  { id: "ix-xdrive40-ev", trimId: "ix-xdrive40", name: "76.6 kWh Electric AWD" },
+  { id: "ix-xdrive50-ev", trimId: "ix-xdrive50", name: "111.5 kWh Electric AWD" },
+  { id: "ix-m60-ev", trimId: "ix-m60", name: "111.5 kWh Electric AWD" },
+  
+  // i4 Variants
+  { id: "i4-edrive40-ev", trimId: "i4-edrive40", name: "83.9 kWh Electric RWD" },
+  { id: "i4-m50-ev", trimId: "i4-m50", name: "83.9 kWh Electric AWD" },
+  
+  // i7 Variants
+  { id: "i7-xdrive60-ev", trimId: "i7-xdrive60", name: "101.7 kWh Electric AWD" },
+  { id: "i7-m70-ev", trimId: "i7-m70", name: "101.7 kWh Electric AWD" },
+
+  // ============ AUDI VARIANTS ============
+  // A3 Variants
+  { id: "a3-premium-petrol", trimId: "a3-premium", name: "1.4L TFSI DCT" },
+  { id: "a3-premium-plus-petrol", trimId: "a3-premium-plus", name: "1.4L TFSI DCT" },
+  { id: "a3-technology-petrol", trimId: "a3-technology", name: "1.4L TFSI DCT" },
+  
+  // A4 Variants
+  { id: "a4-premium-petrol", trimId: "a4-premium", name: "2.0L TFSI DCT" },
+  { id: "a4-premium-plus-petrol", trimId: "a4-premium-plus", name: "2.0L TFSI DCT" },
+  { id: "a4-technology-petrol", trimId: "a4-technology", name: "2.0L TFSI DCT" },
+  
+  // A6 Variants
+  { id: "a6-premium-petrol", trimId: "a6-premium", name: "2.0L TFSI DCT" },
+  { id: "a6-premium-plus-petrol", trimId: "a6-premium-plus", name: "2.0L TFSI DCT" },
+  { id: "a6-technology-petrol", trimId: "a6-technology", name: "3.0L TFSI DCT Quattro" },
+  
+  // A8 Variants
+  { id: "a8-l-petrol", trimId: "a8-l", name: "3.0L TFSI Tiptronic Quattro" },
+  { id: "a8-l-plus-petrol", trimId: "a8-l-plus", name: "4.0L TFSI Tiptronic Quattro" },
+  
+  // Q2 Variants
+  { id: "q2-premium-petrol", trimId: "q2-premium", name: "2.0L TFSI DCT" },
+  { id: "q2-technology-petrol", trimId: "q2-technology", name: "2.0L TFSI DCT" },
+  
+  // Q3 Variants
+  { id: "q3-premium-petrol", trimId: "q3-premium", name: "2.0L TFSI DCT" },
+  { id: "q3-premium-plus-petrol", trimId: "q3-premium-plus", name: "2.0L TFSI DCT" },
+  { id: "q3-technology-petrol", trimId: "q3-technology", name: "2.0L TFSI DCT Quattro" },
+  
+  // Q5 Variants
+  { id: "q5-premium-plus-petrol", trimId: "q5-premium-plus", name: "2.0L TFSI DCT Quattro" },
+  { id: "q5-technology-petrol", trimId: "q5-technology", name: "2.0L TFSI DCT Quattro" },
+  
+  // Q7 Variants
+  { id: "q7-premium-petrol", trimId: "q7-premium", name: "2.0L TFSI Tiptronic Quattro" },
+  { id: "q7-premium-plus-petrol", trimId: "q7-premium-plus", name: "3.0L TFSI Tiptronic Quattro" },
+  { id: "q7-technology-petrol", trimId: "q7-technology", name: "3.0L TFSI Tiptronic Quattro" },
+  
+  // Q8 Variants
+  { id: "q8-celebration-petrol", trimId: "q8-celebration", name: "3.0L TFSI Tiptronic Quattro" },
+  { id: "q8-technology-petrol", trimId: "q8-technology", name: "3.0L TFSI Tiptronic Quattro" },
+  
+  // e-tron Variants
+  { id: "etron-50-ev", trimId: "etron-50", name: "71 kWh Electric Quattro" },
+  { id: "etron-55-ev", trimId: "etron-55", name: "95 kWh Electric Quattro" },
+  { id: "etron-gt-ev", trimId: "etron-gt", name: "93.4 kWh Electric Quattro" },
+  { id: "etron-rs-gt-ev", trimId: "etron-rs-gt", name: "93.4 kWh Electric Quattro" },
+
+  // ============ VOLKSWAGEN VARIANTS ============
+  // Polo Variants
+  { id: "polo-trendline-petrol", trimId: "polo-trendline", name: "1.0L TSI MT" },
+  { id: "polo-comfortline-petrol", trimId: "polo-comfortline", name: "1.0L TSI MT" },
+  { id: "polo-highline-petrol", trimId: "polo-highline", name: "1.0L TSI MT" },
+  { id: "polo-highline-at", trimId: "polo-highline", name: "1.0L TSI AT" },
+  { id: "polo-gt-petrol", trimId: "polo-gt", name: "1.0L TSI AT" },
+  
+  // Virtus Variants
+  { id: "virtus-comfortline-petrol", trimId: "virtus-comfortline", name: "1.0L TSI MT" },
+  { id: "virtus-comfortline-at", trimId: "virtus-comfortline", name: "1.0L TSI AT" },
+  { id: "virtus-highline-petrol", trimId: "virtus-highline", name: "1.0L TSI MT" },
+  { id: "virtus-highline-at", trimId: "virtus-highline", name: "1.0L TSI AT" },
+  { id: "virtus-topline-at", trimId: "virtus-topline", name: "1.0L TSI AT" },
+  { id: "virtus-gt-dsg", trimId: "virtus-gt", name: "1.5L TSI DSG" },
+  { id: "virtus-gt-plus-dsg", trimId: "virtus-gt-plus", name: "1.5L TSI DSG" },
+  
+  // Taigun Variants
+  { id: "taigun-comfortline-petrol", trimId: "taigun-comfortline", name: "1.0L TSI MT" },
+  { id: "taigun-comfortline-at", trimId: "taigun-comfortline", name: "1.0L TSI AT" },
+  { id: "taigun-highline-petrol", trimId: "taigun-highline", name: "1.0L TSI MT" },
+  { id: "taigun-highline-at", trimId: "taigun-highline", name: "1.0L TSI AT" },
+  { id: "taigun-topline-at", trimId: "taigun-topline", name: "1.0L TSI AT" },
+  { id: "taigun-gt-dsg", trimId: "taigun-gt", name: "1.5L TSI DSG" },
+  { id: "taigun-gt-plus-dsg", trimId: "taigun-gt-plus", name: "1.5L TSI DSG" },
+  
+  // Tiguan Variants
+  { id: "tiguan-elegance-petrol", trimId: "tiguan-elegance", name: "2.0L TSI DSG AWD" },
+  { id: "tiguan-r-line-petrol", trimId: "tiguan-r-line", name: "2.0L TSI DSG AWD" },
+  
+  // Vento Variants
+  { id: "vento-trendline-petrol", trimId: "vento-trendline", name: "1.0L TSI MT" },
+  { id: "vento-comfortline-petrol", trimId: "vento-comfortline", name: "1.0L TSI MT" },
+  { id: "vento-comfortline-at", trimId: "vento-comfortline", name: "1.0L TSI AT" },
+  { id: "vento-highline-petrol", trimId: "vento-highline", name: "1.0L TSI MT" },
+  { id: "vento-highline-at", trimId: "vento-highline", name: "1.0L TSI AT" },
+  { id: "vento-highline-plus-at", trimId: "vento-highline-plus", name: "1.0L TSI AT" },
+  
+  // Passat Variants
+  { id: "passat-comfortline-diesel", trimId: "passat-comfortline", name: "2.0L TDI DSG" },
+  { id: "passat-highline-diesel", trimId: "passat-highline", name: "2.0L TDI DSG" },
+
+  // ============ SKODA VARIANTS ============
+  // Slavia Variants
+  { id: "slavia-active-petrol", trimId: "slavia-active", name: "1.0L TSI MT" },
+  { id: "slavia-ambition-petrol", trimId: "slavia-ambition", name: "1.0L TSI MT" },
+  { id: "slavia-ambition-at", trimId: "slavia-ambition", name: "1.0L TSI AT" },
+  { id: "slavia-style-petrol", trimId: "slavia-style", name: "1.0L TSI MT" },
+  { id: "slavia-style-at", trimId: "slavia-style", name: "1.0L TSI AT" },
+  { id: "slavia-style-dsg", trimId: "slavia-style", name: "1.5L TSI DSG" },
+  { id: "slavia-monte-carlo-dsg", trimId: "slavia-monte-carlo", name: "1.5L TSI DSG" },
+  
+  // Kushaq Variants
+  { id: "kushaq-active-petrol", trimId: "kushaq-active", name: "1.0L TSI MT" },
+  { id: "kushaq-ambition-petrol", trimId: "kushaq-ambition", name: "1.0L TSI MT" },
+  { id: "kushaq-ambition-at", trimId: "kushaq-ambition", name: "1.0L TSI AT" },
+  { id: "kushaq-style-petrol", trimId: "kushaq-style", name: "1.0L TSI MT" },
+  { id: "kushaq-style-at", trimId: "kushaq-style", name: "1.0L TSI AT" },
+  { id: "kushaq-style-dsg", trimId: "kushaq-style", name: "1.5L TSI DSG" },
+  { id: "kushaq-monte-carlo-dsg", trimId: "kushaq-monte-carlo", name: "1.5L TSI DSG" },
+  
+  // Octavia Variants
+  { id: "octavia-ambition-petrol", trimId: "octavia-ambition", name: "2.0L TSI DSG" },
+  { id: "octavia-style-petrol", trimId: "octavia-style", name: "2.0L TSI DSG" },
+  { id: "octavia-l-k-petrol", trimId: "octavia-l-k", name: "2.0L TSI DSG" },
+  { id: "octavia-rs-petrol", trimId: "octavia-rs", name: "2.0L TSI DSG" },
+  
+  // Superb Variants
+  { id: "superb-sportline-petrol", trimId: "superb-sportline", name: "2.0L TSI DSG" },
+  { id: "superb-l-k-petrol", trimId: "superb-l-k", name: "2.0L TSI DSG" },
+  
+  // Kodiaq Variants
+  { id: "kodiaq-style-petrol", trimId: "kodiaq-style", name: "2.0L TSI DSG AWD" },
+  { id: "kodiaq-l-k-petrol", trimId: "kodiaq-l-k", name: "2.0L TSI DSG AWD" },
+  { id: "kodiaq-sportline-petrol", trimId: "kodiaq-sportline", name: "2.0L TSI DSG AWD" },
+
+  // ============ RENAULT VARIANTS ============
+  // Kwid Variants
+  { id: "kwid-rxe-petrol", trimId: "kwid-rxe", name: "0.8L Petrol MT" },
+  { id: "kwid-rxl-petrol", trimId: "kwid-rxl", name: "0.8L Petrol MT" },
+  { id: "kwid-rxt-petrol", trimId: "kwid-rxt", name: "1.0L Petrol MT" },
+  { id: "kwid-rxt-amt", trimId: "kwid-rxt", name: "1.0L Petrol AMT" },
+  { id: "kwid-rxt-o-petrol", trimId: "kwid-rxt-o", name: "1.0L Petrol MT" },
+  { id: "kwid-rxt-o-amt", trimId: "kwid-rxt-o", name: "1.0L Petrol AMT" },
+  { id: "kwid-climber-petrol", trimId: "kwid-climber", name: "1.0L Petrol MT" },
+  { id: "kwid-climber-amt", trimId: "kwid-climber", name: "1.0L Petrol AMT" },
+  
+  // Triber Variants
+  { id: "triber-rxe-petrol", trimId: "triber-rxe", name: "1.0L Petrol MT" },
+  { id: "triber-rxl-petrol", trimId: "triber-rxl", name: "1.0L Petrol MT" },
+  { id: "triber-rxt-petrol", trimId: "triber-rxt", name: "1.0L Petrol MT" },
+  { id: "triber-rxt-amt", trimId: "triber-rxt", name: "1.0L Petrol AMT" },
+  { id: "triber-rxz-petrol", trimId: "triber-rxz", name: "1.0L Petrol MT" },
+  { id: "triber-rxz-amt", trimId: "triber-rxz", name: "1.0L Petrol AMT" },
+  
+  // Kiger Variants
+  { id: "kiger-rxe-petrol", trimId: "kiger-rxe", name: "1.0L Petrol MT" },
+  { id: "kiger-rxl-petrol", trimId: "kiger-rxl", name: "1.0L Petrol MT" },
+  { id: "kiger-rxl-amt", trimId: "kiger-rxl", name: "1.0L Petrol AMT" },
+  { id: "kiger-rxt-petrol", trimId: "kiger-rxt", name: "1.0L Petrol MT" },
+  { id: "kiger-rxt-turbo", trimId: "kiger-rxt", name: "1.0L Turbo Petrol MT" },
+  { id: "kiger-rxt-turbo-cvt", trimId: "kiger-rxt", name: "1.0L Turbo Petrol CVT" },
+  { id: "kiger-rxz-petrol", trimId: "kiger-rxz", name: "1.0L Petrol MT" },
+  { id: "kiger-rxz-turbo", trimId: "kiger-rxz", name: "1.0L Turbo Petrol MT" },
+  { id: "kiger-rxz-turbo-cvt", trimId: "kiger-rxz", name: "1.0L Turbo Petrol CVT" },
+  
+  // Duster Variants
+  { id: "duster-rxe-petrol", trimId: "duster-rxe", name: "1.5L Petrol MT" },
+  { id: "duster-rxs-petrol", trimId: "duster-rxs", name: "1.5L Petrol MT" },
+  { id: "duster-rxs-cvt", trimId: "duster-rxs", name: "1.3L Turbo Petrol CVT" },
+  { id: "duster-rxz-petrol", trimId: "duster-rxz", name: "1.5L Petrol MT" },
+  { id: "duster-rxz-turbo-cvt", trimId: "duster-rxz", name: "1.3L Turbo Petrol CVT" },
+
+  // ============ NISSAN VARIANTS ============
+  // Magnite Variants
+  { id: "magnite-xe-petrol", trimId: "magnite-xe", name: "1.0L Petrol MT" },
+  { id: "magnite-xl-petrol", trimId: "magnite-xl", name: "1.0L Petrol MT" },
+  { id: "magnite-xv-petrol", trimId: "magnite-xv", name: "1.0L Petrol MT" },
+  { id: "magnite-xv-turbo", trimId: "magnite-xv", name: "1.0L Turbo Petrol MT" },
+  { id: "magnite-xv-turbo-cvt", trimId: "magnite-xv", name: "1.0L Turbo Petrol CVT" },
+  { id: "magnite-xv-premium-petrol", trimId: "magnite-xv-premium", name: "1.0L Petrol MT" },
+  { id: "magnite-xv-premium-turbo", trimId: "magnite-xv-premium", name: "1.0L Turbo Petrol MT" },
+  { id: "magnite-xv-premium-turbo-cvt", trimId: "magnite-xv-premium", name: "1.0L Turbo Petrol CVT" },
+  
+  // Kicks Variants
+  { id: "kicks-xl-petrol", trimId: "kicks-xl", name: "1.5L Petrol MT" },
+  { id: "kicks-xv-petrol", trimId: "kicks-xv", name: "1.5L Petrol MT" },
+  { id: "kicks-xv-cvt", trimId: "kicks-xv", name: "1.5L Petrol CVT" },
+  { id: "kicks-xv-premium-petrol", trimId: "kicks-xv-premium", name: "1.5L Petrol MT" },
+  { id: "kicks-xv-premium-cvt", trimId: "kicks-xv-premium", name: "1.5L Petrol CVT" },
+  
+  // X-Trail Variants
+  { id: "xtrail-sv-hybrid", trimId: "xtrail-sv", name: "1.5L e-POWER Hybrid" },
+  { id: "xtrail-sl-hybrid", trimId: "xtrail-sl", name: "1.5L e-POWER Hybrid" },
+
+  // ============ MG VARIANTS ============
+  // Hector Variants
+  { id: "hector-style-petrol", trimId: "hector-style", name: "1.5L Turbo Petrol MT" },
+  { id: "hector-style-diesel", trimId: "hector-style", name: "2.0L Diesel MT" },
+  { id: "hector-shine-petrol", trimId: "hector-shine", name: "1.5L Turbo Petrol MT" },
+  { id: "hector-shine-diesel", trimId: "hector-shine", name: "2.0L Diesel MT" },
+  { id: "hector-smart-petrol", trimId: "hector-smart", name: "1.5L Turbo Petrol MT" },
+  { id: "hector-smart-petrol-cvt", trimId: "hector-smart", name: "1.5L Turbo Petrol CVT" },
+  { id: "hector-smart-diesel", trimId: "hector-smart", name: "2.0L Diesel MT" },
+  { id: "hector-sharp-petrol", trimId: "hector-sharp", name: "1.5L Turbo Petrol MT" },
+  { id: "hector-sharp-petrol-cvt", trimId: "hector-sharp", name: "1.5L Turbo Petrol CVT" },
+  { id: "hector-sharp-diesel", trimId: "hector-sharp", name: "2.0L Diesel MT" },
+  { id: "hector-select-petrol-cvt", trimId: "hector-select", name: "1.5L Turbo Petrol CVT" },
+  { id: "hector-blackstorm-petrol-cvt", trimId: "hector-blackstorm", name: "1.5L Turbo Petrol CVT" },
+  { id: "hector-blackstorm-diesel", trimId: "hector-blackstorm", name: "2.0L Diesel MT" },
+  
+  // Astor Variants
+  { id: "astor-style-petrol", trimId: "astor-style", name: "1.5L Petrol MT" },
+  { id: "astor-super-petrol", trimId: "astor-super", name: "1.5L Petrol MT" },
+  { id: "astor-super-cvt", trimId: "astor-super", name: "1.5L Petrol CVT" },
+  { id: "astor-smart-petrol", trimId: "astor-smart", name: "1.5L Petrol MT" },
+  { id: "astor-smart-cvt", trimId: "astor-smart", name: "1.5L Petrol CVT" },
+  { id: "astor-smart-turbo-at", trimId: "astor-smart", name: "1.3L Turbo Petrol AT" },
+  { id: "astor-sharp-turbo-at", trimId: "astor-sharp", name: "1.3L Turbo Petrol AT" },
+  { id: "astor-savvy-turbo-at", trimId: "astor-savvy", name: "1.3L Turbo Petrol AT" },
+  
+  // ZS EV Variants
+  { id: "zs-ev-excite-ev", trimId: "zs-ev-excite", name: "50.3 kWh Electric" },
+  { id: "zs-ev-exclusive-ev", trimId: "zs-ev-exclusive", name: "50.3 kWh Electric" },
+  { id: "zs-ev-essence-ev", trimId: "zs-ev-essence", name: "50.3 kWh Electric" },
+  
+  // Gloster Variants
+  { id: "gloster-super-diesel", trimId: "gloster-super", name: "2.0L Twin Turbo Diesel AT" },
+  { id: "gloster-smart-diesel", trimId: "gloster-smart", name: "2.0L Twin Turbo Diesel AT" },
+  { id: "gloster-sharp-diesel", trimId: "gloster-sharp", name: "2.0L Twin Turbo Diesel AT" },
+  { id: "gloster-savvy-diesel", trimId: "gloster-savvy", name: "2.0L Twin Turbo Diesel AT 4WD" },
+  { id: "gloster-storm-track-diesel", trimId: "gloster-storm-track", name: "2.0L Twin Turbo Diesel AT 4WD" },
+  
+  // Comet Variants
+  { id: "comet-pace-ev", trimId: "comet-pace", name: "17.3 kWh Electric" },
+  { id: "comet-play-ev", trimId: "comet-play", name: "17.3 kWh Electric" },
+  { id: "comet-plush-ev", trimId: "comet-plush", name: "17.3 kWh Electric" },
+
+  // ============ JEEP VARIANTS ============
+  // Compass Variants
+  { id: "compass-sport-petrol", trimId: "compass-sport", name: "1.4L Turbo Petrol MT" },
+  { id: "compass-sport-diesel", trimId: "compass-sport", name: "2.0L Diesel MT" },
+  { id: "compass-longitude-petrol", trimId: "compass-longitude", name: "1.4L Turbo Petrol DCT" },
+  { id: "compass-longitude-diesel", trimId: "compass-longitude", name: "2.0L Diesel MT" },
+  { id: "compass-limited-petrol", trimId: "compass-limited", name: "1.4L Turbo Petrol DCT" },
+  { id: "compass-limited-diesel", trimId: "compass-limited", name: "2.0L Diesel MT" },
+  { id: "compass-limited-diesel-at", trimId: "compass-limited", name: "2.0L Diesel AT" },
+  { id: "compass-limited-o-diesel-at", trimId: "compass-limited-o", name: "2.0L Diesel AT" },
+  { id: "compass-model-s-diesel-at", trimId: "compass-model-s", name: "2.0L Diesel AT" },
+  { id: "compass-model-s-diesel-awd", trimId: "compass-model-s", name: "2.0L Diesel AT 4WD" },
+  { id: "compass-trailhawk-diesel-awd", trimId: "compass-trailhawk", name: "2.0L Diesel AT 4WD" },
+  
+  // Meridian Variants
+  { id: "meridian-limited-diesel", trimId: "meridian-limited", name: "2.0L Diesel AT" },
+  { id: "meridian-limited-o-diesel", trimId: "meridian-limited-o", name: "2.0L Diesel AT" },
+  { id: "meridian-overland-diesel-awd", trimId: "meridian-overland", name: "2.0L Diesel AT 4WD" },
+  
+  // Wrangler Variants
+  { id: "wrangler-sport-petrol", trimId: "wrangler-sport", name: "2.0L Turbo Petrol AT 4WD" },
+  { id: "wrangler-rubicon-petrol", trimId: "wrangler-rubicon", name: "2.0L Turbo Petrol AT 4WD" },
+  { id: "wrangler-sahara-petrol", trimId: "wrangler-sahara", name: "2.0L Turbo Petrol AT 4WD" },
+  
+  // Grand Cherokee Variants
+  { id: "grand-cherokee-limited-petrol", trimId: "grand-cherokee-limited", name: "2.0L Turbo Petrol AT 4WD" },
+  { id: "grand-cherokee-limited-o-petrol", trimId: "grand-cherokee-limited-o", name: "2.0L Turbo Petrol AT 4WD" },
+  { id: "grand-cherokee-overland-petrol", trimId: "grand-cherokee-overland", name: "2.0L Turbo Petrol AT 4WD" },
+  { id: "grand-cherokee-summit-petrol", trimId: "grand-cherokee-summit", name: "5.7L V8 Petrol AT 4WD" },
+
+  // ============ FORD VARIANTS ============
+  // EcoSport Variants
+  { id: "ecosport-ambiente-petrol", trimId: "ecosport-ambiente", name: "1.5L Petrol MT" },
+  { id: "ecosport-trend-petrol", trimId: "ecosport-trend", name: "1.5L Petrol MT" },
+  { id: "ecosport-trend-diesel", trimId: "ecosport-trend", name: "1.5L Diesel MT" },
+  { id: "ecosport-titanium-petrol", trimId: "ecosport-titanium", name: "1.5L Petrol MT" },
+  { id: "ecosport-titanium-petrol-at", trimId: "ecosport-titanium", name: "1.5L Petrol AT" },
+  { id: "ecosport-titanium-diesel", trimId: "ecosport-titanium", name: "1.5L Diesel MT" },
+  { id: "ecosport-s-diesel", trimId: "ecosport-s", name: "1.5L Diesel MT" },
+  
+  // Figo Variants
+  { id: "figo-ambiente-petrol", trimId: "figo-ambiente", name: "1.2L Petrol MT" },
+  { id: "figo-ambiente-diesel", trimId: "figo-ambiente", name: "1.5L Diesel MT" },
+  { id: "figo-trend-petrol", trimId: "figo-trend", name: "1.2L Petrol MT" },
+  { id: "figo-trend-diesel", trimId: "figo-trend", name: "1.5L Diesel MT" },
+  { id: "figo-titanium-petrol", trimId: "figo-titanium", name: "1.2L Petrol MT" },
+  { id: "figo-titanium-petrol-at", trimId: "figo-titanium", name: "1.2L Petrol AT" },
+  { id: "figo-titanium-diesel", trimId: "figo-titanium", name: "1.5L Diesel MT" },
+  { id: "figo-titanium-blu-petrol", trimId: "figo-titanium-blu", name: "1.2L Petrol MT" },
+  { id: "figo-titanium-blu-diesel", trimId: "figo-titanium-blu", name: "1.5L Diesel MT" },
+  
+  // Aspire Variants
+  { id: "aspire-ambiente-petrol", trimId: "aspire-ambiente", name: "1.2L Petrol MT" },
+  { id: "aspire-ambiente-diesel", trimId: "aspire-ambiente", name: "1.5L Diesel MT" },
+  { id: "aspire-trend-petrol", trimId: "aspire-trend", name: "1.2L Petrol MT" },
+  { id: "aspire-trend-diesel", trimId: "aspire-trend", name: "1.5L Diesel MT" },
+  { id: "aspire-titanium-petrol", trimId: "aspire-titanium", name: "1.2L Petrol MT" },
+  { id: "aspire-titanium-petrol-at", trimId: "aspire-titanium", name: "1.2L Petrol AT" },
+  { id: "aspire-titanium-diesel", trimId: "aspire-titanium", name: "1.5L Diesel MT" },
+  { id: "aspire-titanium-plus-petrol", trimId: "aspire-titanium-plus", name: "1.2L Petrol MT" },
+  { id: "aspire-titanium-plus-diesel", trimId: "aspire-titanium-plus", name: "1.5L Diesel MT" },
+  
+  // Endeavour Variants
+  { id: "endeavour-trend-diesel", trimId: "endeavour-trend", name: "2.0L Diesel MT" },
+  { id: "endeavour-titanium-diesel", trimId: "endeavour-titanium", name: "2.0L Diesel AT" },
+  { id: "endeavour-titanium-plus-diesel", trimId: "endeavour-titanium-plus", name: "2.0L Diesel AT 4WD" },
+  { id: "endeavour-sport-diesel", trimId: "endeavour-sport", name: "2.0L Diesel AT 4WD" },
+
+  // ============ CITROEN VARIANTS ============
+  // C3 Variants
+  { id: "c3-live-petrol", trimId: "c3-live", name: "1.2L Petrol MT" },
+  { id: "c3-feel-petrol", trimId: "c3-feel", name: "1.2L Petrol MT" },
+  { id: "c3-feel-turbo", trimId: "c3-feel", name: "1.2L Turbo Petrol MT" },
+  { id: "c3-shine-petrol", trimId: "c3-shine", name: "1.2L Petrol MT" },
+  { id: "c3-shine-turbo", trimId: "c3-shine", name: "1.2L Turbo Petrol MT" },
+  { id: "c3-shine-turbo-at", trimId: "c3-shine", name: "1.2L Turbo Petrol AT" },
+  
+  // C5 Aircross Variants
+  { id: "c5-aircross-feel-diesel", trimId: "c5-aircross-feel", name: "2.0L Diesel AT" },
+  { id: "c5-aircross-shine-diesel", trimId: "c5-aircross-shine", name: "2.0L Diesel AT" },
+  
+  // C3 Aircross Variants
+  { id: "c3-aircross-you-petrol", trimId: "c3-aircross-you", name: "1.2L Petrol MT" },
+  { id: "c3-aircross-plus-petrol", trimId: "c3-aircross-plus", name: "1.2L Petrol MT" },
+  { id: "c3-aircross-plus-turbo", trimId: "c3-aircross-plus", name: "1.2L Turbo Petrol MT" },
+  { id: "c3-aircross-max-turbo", trimId: "c3-aircross-max", name: "1.2L Turbo Petrol MT" },
+  { id: "c3-aircross-max-turbo-at", trimId: "c3-aircross-max", name: "1.2L Turbo Petrol AT" },
+  
+  // Basalt Variants
+  { id: "basalt-you-petrol", trimId: "basalt-you", name: "1.2L Petrol MT" },
+  { id: "basalt-plus-petrol", trimId: "basalt-plus", name: "1.2L Petrol MT" },
+  { id: "basalt-plus-turbo", trimId: "basalt-plus", name: "1.2L Turbo Petrol MT" },
+  { id: "basalt-max-turbo", trimId: "basalt-max", name: "1.2L Turbo Petrol MT" },
+  { id: "basalt-max-turbo-at", trimId: "basalt-max", name: "1.2L Turbo Petrol AT" },
 ];
 
 // Define fuel types
