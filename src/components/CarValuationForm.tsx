@@ -319,6 +319,24 @@ const CarValuationForm = () => {
         validUntil={valuationResult.validUntil}
         cityFactorDescription={valuationResult.cityFactorDescription}
         purchasePrice={purchasePrice ? Number(purchasePrice) : undefined}
+        // New car details props
+        trim={trimOptions.find(t => t.id === selectedTrim)?.name}
+        variant={variantOptions.find(v => v.id === selectedVariant)?.name}
+        fuelType={fuelTypes.find(f => f.id === fuelType)?.name}
+        transmission={transmissionTypes.find(t => t.id === transmission)?.name}
+        bodyType={bodyTypes.find(b => b.id === bodyType)?.name}
+        kilometers={Number(kilometers)}
+        ownerNumber={ownerNumber}
+        condition={condition}
+        accidentHistory={accidentHistory}
+        serviceRecords={serviceRecords}
+        hasMechanicalIssues={mechanicalIssues}
+        hasPaintWork={paintWork}
+        hasDents={dents}
+        registrationState={states.find(s => s.id === registrationState)?.name}
+        registrationCity={cityOptions.find(c => c.id === registrationCity)?.name}
+        registrationNumber={registrationNumber}
+        usageType={usageType}
       />
     );
   }
