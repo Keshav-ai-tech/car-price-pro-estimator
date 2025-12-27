@@ -68,6 +68,8 @@ export const carMakes: CarMake[] = [
   { id: "jeep", name: "Jeep" },
   { id: "ford", name: "Ford" },
   { id: "citroen", name: "Citroen" },
+  { id: "byd", name: "BYD" },
+  { id: "volvo", name: "Volvo" },
 ];
 
 // Car Models (expanded for all makes)
@@ -84,6 +86,10 @@ export const carModels: CarModel[] = [
   { id: "xl6", makeId: "maruti", name: "XL6" },
   { id: "ignis", makeId: "maruti", name: "Ignis" },
   { id: "spresso", makeId: "maruti", name: "S-Presso" },
+  { id: "grandvitara", makeId: "maruti", name: "Grand Vitara" },
+  { id: "fronx", makeId: "maruti", name: "Fronx" },
+  { id: "jimny", makeId: "maruti", name: "Jimny" },
+  { id: "invicto", makeId: "maruti", name: "Invicto" },
   
   // Hyundai
   { id: "i10", makeId: "hyundai", name: "i10" },
@@ -95,6 +101,9 @@ export const carModels: CarModel[] = [
   { id: "alcazar", makeId: "hyundai", name: "Alcazar" },
   { id: "kona", makeId: "hyundai", name: "Kona" },
   { id: "aura", makeId: "hyundai", name: "Aura" },
+  { id: "exter", makeId: "hyundai", name: "Exter" },
+  { id: "ioniq5", makeId: "hyundai", name: "Ioniq 5" },
+  { id: "ioniq6", makeId: "hyundai", name: "Ioniq 6" },
   
   // Tata
   { id: "tiago", makeId: "tata", name: "Tiago" },
@@ -107,6 +116,8 @@ export const carModels: CarModel[] = [
   { id: "nexonev", makeId: "tata", name: "Nexon EV" },
   { id: "tigorzev", makeId: "tata", name: "Tigor ZEV" },
   { id: "curvv", makeId: "tata", name: "Curvv" },
+  { id: "curvvev", makeId: "tata", name: "Curvv EV" },
+  { id: "punchev", makeId: "tata", name: "Punch EV" },
   
   // Mahindra
   { id: "scorpio", makeId: "mahindra", name: "Scorpio" },
@@ -117,6 +128,10 @@ export const carModels: CarModel[] = [
   { id: "marazzo", makeId: "mahindra", name: "Marazzo" },
   { id: "scorpioN", makeId: "mahindra", name: "Scorpio-N" },
   { id: "xuv400ev", makeId: "mahindra", name: "XUV400 EV" },
+  { id: "tharroxx", makeId: "mahindra", name: "Thar ROXX" },
+  { id: "xev9e", makeId: "mahindra", name: "XEV 9e" },
+  { id: "be6e", makeId: "mahindra", name: "BE 6e" },
+  { id: "xuv3xo", makeId: "mahindra", name: "XUV 3XO" },
   
   // Kia
   { id: "seltos", makeId: "kia", name: "Seltos" },
@@ -124,6 +139,8 @@ export const carModels: CarModel[] = [
   { id: "carnival", makeId: "kia", name: "Carnival" },
   { id: "carens", makeId: "kia", name: "Carens" },
   { id: "ev6", makeId: "kia", name: "EV6" },
+  { id: "syros", makeId: "kia", name: "Syros" },
+  { id: "ev9", makeId: "kia", name: "EV9" },
   
   // Honda
   { id: "city", makeId: "honda", name: "City" },
@@ -142,6 +159,9 @@ export const carModels: CarModel[] = [
   { id: "vellfire", makeId: "toyota", name: "Vellfire" },
   { id: "hilux", makeId: "toyota", name: "Hilux" },
   { id: "hycross", makeId: "toyota", name: "Innova Hycross" },
+  { id: "taisor", makeId: "toyota", name: "Taisor" },
+  { id: "rumion", makeId: "toyota", name: "Rumion" },
+  { id: "landcruiser", makeId: "toyota", name: "Land Cruiser" },
   
   // Mercedes
   { id: "a-class", makeId: "mercedes", name: "A-Class" },
@@ -154,6 +174,9 @@ export const carModels: CarModel[] = [
   { id: "gls", makeId: "mercedes", name: "GLS" },
   { id: "amg-gt", makeId: "mercedes", name: "AMG GT" },
   { id: "eqc", makeId: "mercedes", name: "EQC" },
+  { id: "eqs", makeId: "mercedes", name: "EQS" },
+  { id: "eqa", makeId: "mercedes", name: "EQA" },
+  { id: "eqb", makeId: "mercedes", name: "EQB" },
   
   // BMW
   { id: "1-series", makeId: "bmw", name: "1 Series" },
@@ -168,6 +191,7 @@ export const carModels: CarModel[] = [
   { id: "ix", makeId: "bmw", name: "iX" },
   { id: "i4", makeId: "bmw", name: "i4" },
   { id: "i7", makeId: "bmw", name: "i7" },
+  { id: "ix1", makeId: "bmw", name: "iX1" },
   
   // Audi
   { id: "a3", makeId: "audi", name: "A3" },
@@ -180,6 +204,8 @@ export const carModels: CarModel[] = [
   { id: "q7", makeId: "audi", name: "Q7" },
   { id: "q8", makeId: "audi", name: "Q8" },
   { id: "etron", makeId: "audi", name: "e-tron" },
+  { id: "etrongt", makeId: "audi", name: "e-tron GT" },
+  { id: "q8etron", makeId: "audi", name: "Q8 e-tron" },
   
   // Volkswagen
   { id: "polo", makeId: "volkswagen", name: "Polo" },
@@ -195,6 +221,7 @@ export const carModels: CarModel[] = [
   { id: "octavia", makeId: "skoda", name: "Octavia" },
   { id: "superb", makeId: "skoda", name: "Superb" },
   { id: "kodiaq", makeId: "skoda", name: "Kodiaq" },
+  { id: "kylaq", makeId: "skoda", name: "Kylaq" },
   
   // Renault
   { id: "kwid", makeId: "renault", name: "Kwid" },
@@ -213,6 +240,8 @@ export const carModels: CarModel[] = [
   { id: "zs-ev", makeId: "mg", name: "ZS EV" },
   { id: "gloster", makeId: "mg", name: "Gloster" },
   { id: "comet", makeId: "mg", name: "Comet" },
+  { id: "windsor", makeId: "mg", name: "Windsor EV" },
+  { id: "hectorplus", makeId: "mg", name: "Hector Plus" },
   
   // Jeep
   { id: "compass", makeId: "jeep", name: "Compass" },
@@ -231,6 +260,21 @@ export const carModels: CarModel[] = [
   { id: "c5-aircross", makeId: "citroen", name: "C5 Aircross" },
   { id: "c3-aircross", makeId: "citroen", name: "C3 Aircross" },
   { id: "basalt", makeId: "citroen", name: "Basalt" },
+  { id: "ec3", makeId: "citroen", name: "eC3" },
+  
+  // BYD (NEW)
+  { id: "seal", makeId: "byd", name: "Seal" },
+  { id: "atto3", makeId: "byd", name: "Atto 3" },
+  { id: "e6", makeId: "byd", name: "e6" },
+  { id: "sealion7", makeId: "byd", name: "Sealion 7" },
+  
+  // Volvo (NEW)
+  { id: "xc40", makeId: "volvo", name: "XC40" },
+  { id: "xc60", makeId: "volvo", name: "XC60" },
+  { id: "xc90", makeId: "volvo", name: "XC90" },
+  { id: "s90", makeId: "volvo", name: "S90" },
+  { id: "c40recharge", makeId: "volvo", name: "C40 Recharge" },
+  { id: "xc40recharge", makeId: "volvo", name: "XC40 Recharge" },
 ];
 
 // Car Trims - Comprehensive for all models
@@ -960,6 +1004,226 @@ export const carTrims: CarTrim[] = [
   { id: "basalt-you", modelId: "basalt", name: "You" },
   { id: "basalt-plus", modelId: "basalt", name: "Plus" },
   { id: "basalt-max", modelId: "basalt", name: "Max" },
+  
+  // eC3 Trims
+  { id: "ec3-live", modelId: "ec3", name: "Live" },
+  { id: "ec3-feel", modelId: "ec3", name: "Feel" },
+
+  // ============ NEW 2024-2025 MODELS ============
+  
+  // ============ MARUTI SUZUKI 2024-2025 ============
+  // Grand Vitara Trims
+  { id: "grandvitara-sigma", modelId: "grandvitara", name: "Sigma" },
+  { id: "grandvitara-delta", modelId: "grandvitara", name: "Delta" },
+  { id: "grandvitara-zeta", modelId: "grandvitara", name: "Zeta" },
+  { id: "grandvitara-alpha", modelId: "grandvitara", name: "Alpha" },
+  { id: "grandvitara-alpha-plus", modelId: "grandvitara", name: "Alpha+" },
+  
+  // Fronx Trims
+  { id: "fronx-sigma", modelId: "fronx", name: "Sigma" },
+  { id: "fronx-delta", modelId: "fronx", name: "Delta" },
+  { id: "fronx-delta-plus", modelId: "fronx", name: "Delta+" },
+  { id: "fronx-zeta", modelId: "fronx", name: "Zeta" },
+  { id: "fronx-zeta-plus", modelId: "fronx", name: "Zeta+" },
+  { id: "fronx-alpha", modelId: "fronx", name: "Alpha" },
+  { id: "fronx-alpha-plus", modelId: "fronx", name: "Alpha+" },
+  
+  // Jimny Trims
+  { id: "jimny-zeta", modelId: "jimny", name: "Zeta" },
+  { id: "jimny-alpha", modelId: "jimny", name: "Alpha" },
+  
+  // Invicto Trims
+  { id: "invicto-gx", modelId: "invicto", name: "GX" },
+  { id: "invicto-gx-plus", modelId: "invicto", name: "GX+" },
+  { id: "invicto-vx", modelId: "invicto", name: "VX" },
+
+  // ============ HYUNDAI 2024-2025 ============
+  // Exter Trims
+  { id: "exter-ex", modelId: "exter", name: "EX" },
+  { id: "exter-s", modelId: "exter", name: "S" },
+  { id: "exter-sx", modelId: "exter", name: "SX" },
+  { id: "exter-sx-connect", modelId: "exter", name: "SX Connect" },
+  { id: "exter-sx-o-connect", modelId: "exter", name: "SX(O) Connect" },
+  
+  // Ioniq 5 Trims
+  { id: "ioniq5-standard", modelId: "ioniq5", name: "Standard Range" },
+  { id: "ioniq5-long-range", modelId: "ioniq5", name: "Long Range" },
+  { id: "ioniq5-long-range-awd", modelId: "ioniq5", name: "Long Range AWD" },
+  
+  // Ioniq 6 Trims
+  { id: "ioniq6-standard", modelId: "ioniq6", name: "Standard Range" },
+  { id: "ioniq6-long-range", modelId: "ioniq6", name: "Long Range" },
+
+  // ============ TATA 2024-2025 ============
+  // Curvv EV Trims
+  { id: "curvvev-creative", modelId: "curvvev", name: "Creative" },
+  { id: "curvvev-accomplished", modelId: "curvvev", name: "Accomplished" },
+  { id: "curvvev-accomplished-plus", modelId: "curvvev", name: "Accomplished+" },
+  { id: "curvvev-empowered", modelId: "curvvev", name: "Empowered" },
+  { id: "curvvev-empowered-plus", modelId: "curvvev", name: "Empowered+" },
+  
+  // Punch EV Trims
+  { id: "punchev-smart", modelId: "punchev", name: "Smart" },
+  { id: "punchev-adventure", modelId: "punchev", name: "Adventure" },
+  { id: "punchev-adventure-longer", modelId: "punchev", name: "Adventure Long Range" },
+  { id: "punchev-empowered", modelId: "punchev", name: "Empowered" },
+  { id: "punchev-empowered-longer", modelId: "punchev", name: "Empowered Long Range" },
+
+  // ============ MAHINDRA 2024-2025 ============
+  // Thar ROXX Trims
+  { id: "tharroxx-mx1", modelId: "tharroxx", name: "MX1" },
+  { id: "tharroxx-mx3", modelId: "tharroxx", name: "MX3" },
+  { id: "tharroxx-mx5", modelId: "tharroxx", name: "MX5" },
+  { id: "tharroxx-ax3l", modelId: "tharroxx", name: "AX3L" },
+  { id: "tharroxx-ax5l", modelId: "tharroxx", name: "AX5L" },
+  { id: "tharroxx-ax7l", modelId: "tharroxx", name: "AX7L" },
+  
+  // XEV 9e Trims
+  { id: "xev9e-pack1", modelId: "xev9e", name: "Pack One" },
+  { id: "xev9e-pack2", modelId: "xev9e", name: "Pack Two" },
+  { id: "xev9e-pack3", modelId: "xev9e", name: "Pack Three" },
+  
+  // BE 6e Trims
+  { id: "be6e-pack1", modelId: "be6e", name: "Pack One" },
+  { id: "be6e-pack2", modelId: "be6e", name: "Pack Two" },
+  { id: "be6e-pack3", modelId: "be6e", name: "Pack Three" },
+  
+  // XUV 3XO Trims
+  { id: "xuv3xo-mx1", modelId: "xuv3xo", name: "MX1" },
+  { id: "xuv3xo-mx2", modelId: "xuv3xo", name: "MX2" },
+  { id: "xuv3xo-mx3", modelId: "xuv3xo", name: "MX3" },
+  { id: "xuv3xo-ax5", modelId: "xuv3xo", name: "AX5" },
+  { id: "xuv3xo-ax7", modelId: "xuv3xo", name: "AX7" },
+  { id: "xuv3xo-ax7l", modelId: "xuv3xo", name: "AX7 L" },
+
+  // ============ KIA 2024-2025 ============
+  // Syros Trims
+  { id: "syros-htk", modelId: "syros", name: "HTK" },
+  { id: "syros-htk-plus", modelId: "syros", name: "HTK+" },
+  { id: "syros-htx", modelId: "syros", name: "HTX" },
+  { id: "syros-htx-plus", modelId: "syros", name: "HTX+" },
+  { id: "syros-gtx", modelId: "syros", name: "GTX" },
+  { id: "syros-gtx-plus", modelId: "syros", name: "GTX+" },
+  
+  // EV9 Trims
+  { id: "ev9-gt-line", modelId: "ev9", name: "GT-Line" },
+  { id: "ev9-gt-line-awd", modelId: "ev9", name: "GT-Line AWD" },
+
+  // ============ TOYOTA 2024-2025 ============
+  // Taisor Trims
+  { id: "taisor-e", modelId: "taisor", name: "E" },
+  { id: "taisor-s", modelId: "taisor", name: "S" },
+  { id: "taisor-s-plus", modelId: "taisor", name: "S+" },
+  { id: "taisor-g", modelId: "taisor", name: "G" },
+  { id: "taisor-v", modelId: "taisor", name: "V" },
+  
+  // Rumion Trims
+  { id: "rumion-e", modelId: "rumion", name: "E" },
+  { id: "rumion-s", modelId: "rumion", name: "S" },
+  { id: "rumion-g", modelId: "rumion", name: "G" },
+  { id: "rumion-v", modelId: "rumion", name: "V" },
+  
+  // Land Cruiser Trims
+  { id: "landcruiser-gx", modelId: "landcruiser", name: "GX" },
+  { id: "landcruiser-vx", modelId: "landcruiser", name: "VX" },
+  { id: "landcruiser-zx", modelId: "landcruiser", name: "ZX" },
+
+  // ============ SKODA 2024-2025 ============
+  // Kylaq Trims
+  { id: "kylaq-classic", modelId: "kylaq", name: "Classic" },
+  { id: "kylaq-signature", modelId: "kylaq", name: "Signature" },
+  { id: "kylaq-signature-plus", modelId: "kylaq", name: "Signature+" },
+  { id: "kylaq-prestige", modelId: "kylaq", name: "Prestige" },
+
+  // ============ MG 2024-2025 ============
+  // Windsor EV Trims
+  { id: "windsor-excite", modelId: "windsor", name: "Excite" },
+  { id: "windsor-exclusive", modelId: "windsor", name: "Exclusive" },
+  { id: "windsor-essence", modelId: "windsor", name: "Essence" },
+  
+  // Hector Plus Trims
+  { id: "hectorplus-style", modelId: "hectorplus", name: "Style" },
+  { id: "hectorplus-shine", modelId: "hectorplus", name: "Shine" },
+  { id: "hectorplus-smart", modelId: "hectorplus", name: "Smart" },
+  { id: "hectorplus-sharp", modelId: "hectorplus", name: "Sharp" },
+
+  // ============ MERCEDES 2024-2025 ============
+  // EQS Trims
+  { id: "eqs-450-plus", modelId: "eqs", name: "EQS 450+" },
+  { id: "eqs-580-4matic", modelId: "eqs", name: "EQS 580 4MATIC" },
+  { id: "eqs-amg-53", modelId: "eqs", name: "AMG EQS 53" },
+  
+  // EQA Trims
+  { id: "eqa-250-plus", modelId: "eqa", name: "EQA 250+" },
+  { id: "eqa-350-4matic", modelId: "eqa", name: "EQA 350 4MATIC" },
+  
+  // EQB Trims
+  { id: "eqb-250-plus", modelId: "eqb", name: "EQB 250+" },
+  { id: "eqb-350-4matic", modelId: "eqb", name: "EQB 350 4MATIC" },
+
+  // ============ BMW 2024-2025 ============
+  // iX1 Trims
+  { id: "ix1-xdrive30", modelId: "ix1", name: "xDrive30" },
+  { id: "ix1-edrive20", modelId: "ix1", name: "eDrive20" },
+
+  // ============ AUDI 2024-2025 ============
+  // e-tron GT Trims
+  { id: "etrongt-quattro", modelId: "etrongt", name: "quattro" },
+  { id: "etrongt-rs", modelId: "etrongt", name: "RS e-tron GT" },
+  
+  // Q8 e-tron Trims
+  { id: "q8etron-55", modelId: "q8etron", name: "55 quattro" },
+  { id: "q8etron-sq8", modelId: "q8etron", name: "SQ8 e-tron" },
+
+  // ============ BYD (NEW BRAND) ============
+  // Seal Trims
+  { id: "seal-dynamic", modelId: "seal", name: "Dynamic" },
+  { id: "seal-premium", modelId: "seal", name: "Premium" },
+  { id: "seal-performance", modelId: "seal", name: "Performance" },
+  
+  // Atto 3 Trims
+  { id: "atto3-dynamic", modelId: "atto3", name: "Dynamic" },
+  { id: "atto3-premium", modelId: "atto3", name: "Premium" },
+  { id: "atto3-superior", modelId: "atto3", name: "Superior" },
+  
+  // e6 Trims
+  { id: "e6-standard", modelId: "e6", name: "Standard" },
+  { id: "e6-extended", modelId: "e6", name: "Extended Range" },
+  
+  // Sealion 7 Trims
+  { id: "sealion7-dynamic", modelId: "sealion7", name: "Dynamic" },
+  { id: "sealion7-premium", modelId: "sealion7", name: "Premium" },
+
+  // ============ VOLVO (NEW BRAND) ============
+  // XC40 Trims
+  { id: "xc40-momentum", modelId: "xc40", name: "Momentum" },
+  { id: "xc40-r-design", modelId: "xc40", name: "R-Design" },
+  { id: "xc40-inscription", modelId: "xc40", name: "Inscription" },
+  
+  // XC60 Trims
+  { id: "xc60-momentum", modelId: "xc60", name: "Momentum" },
+  { id: "xc60-r-design", modelId: "xc60", name: "R-Design" },
+  { id: "xc60-inscription", modelId: "xc60", name: "Inscription" },
+  
+  // XC90 Trims
+  { id: "xc90-momentum", modelId: "xc90", name: "Momentum" },
+  { id: "xc90-r-design", modelId: "xc90", name: "R-Design" },
+  { id: "xc90-inscription", modelId: "xc90", name: "Inscription" },
+  { id: "xc90-ultimate", modelId: "xc90", name: "Ultimate" },
+  
+  // S90 Trims
+  { id: "s90-momentum", modelId: "s90", name: "Momentum" },
+  { id: "s90-inscription", modelId: "s90", name: "Inscription" },
+  
+  // C40 Recharge Trims
+  { id: "c40recharge-core", modelId: "c40recharge", name: "Core" },
+  { id: "c40recharge-plus", modelId: "c40recharge", name: "Plus" },
+  { id: "c40recharge-ultimate", modelId: "c40recharge", name: "Ultimate" },
+  
+  // XC40 Recharge Trims
+  { id: "xc40recharge-core", modelId: "xc40recharge", name: "Core" },
+  { id: "xc40recharge-plus", modelId: "xc40recharge", name: "Plus" },
+  { id: "xc40recharge-ultimate", modelId: "xc40recharge", name: "Ultimate" },
 ];
 
 // Car Variants - Comprehensive engine & transmission combinations
