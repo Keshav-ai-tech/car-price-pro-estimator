@@ -174,6 +174,7 @@ const CarValuationForm = () => {
       } else if (registrationNumber.length < 10) {
         newErrors.registrationNumber = "Please enter a complete registration number";
       }
+    }
     
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
