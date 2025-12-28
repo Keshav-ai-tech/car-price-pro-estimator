@@ -51,24 +51,6 @@ interface ValuationResultProps {
   validUntil?: Date;
   cityFactorDescription?: string;
   purchasePrice?: number;
-  // New car details props
-  trim?: string;
-  variant?: string;
-  fuelType?: string;
-  transmission?: string;
-  bodyType?: string;
-  kilometers?: number;
-  ownerNumber?: number;
-  condition?: string;
-  accidentHistory?: boolean;
-  serviceRecords?: boolean;
-  hasMechanicalIssues?: boolean;
-  hasPaintWork?: boolean;
-  hasDents?: boolean;
-  registrationState?: string;
-  registrationCity?: string;
-  registrationNumber?: string;
-  usageType?: string;
 }
 
 const formatCurrency = (value: number): string => {
@@ -104,24 +86,6 @@ const ValuationResult = ({
   validUntil,
   cityFactorDescription,
   purchasePrice,
-  // New car details
-  trim,
-  variant,
-  fuelType,
-  transmission,
-  bodyType,
-  kilometers,
-  ownerNumber,
-  condition,
-  accidentHistory,
-  serviceRecords,
-  hasMechanicalIssues,
-  hasPaintWork,
-  hasDents,
-  registrationState,
-  registrationCity,
-  registrationNumber,
-  usageType
 }: ValuationResultProps) => {
   const { toast } = useToast();
   const reportRef = useRef<HTMLDivElement>(null);
@@ -293,145 +257,6 @@ const ValuationResult = ({
               )}
             </div>
 
-            {/* Condition Importance Note */}
-            <div className="bg-amber-50 border border-amber-200 p-4 rounded-lg">
-              <div className="flex items-start gap-3">
-                <div className="flex-shrink-0 w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center">
-                  <span className="text-amber-600 text-lg">⚠️</span>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-amber-800 mb-1">Important: Car Condition Matters</h4>
-                  <p className="text-sm text-amber-700">
-                    The actual physical condition of the car is crucial for the final valuation. A physical inspection may affect the final price by <strong>±10-15%</strong>. Factors like interior wear, engine health, tire condition, paint quality, and overall maintenance are carefully considered during in-person evaluation.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Your Car Details Section */}
-            <div className="bg-gray-50 p-5 rounded-lg border border-gray-200">
-              <h3 className="text-lg font-semibold text-carsecondary mb-4 flex items-center gap-2">
-                <span className="w-6 h-6 bg-carprimary/10 rounded flex items-center justify-center text-carprimary">🚗</span>
-                Your Car Details
-              </h3>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
-                <div className="bg-white p-3 rounded border">
-                  <span className="text-gray-500 block text-xs">Make</span>
-                  <span className="font-medium">{make}</span>
-                </div>
-                <div className="bg-white p-3 rounded border">
-                  <span className="text-gray-500 block text-xs">Model</span>
-                  <span className="font-medium">{model}</span>
-                </div>
-                <div className="bg-white p-3 rounded border">
-                  <span className="text-gray-500 block text-xs">Year</span>
-                  <span className="font-medium">{year}</span>
-                </div>
-                {trim && (
-                  <div className="bg-white p-3 rounded border">
-                    <span className="text-gray-500 block text-xs">Trim Level</span>
-                    <span className="font-medium">{trim}</span>
-                  </div>
-                )}
-                {variant && (
-                  <div className="bg-white p-3 rounded border">
-                    <span className="text-gray-500 block text-xs">Variant</span>
-                    <span className="font-medium">{variant}</span>
-                  </div>
-                )}
-                {fuelType && (
-                  <div className="bg-white p-3 rounded border">
-                    <span className="text-gray-500 block text-xs">Fuel Type</span>
-                    <span className="font-medium">{fuelType}</span>
-                  </div>
-                )}
-                {transmission && (
-                  <div className="bg-white p-3 rounded border">
-                    <span className="text-gray-500 block text-xs">Transmission</span>
-                    <span className="font-medium">{transmission}</span>
-                  </div>
-                )}
-                {bodyType && (
-                  <div className="bg-white p-3 rounded border">
-                    <span className="text-gray-500 block text-xs">Body Type</span>
-                    <span className="font-medium">{bodyType}</span>
-                  </div>
-                )}
-                {kilometers !== undefined && (
-                  <div className="bg-white p-3 rounded border">
-                    <span className="text-gray-500 block text-xs">Kilometers Driven</span>
-                    <span className="font-medium">{kilometers.toLocaleString('en-IN')} km</span>
-                  </div>
-                )}
-                {ownerNumber && (
-                  <div className="bg-white p-3 rounded border">
-                    <span className="text-gray-500 block text-xs">Owner Number</span>
-                    <span className="font-medium">{ownerNumber === 1 ? '1st Owner' : ownerNumber === 2 ? '2nd Owner' : ownerNumber === 3 ? '3rd Owner' : `${ownerNumber}th Owner`}</span>
-                  </div>
-                )}
-                {condition && (
-                  <div className="bg-white p-3 rounded border">
-                    <span className="text-gray-500 block text-xs">Condition</span>
-                    <span className="font-medium capitalize">{condition}</span>
-                  </div>
-                )}
-                {usageType && (
-                  <div className="bg-white p-3 rounded border">
-                    <span className="text-gray-500 block text-xs">Usage Type</span>
-                    <span className="font-medium capitalize">{usageType === 'daily' ? 'Daily Commute' : usageType === 'weekend' ? 'Weekend Use' : usageType === 'commercial' ? 'Commercial' : usageType}</span>
-                  </div>
-                )}
-              </div>
-              
-              {/* Registration Details */}
-              {(registrationNumber || registrationState || registrationCity) && (
-                <div className="mt-4 pt-4 border-t border-gray-200">
-                  <h4 className="text-sm font-medium text-gray-700 mb-3">Registration Details</h4>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
-                    {registrationNumber && (
-                      <div className="bg-white p-3 rounded border">
-                        <span className="text-gray-500 block text-xs">Registration No.</span>
-                        <span className="font-medium font-mono">{registrationNumber}</span>
-                      </div>
-                    )}
-                    {registrationState && (
-                      <div className="bg-white p-3 rounded border">
-                        <span className="text-gray-500 block text-xs">State</span>
-                        <span className="font-medium">{registrationState}</span>
-                      </div>
-                    )}
-                    {registrationCity && (
-                      <div className="bg-white p-3 rounded border">
-                        <span className="text-gray-500 block text-xs">City</span>
-                        <span className="font-medium">{registrationCity}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {/* Vehicle History Flags */}
-              <div className="mt-4 pt-4 border-t border-gray-200">
-                <h4 className="text-sm font-medium text-gray-700 mb-3">Vehicle History & Condition</h4>
-                <div className="flex flex-wrap gap-2">
-                  <span className={`px-3 py-1.5 rounded-full text-xs font-medium ${serviceRecords ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
-                    {serviceRecords ? '✓ Service Records Available' : '✗ No Service Records'}
-                  </span>
-                  <span className={`px-3 py-1.5 rounded-full text-xs font-medium ${!accidentHistory ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                    {!accidentHistory ? '✓ No Accident History' : '⚠ Accident History'}
-                  </span>
-                  <span className={`px-3 py-1.5 rounded-full text-xs font-medium ${!hasMechanicalIssues ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                    {!hasMechanicalIssues ? '✓ No Mechanical Issues' : '⚠ Has Mechanical Issues'}
-                  </span>
-                  <span className={`px-3 py-1.5 rounded-full text-xs font-medium ${!hasPaintWork ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`}>
-                    {!hasPaintWork ? '✓ Original Paint' : '⚠ Paint Work Done'}
-                  </span>
-                  <span className={`px-3 py-1.5 rounded-full text-xs font-medium ${!hasDents ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`}>
-                    {!hasDents ? '✓ No Dents/Scratches' : '⚠ Has Dents/Scratches'}
-                  </span>
-                </div>
-              </div>
-            </div>
             
             {/* Purchase Price Comparison (if provided) */}
             {purchasePrice && (
