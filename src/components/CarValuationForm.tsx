@@ -26,6 +26,40 @@ import { calculateValuation, VehicleCondition } from "@/utils/valuationCalculato
 
 const currentYear = new Date().getFullYear();
 const years = Array.from({ length: 25 }, (_, i) => currentYear - i);
+
+// Format number with Indian commas (1,25,00,000 for 1.25 crore)
+const formatIndianNumber = (num: number): string => {
+  if (!num || num === 0) return '';
+  const numStr = num.toString();
+  let lastThree = numStr.substring(numStr.length - 3);
+  const otherNumbers = numStr.substring(0, numStr.length - 3);
+  if (otherNumbers !== '') {
+    lastThree = ',' + lastThree;
+  }
+  return otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree;
+};
+
+// Parse formatted string back to number
+const parseIndianNumber = (str: string): number => {
+  return parseInt(str.replace(/,/g, ''), 10) || 0;
+};
+
+// Format number in words (Lakhs/Crores)
+const formatInWords = (num: number): string => {
+  if (!num || num === 0) return '';
+  if (num >= 10000000) {
+    const crores = num / 10000000;
+    return `₹ ${crores % 1 === 0 ? crores : crores.toFixed(2)} Crore`;
+  } else if (num >= 100000) {
+    const lakhs = num / 100000;
+    return `₹ ${lakhs % 1 === 0 ? lakhs : lakhs.toFixed(2)} Lakh`;
+  } else if (num >= 1000) {
+    const thousands = num / 1000;
+    return `₹ ${thousands % 1 === 0 ? thousands : thousands.toFixed(2)} Thousand`;
+  }
+  return `₹ ${num}`;
+};
+
 const insuranceTypes = [
   { id: "comprehensive", name: "Comprehensive Insurance" },
   { id: "third-party", name: "Third-Party Insurance" },
@@ -51,6 +85,7 @@ const CarValuationForm = () => {
   const [condition, setCondition] = useState<VehicleCondition>("good");
   const [usageType, setUsageType] = useState<string>("daily");
   const [purchasePrice, setPurchasePrice] = useState<string>("");
+  const [purchasePriceDisplay, setPurchasePriceDisplay] = useState<string>("");
   
   const [accidentHistory, setAccidentHistory] = useState<boolean>(false);
   const [serviceRecords, setServiceRecords] = useState<boolean>(false);
@@ -120,6 +155,18 @@ const CarValuationForm = () => {
     }
   }, [registrationState]);
   
+  const handlePurchasePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = e.target.value.replace(/,/g, '').replace(/[^0-9]/g, '');
+    if (rawValue === '') {
+      setPurchasePrice('');
+      setPurchasePriceDisplay('');
+      return;
+    }
+    const numValue = parseInt(rawValue, 10);
+    setPurchasePrice(rawValue);
+    setPurchasePriceDisplay(formatIndianNumber(numValue));
+  };
+
   const handleRegistrationNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
     
@@ -257,6 +304,7 @@ const CarValuationForm = () => {
     setCondition("good");
     setUsageType("daily");
     setPurchasePrice("");
+    setPurchasePriceDisplay("");
     setAccidentHistory(false);
     setServiceRecords(false);
     setMechanicalIssues(false);
@@ -549,14 +597,20 @@ const CarValuationForm = () => {
                     <Label htmlFor="purchasePrice">Purchase Price <span className="text-red-500">*</span></Label>
                     <Input
                       id="purchasePrice"
-                      type="number"
-                      placeholder="e.g. 800000"
-                      value={purchasePrice}
-                      onChange={(e) => setPurchasePrice(e.target.value)}
+                      type="text"
+                      inputMode="numeric"
+                      placeholder="e.g. 8,00,000"
+                      value={purchasePriceDisplay}
+                      onChange={handlePurchasePriceChange}
                       className={errors.purchasePrice ? "border-red-500" : ""}
                     />
                     {errors.purchasePrice && <p className="text-xs text-red-500">{errors.purchasePrice}</p>}
-                    <p className="text-xs text-gray-500">Enter the price at which you purchased the vehicle (in INR)</p>
+                    <div className="flex justify-between text-xs">
+                      <span className="text-muted-foreground">Enter the price at which you purchased the vehicle (in INR)</span>
+                      {purchasePrice && (
+                        <span className="text-primary font-medium">{formatInWords(parseInt(purchasePrice, 10))}</span>
+                      )}
+                    </div>
                   </div>
                   
                   <div className="space-y-2">
