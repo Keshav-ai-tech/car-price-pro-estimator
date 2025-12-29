@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -11,6 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import { AlertCircle } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import ValuationResult from "./ValuationResult";
+import LeadGenerationModal from "./LeadGenerationModal";
 import { 
   carMakes, 
   getModelsByMake, 
@@ -81,6 +82,7 @@ const CarValuationForm = () => {
   const [bodyType, setBodyType] = useState<string>("");
   
   const [kilometers, setKilometers] = useState<string>("");
+  const [kilometersDisplay, setKilometersDisplay] = useState<string>("");
   const [ownerNumber, setOwnerNumber] = useState<number>(1);
   const [condition, setCondition] = useState<VehicleCondition>("good");
   const [usageType, setUsageType] = useState<string>("daily");
@@ -109,6 +111,36 @@ const CarValuationForm = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   
   const [valuationResult, setValuationResult] = useState<any>(null);
+  
+  // Lead generation modal state
+  const [showLeadModal, setShowLeadModal] = useState(false);
+  const leadModalTimerRef = useRef<NodeJS.Timeout | null>(null);
+  
+  // Effect to show lead modal 10 seconds after valuation result
+  useEffect(() => {
+    if (valuationResult) {
+      // Check if popup was already shown this session
+      const popupShown = sessionStorage.getItem('leadPopupShown');
+      
+      if (!popupShown) {
+        // Set a 10-second timer
+        leadModalTimerRef.current = setTimeout(() => {
+          setShowLeadModal(true);
+          sessionStorage.setItem('leadPopupShown', 'true');
+        }, 10000);
+      }
+    }
+    
+    return () => {
+      if (leadModalTimerRef.current) {
+        clearTimeout(leadModalTimerRef.current);
+      }
+    };
+  }, [valuationResult]);
+  
+  const handleLeadModalClose = () => {
+    setShowLeadModal(false);
+  };
   
   useEffect(() => {
     if (selectedMake) {
@@ -165,6 +197,33 @@ const CarValuationForm = () => {
     const numValue = parseInt(rawValue, 10);
     setPurchasePrice(rawValue);
     setPurchasePriceDisplay(formatIndianNumber(numValue));
+  };
+
+  const handleKilometersChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = e.target.value.replace(/,/g, '').replace(/[^0-9]/g, '');
+    if (rawValue === '') {
+      setKilometers('');
+      setKilometersDisplay('');
+      return;
+    }
+    const numValue = parseInt(rawValue, 10);
+    setKilometers(rawValue);
+    setKilometersDisplay(formatIndianNumber(numValue));
+  };
+
+  const formatKilometersInWords = (num: number): string => {
+    if (!num || num === 0) return '';
+    if (num >= 10000000) {
+      const crores = num / 10000000;
+      return `${crores % 1 === 0 ? crores : crores.toFixed(2)} Crore km`;
+    } else if (num >= 100000) {
+      const lakhs = num / 100000;
+      return `${lakhs % 1 === 0 ? lakhs : lakhs.toFixed(2)} Lakh km`;
+    } else if (num >= 1000) {
+      const thousands = num / 1000;
+      return `${thousands % 1 === 0 ? thousands : thousands.toFixed(1)}K km`;
+    }
+    return `${num} km`;
   };
 
   const handleRegistrationNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -300,6 +359,7 @@ const CarValuationForm = () => {
     setTransmission("");
     setBodyType("");
     setKilometers("");
+    setKilometersDisplay("");
     setOwnerNumber(1);
     setCondition("good");
     setUsageType("daily");
@@ -323,25 +383,31 @@ const CarValuationForm = () => {
 
   if (valuationResult) {
     return (
-      <ValuationResult
-        make={carMakes.find(make => make.id === selectedMake)?.name || selectedMake}
-        model={modelOptions.find(model => model.id === selectedModel)?.name || selectedModel}
-        year={year || currentYear}
-        estimatedValue={valuationResult.estimatedValue}
-        valueRange={valuationResult.valueRange}
-        originalValue={valuationResult.originalValue}
-        depreciation={valuationResult.depreciation}
-        depreciationPercentage={valuationResult.depreciationPercentage}
-        confidenceScore={valuationResult.confidenceScore}
-        marketDemand={valuationResult.marketDemand}
-        insuranceType={insuranceType ? insuranceTypes.find(type => type.id === insuranceType)?.name : undefined}
-        valuationBreakdown={valuationResult.valuationBreakdown}
-        comparables={valuationResult.comparables}
-        resetForm={resetForm}
-        validUntil={valuationResult.validUntil}
-        cityFactorDescription={valuationResult.cityFactorDescription}
-        purchasePrice={purchasePrice ? Number(purchasePrice) : undefined}
-      />
+      <>
+        <ValuationResult
+          make={carMakes.find(make => make.id === selectedMake)?.name || selectedMake}
+          model={modelOptions.find(model => model.id === selectedModel)?.name || selectedModel}
+          year={year || currentYear}
+          estimatedValue={valuationResult.estimatedValue}
+          valueRange={valuationResult.valueRange}
+          originalValue={valuationResult.originalValue}
+          depreciation={valuationResult.depreciation}
+          depreciationPercentage={valuationResult.depreciationPercentage}
+          confidenceScore={valuationResult.confidenceScore}
+          marketDemand={valuationResult.marketDemand}
+          insuranceType={insuranceType ? insuranceTypes.find(type => type.id === insuranceType)?.name : undefined}
+          valuationBreakdown={valuationResult.valuationBreakdown}
+          comparables={valuationResult.comparables}
+          resetForm={resetForm}
+          validUntil={valuationResult.validUntil}
+          cityFactorDescription={valuationResult.cityFactorDescription}
+          purchasePrice={purchasePrice ? Number(purchasePrice) : undefined}
+        />
+        <LeadGenerationModal 
+          isOpen={showLeadModal} 
+          onClose={handleLeadModalClose} 
+        />
+      </>
     );
   }
 
@@ -584,13 +650,20 @@ const CarValuationForm = () => {
                     <Label htmlFor="kilometers">Kilometers Driven <span className="text-red-500">*</span></Label>
                     <Input
                       id="kilometers"
-                      type="number"
-                      placeholder="e.g. 45000"
-                      value={kilometers}
-                      onChange={(e) => setKilometers(e.target.value)}
+                      type="text"
+                      inputMode="numeric"
+                      placeholder="e.g. 45,000"
+                      value={kilometersDisplay}
+                      onChange={handleKilometersChange}
                       className={errors.kilometers ? "border-red-500" : ""}
                     />
                     {errors.kilometers && <p className="text-xs text-red-500">{errors.kilometers}</p>}
+                    <div className="flex justify-between text-xs">
+                      <span className="text-muted-foreground">Total kilometers driven</span>
+                      {kilometers && (
+                        <span className="text-primary font-medium">{formatKilometersInWords(parseInt(kilometers, 10))}</span>
+                      )}
+                    </div>
                   </div>
                   
                   <div className="space-y-2">

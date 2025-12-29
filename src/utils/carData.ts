@@ -2195,6 +2195,285 @@ export const carVariants: CarVariant[] = [
   { id: "basalt-plus-turbo", trimId: "basalt-plus", name: "1.2L Turbo Petrol MT" },
   { id: "basalt-max-turbo", trimId: "basalt-max", name: "1.2L Turbo Petrol MT" },
   { id: "basalt-max-turbo-at", trimId: "basalt-max", name: "1.2L Turbo Petrol AT" },
+
+  // ============ NEW 2024-2025 MODEL VARIANTS ============
+  
+  // ============ MARUTI SUZUKI 2024-2025 VARIANTS ============
+  // Grand Vitara Variants
+  { id: "grandvitara-sigma-petrol", trimId: "grandvitara-sigma", name: "1.5L Petrol MT" },
+  { id: "grandvitara-delta-petrol", trimId: "grandvitara-delta", name: "1.5L Petrol MT" },
+  { id: "grandvitara-delta-at", trimId: "grandvitara-delta", name: "1.5L Mild Hybrid AT" },
+  { id: "grandvitara-delta-cng", trimId: "grandvitara-delta", name: "1.5L CNG MT" },
+  { id: "grandvitara-zeta-petrol", trimId: "grandvitara-zeta", name: "1.5L Petrol MT" },
+  { id: "grandvitara-zeta-at", trimId: "grandvitara-zeta", name: "1.5L Mild Hybrid AT" },
+  { id: "grandvitara-zeta-hybrid", trimId: "grandvitara-zeta", name: "1.5L Strong Hybrid eCVT" },
+  { id: "grandvitara-alpha-at", trimId: "grandvitara-alpha", name: "1.5L Mild Hybrid AT" },
+  { id: "grandvitara-alpha-hybrid", trimId: "grandvitara-alpha", name: "1.5L Strong Hybrid eCVT" },
+  { id: "grandvitara-alpha-hybrid-awd", trimId: "grandvitara-alpha", name: "1.5L Strong Hybrid eCVT AWD" },
+  { id: "grandvitara-alpha-plus-hybrid", trimId: "grandvitara-alpha-plus", name: "1.5L Strong Hybrid eCVT" },
+  { id: "grandvitara-alpha-plus-hybrid-awd", trimId: "grandvitara-alpha-plus", name: "1.5L Strong Hybrid eCVT AWD" },
+  
+  // Fronx Variants
+  { id: "fronx-sigma-petrol", trimId: "fronx-sigma", name: "1.2L Petrol MT" },
+  { id: "fronx-delta-petrol", trimId: "fronx-delta", name: "1.2L Petrol MT" },
+  { id: "fronx-delta-amt", trimId: "fronx-delta", name: "1.2L Petrol AMT" },
+  { id: "fronx-delta-cng", trimId: "fronx-delta", name: "1.2L CNG MT" },
+  { id: "fronx-delta-plus-petrol", trimId: "fronx-delta-plus", name: "1.2L Petrol MT" },
+  { id: "fronx-delta-plus-amt", trimId: "fronx-delta-plus", name: "1.2L Petrol AMT" },
+  { id: "fronx-zeta-petrol", trimId: "fronx-zeta", name: "1.2L Petrol MT" },
+  { id: "fronx-zeta-turbo", trimId: "fronx-zeta", name: "1.0L Turbo Petrol MT" },
+  { id: "fronx-zeta-plus-amt", trimId: "fronx-zeta-plus", name: "1.2L Petrol AMT" },
+  { id: "fronx-zeta-plus-turbo", trimId: "fronx-zeta-plus", name: "1.0L Turbo Petrol MT" },
+  { id: "fronx-alpha-turbo", trimId: "fronx-alpha", name: "1.0L Turbo Petrol MT" },
+  { id: "fronx-alpha-turbo-at", trimId: "fronx-alpha", name: "1.0L Turbo Petrol AT" },
+  { id: "fronx-alpha-plus-turbo-at", trimId: "fronx-alpha-plus", name: "1.0L Turbo Petrol AT" },
+  
+  // Jimny Variants
+  { id: "jimny-zeta-petrol", trimId: "jimny-zeta", name: "1.5L Petrol MT 4WD" },
+  { id: "jimny-zeta-at", trimId: "jimny-zeta", name: "1.5L Petrol AT 4WD" },
+  { id: "jimny-alpha-petrol", trimId: "jimny-alpha", name: "1.5L Petrol MT 4WD" },
+  { id: "jimny-alpha-at", trimId: "jimny-alpha", name: "1.5L Petrol AT 4WD" },
+  
+  // Invicto Variants
+  { id: "invicto-gx-hybrid", trimId: "invicto-gx", name: "2.0L Strong Hybrid eCVT" },
+  { id: "invicto-gx-plus-hybrid", trimId: "invicto-gx-plus", name: "2.0L Strong Hybrid eCVT" },
+  { id: "invicto-vx-hybrid", trimId: "invicto-vx", name: "2.0L Strong Hybrid eCVT" },
+
+  // ============ HYUNDAI 2024-2025 VARIANTS ============
+  // Exter Variants
+  { id: "exter-ex-petrol", trimId: "exter-ex", name: "1.2L Petrol MT" },
+  { id: "exter-s-petrol", trimId: "exter-s", name: "1.2L Petrol MT" },
+  { id: "exter-s-cng", trimId: "exter-s", name: "1.2L CNG MT" },
+  { id: "exter-sx-petrol", trimId: "exter-sx", name: "1.2L Petrol MT" },
+  { id: "exter-sx-amt", trimId: "exter-sx", name: "1.2L Petrol AMT" },
+  { id: "exter-sx-connect-petrol", trimId: "exter-sx-connect", name: "1.2L Petrol MT" },
+  { id: "exter-sx-connect-amt", trimId: "exter-sx-connect", name: "1.2L Petrol AMT" },
+  { id: "exter-sx-o-connect-petrol", trimId: "exter-sx-o-connect", name: "1.2L Petrol MT" },
+  { id: "exter-sx-o-connect-amt", trimId: "exter-sx-o-connect", name: "1.2L Petrol AMT" },
+  
+  // Ioniq 5 Variants
+  { id: "ioniq5-standard-ev", trimId: "ioniq5-standard", name: "58 kWh Electric RWD" },
+  { id: "ioniq5-long-range-ev", trimId: "ioniq5-long-range", name: "72.6 kWh Electric RWD" },
+  { id: "ioniq5-long-range-awd-ev", trimId: "ioniq5-long-range-awd", name: "72.6 kWh Electric AWD" },
+  
+  // Ioniq 6 Variants
+  { id: "ioniq6-standard-ev", trimId: "ioniq6-standard", name: "53 kWh Electric RWD" },
+  { id: "ioniq6-long-range-ev", trimId: "ioniq6-long-range", name: "77.4 kWh Electric RWD" },
+
+  // ============ TATA 2024-2025 VARIANTS ============
+  // Curvv Variants (ICE)
+  { id: "curvv-smart-petrol-mt", trimId: "curvv-smart", name: "1.2L Turbo Petrol MT" },
+  { id: "curvv-pure-petrol-mt", trimId: "curvv-pure", name: "1.2L Turbo Petrol MT" },
+  { id: "curvv-pure-diesel-mt", trimId: "curvv-pure", name: "1.5L Diesel MT" },
+  { id: "curvv-creative-petrol-dct", trimId: "curvv-creative", name: "1.2L Turbo Petrol DCT" },
+  { id: "curvv-creative-diesel-at", trimId: "curvv-creative", name: "1.5L Diesel AT" },
+  { id: "curvv-accomplished-petrol-dct", trimId: "curvv-accomplished", name: "1.2L Turbo Petrol DCT" },
+  { id: "curvv-accomplished-diesel-at", trimId: "curvv-accomplished", name: "1.5L Diesel AT" },
+  
+  // Curvv EV Variants
+  { id: "curvvev-creative-45", trimId: "curvvev-creative", name: "45 kWh Electric" },
+  { id: "curvvev-accomplished-45", trimId: "curvvev-accomplished", name: "45 kWh Electric" },
+  { id: "curvvev-accomplished-55", trimId: "curvvev-accomplished", name: "55 kWh Electric" },
+  { id: "curvvev-accomplished-plus-55", trimId: "curvvev-accomplished-plus", name: "55 kWh Electric" },
+  { id: "curvvev-empowered-55", trimId: "curvvev-empowered", name: "55 kWh Electric" },
+  { id: "curvvev-empowered-plus-55", trimId: "curvvev-empowered-plus", name: "55 kWh Electric" },
+  
+  // Punch EV Variants
+  { id: "punchev-smart-25", trimId: "punchev-smart", name: "25 kWh Electric" },
+  { id: "punchev-adventure-25", trimId: "punchev-adventure", name: "25 kWh Electric" },
+  { id: "punchev-adventure-longer-35", trimId: "punchev-adventure-longer", name: "35 kWh Electric" },
+  { id: "punchev-empowered-25", trimId: "punchev-empowered", name: "25 kWh Electric" },
+  { id: "punchev-empowered-longer-35", trimId: "punchev-empowered-longer", name: "35 kWh Electric" },
+
+  // ============ MAHINDRA 2024-2025 VARIANTS ============
+  // Thar ROXX Variants
+  { id: "tharroxx-mx1-diesel-mt", trimId: "tharroxx-mx1", name: "2.2L Diesel MT RWD" },
+  { id: "tharroxx-mx3-diesel-mt", trimId: "tharroxx-mx3", name: "2.2L Diesel MT RWD" },
+  { id: "tharroxx-mx5-diesel-mt", trimId: "tharroxx-mx5", name: "2.2L Diesel MT RWD" },
+  { id: "tharroxx-mx5-diesel-at", trimId: "tharroxx-mx5", name: "2.2L Diesel AT RWD" },
+  { id: "tharroxx-ax3l-diesel-mt", trimId: "tharroxx-ax3l", name: "2.2L Diesel MT RWD" },
+  { id: "tharroxx-ax3l-petrol-mt", trimId: "tharroxx-ax3l", name: "2.0L Turbo Petrol MT RWD" },
+  { id: "tharroxx-ax5l-diesel-at", trimId: "tharroxx-ax5l", name: "2.2L Diesel AT RWD" },
+  { id: "tharroxx-ax5l-petrol-at", trimId: "tharroxx-ax5l", name: "2.0L Turbo Petrol AT RWD" },
+  { id: "tharroxx-ax5l-diesel-4wd", trimId: "tharroxx-ax5l", name: "2.2L Diesel AT 4WD" },
+  { id: "tharroxx-ax7l-diesel-at", trimId: "tharroxx-ax7l", name: "2.2L Diesel AT RWD" },
+  { id: "tharroxx-ax7l-petrol-at", trimId: "tharroxx-ax7l", name: "2.0L Turbo Petrol AT RWD" },
+  { id: "tharroxx-ax7l-diesel-4wd", trimId: "tharroxx-ax7l", name: "2.2L Diesel AT 4WD" },
+  
+  // XEV 9e Variants
+  { id: "xev9e-pack1-59", trimId: "xev9e-pack1", name: "59 kWh Electric RWD" },
+  { id: "xev9e-pack2-59", trimId: "xev9e-pack2", name: "59 kWh Electric RWD" },
+  { id: "xev9e-pack2-79", trimId: "xev9e-pack2", name: "79 kWh Electric RWD" },
+  { id: "xev9e-pack3-79", trimId: "xev9e-pack3", name: "79 kWh Electric RWD" },
+  
+  // BE 6e Variants
+  { id: "be6e-pack1-59", trimId: "be6e-pack1", name: "59 kWh Electric RWD" },
+  { id: "be6e-pack2-59", trimId: "be6e-pack2", name: "59 kWh Electric RWD" },
+  { id: "be6e-pack2-79", trimId: "be6e-pack2", name: "79 kWh Electric RWD" },
+  { id: "be6e-pack3-79", trimId: "be6e-pack3", name: "79 kWh Electric RWD" },
+  
+  // XUV 3XO Variants
+  { id: "xuv3xo-mx1-petrol", trimId: "xuv3xo-mx1", name: "1.2L Petrol MT" },
+  { id: "xuv3xo-mx2-petrol", trimId: "xuv3xo-mx2", name: "1.2L Petrol MT" },
+  { id: "xuv3xo-mx2-diesel", trimId: "xuv3xo-mx2", name: "1.5L Diesel MT" },
+  { id: "xuv3xo-mx3-petrol", trimId: "xuv3xo-mx3", name: "1.2L Petrol MT" },
+  { id: "xuv3xo-mx3-turbo", trimId: "xuv3xo-mx3", name: "1.2L Turbo Petrol MT" },
+  { id: "xuv3xo-mx3-diesel", trimId: "xuv3xo-mx3", name: "1.5L Diesel MT" },
+  { id: "xuv3xo-ax5-turbo", trimId: "xuv3xo-ax5", name: "1.2L Turbo Petrol MT" },
+  { id: "xuv3xo-ax5-turbo-at", trimId: "xuv3xo-ax5", name: "1.2L Turbo Petrol AT" },
+  { id: "xuv3xo-ax5-diesel", trimId: "xuv3xo-ax5", name: "1.5L Diesel MT" },
+  { id: "xuv3xo-ax5-diesel-at", trimId: "xuv3xo-ax5", name: "1.5L Diesel AT" },
+  { id: "xuv3xo-ax7-turbo-at", trimId: "xuv3xo-ax7", name: "1.2L Turbo Petrol AT" },
+  { id: "xuv3xo-ax7-diesel-at", trimId: "xuv3xo-ax7", name: "1.5L Diesel AT" },
+  { id: "xuv3xo-ax7l-turbo-at", trimId: "xuv3xo-ax7l", name: "1.2L Turbo Petrol AT" },
+  { id: "xuv3xo-ax7l-diesel-at", trimId: "xuv3xo-ax7l", name: "1.5L Diesel AT" },
+
+  // ============ KIA 2024-2025 VARIANTS ============
+  // Syros Variants
+  { id: "syros-htk-turbo", trimId: "syros-htk", name: "1.0L Turbo Petrol MT" },
+  { id: "syros-htk-plus-turbo", trimId: "syros-htk-plus", name: "1.0L Turbo Petrol MT" },
+  { id: "syros-htk-plus-diesel", trimId: "syros-htk-plus", name: "1.5L Diesel MT" },
+  { id: "syros-htx-turbo", trimId: "syros-htx", name: "1.0L Turbo Petrol MT" },
+  { id: "syros-htx-turbo-dct", trimId: "syros-htx", name: "1.0L Turbo Petrol DCT" },
+  { id: "syros-htx-diesel", trimId: "syros-htx", name: "1.5L Diesel MT" },
+  { id: "syros-htx-diesel-at", trimId: "syros-htx", name: "1.5L Diesel AT" },
+  { id: "syros-htx-plus-turbo-dct", trimId: "syros-htx-plus", name: "1.0L Turbo Petrol DCT" },
+  { id: "syros-htx-plus-diesel-at", trimId: "syros-htx-plus", name: "1.5L Diesel AT" },
+  { id: "syros-gtx-turbo-dct", trimId: "syros-gtx", name: "1.0L Turbo Petrol DCT" },
+  { id: "syros-gtx-diesel-at", trimId: "syros-gtx", name: "1.5L Diesel AT" },
+  { id: "syros-gtx-plus-turbo-dct", trimId: "syros-gtx-plus", name: "1.0L Turbo Petrol DCT" },
+  { id: "syros-gtx-plus-diesel-at", trimId: "syros-gtx-plus", name: "1.5L Diesel AT" },
+  
+  // EV9 Variants
+  { id: "ev9-gt-line-ev", trimId: "ev9-gt-line", name: "99.8 kWh Electric RWD" },
+  { id: "ev9-gt-line-awd-ev", trimId: "ev9-gt-line-awd", name: "99.8 kWh Electric AWD" },
+
+  // ============ TOYOTA 2024-2025 VARIANTS ============
+  // Taisor Variants
+  { id: "taisor-e-petrol", trimId: "taisor-e", name: "1.2L Petrol MT" },
+  { id: "taisor-s-petrol", trimId: "taisor-s", name: "1.2L Petrol MT" },
+  { id: "taisor-s-amt", trimId: "taisor-s", name: "1.2L Petrol AMT" },
+  { id: "taisor-s-plus-petrol", trimId: "taisor-s-plus", name: "1.2L Petrol MT" },
+  { id: "taisor-s-plus-amt", trimId: "taisor-s-plus", name: "1.2L Petrol AMT" },
+  { id: "taisor-g-turbo", trimId: "taisor-g", name: "1.0L Turbo Petrol MT" },
+  { id: "taisor-v-turbo", trimId: "taisor-v", name: "1.0L Turbo Petrol MT" },
+  { id: "taisor-v-turbo-at", trimId: "taisor-v", name: "1.0L Turbo Petrol AT" },
+  
+  // Rumion Variants
+  { id: "rumion-e-petrol", trimId: "rumion-e", name: "1.5L Petrol MT" },
+  { id: "rumion-s-petrol", trimId: "rumion-s", name: "1.5L Petrol MT" },
+  { id: "rumion-s-cng", trimId: "rumion-s", name: "1.5L CNG MT" },
+  { id: "rumion-g-petrol", trimId: "rumion-g", name: "1.5L Petrol MT" },
+  { id: "rumion-g-at", trimId: "rumion-g", name: "1.5L Petrol AT" },
+  { id: "rumion-v-at", trimId: "rumion-v", name: "1.5L Petrol AT" },
+  
+  // Land Cruiser Variants
+  { id: "landcruiser-gx-diesel", trimId: "landcruiser-gx", name: "3.3L V6 Twin Turbo Diesel AT" },
+  { id: "landcruiser-vx-diesel", trimId: "landcruiser-vx", name: "3.3L V6 Twin Turbo Diesel AT" },
+  { id: "landcruiser-zx-diesel", trimId: "landcruiser-zx", name: "3.3L V6 Twin Turbo Diesel AT" },
+
+  // ============ SKODA 2024-2025 VARIANTS ============
+  // Kylaq Variants
+  { id: "kylaq-classic-tsi", trimId: "kylaq-classic", name: "1.0L TSI MT" },
+  { id: "kylaq-signature-tsi", trimId: "kylaq-signature", name: "1.0L TSI MT" },
+  { id: "kylaq-signature-tsi-at", trimId: "kylaq-signature", name: "1.0L TSI AT" },
+  { id: "kylaq-signature-plus-tsi", trimId: "kylaq-signature-plus", name: "1.0L TSI MT" },
+  { id: "kylaq-signature-plus-tsi-at", trimId: "kylaq-signature-plus", name: "1.0L TSI AT" },
+  { id: "kylaq-prestige-tsi-at", trimId: "kylaq-prestige", name: "1.0L TSI AT" },
+
+  // ============ MG 2024-2025 VARIANTS ============
+  // Windsor EV Variants
+  { id: "windsor-excite-ev", trimId: "windsor-excite", name: "38 kWh Electric" },
+  { id: "windsor-exclusive-ev", trimId: "windsor-exclusive", name: "38 kWh Electric" },
+  { id: "windsor-essence-ev", trimId: "windsor-essence", name: "38 kWh Electric" },
+  
+  // Hector Plus Variants
+  { id: "hectorplus-style-petrol", trimId: "hectorplus-style", name: "1.5L Turbo Petrol MT" },
+  { id: "hectorplus-style-diesel", trimId: "hectorplus-style", name: "2.0L Diesel MT" },
+  { id: "hectorplus-shine-petrol", trimId: "hectorplus-shine", name: "1.5L Turbo Petrol MT" },
+  { id: "hectorplus-shine-diesel", trimId: "hectorplus-shine", name: "2.0L Diesel MT" },
+  { id: "hectorplus-smart-petrol-cvt", trimId: "hectorplus-smart", name: "1.5L Turbo Petrol CVT" },
+  { id: "hectorplus-smart-diesel", trimId: "hectorplus-smart", name: "2.0L Diesel MT" },
+  { id: "hectorplus-sharp-petrol-cvt", trimId: "hectorplus-sharp", name: "1.5L Turbo Petrol CVT" },
+  { id: "hectorplus-sharp-diesel", trimId: "hectorplus-sharp", name: "2.0L Diesel MT" },
+
+  // ============ MERCEDES 2024-2025 VARIANTS ============
+  // EQS Variants
+  { id: "eqs-450-plus-ev", trimId: "eqs-450-plus", name: "107.8 kWh Electric RWD" },
+  { id: "eqs-580-4matic-ev", trimId: "eqs-580-4matic", name: "107.8 kWh Electric AWD" },
+  { id: "eqs-amg-53-ev", trimId: "eqs-amg-53", name: "107.8 kWh Electric AWD" },
+  
+  // EQA Variants
+  { id: "eqa-250-plus-ev", trimId: "eqa-250-plus", name: "66.5 kWh Electric RWD" },
+  { id: "eqa-350-4matic-ev", trimId: "eqa-350-4matic", name: "66.5 kWh Electric AWD" },
+  
+  // EQB Variants
+  { id: "eqb-250-plus-ev", trimId: "eqb-250-plus", name: "66.5 kWh Electric RWD" },
+  { id: "eqb-350-4matic-ev", trimId: "eqb-350-4matic", name: "66.5 kWh Electric AWD" },
+
+  // ============ BMW 2024-2025 VARIANTS ============
+  // iX1 Variants
+  { id: "ix1-xdrive30-ev", trimId: "ix1-xdrive30", name: "64.7 kWh Electric AWD" },
+  { id: "ix1-edrive20-ev", trimId: "ix1-edrive20", name: "64.7 kWh Electric RWD" },
+
+  // ============ AUDI 2024-2025 VARIANTS ============
+  // e-tron GT Variants
+  { id: "etrongt-quattro-ev", trimId: "etrongt-quattro", name: "93.4 kWh Electric AWD" },
+  { id: "etrongt-rs-ev", trimId: "etrongt-rs", name: "93.4 kWh Electric AWD" },
+  
+  // Q8 e-tron Variants
+  { id: "q8etron-55-ev", trimId: "q8etron-55", name: "114 kWh Electric AWD" },
+  { id: "q8etron-sq8-ev", trimId: "q8etron-sq8", name: "114 kWh Electric AWD" },
+
+  // ============ BYD VARIANTS ============
+  // Seal Variants
+  { id: "seal-dynamic-ev", trimId: "seal-dynamic", name: "61.4 kWh Electric RWD" },
+  { id: "seal-premium-ev", trimId: "seal-premium", name: "82.5 kWh Electric RWD" },
+  { id: "seal-performance-ev", trimId: "seal-performance", name: "82.5 kWh Electric AWD" },
+  
+  // Atto 3 Variants
+  { id: "atto3-dynamic-ev", trimId: "atto3-dynamic", name: "49.9 kWh Electric" },
+  { id: "atto3-premium-ev", trimId: "atto3-premium", name: "60.5 kWh Electric" },
+  { id: "atto3-superior-ev", trimId: "atto3-superior", name: "60.5 kWh Electric" },
+  
+  // e6 Variants
+  { id: "e6-standard-ev", trimId: "e6-standard", name: "71.7 kWh Electric" },
+  { id: "e6-extended-ev", trimId: "e6-extended", name: "71.7 kWh Electric Extended" },
+  
+  // Sealion 7 Variants
+  { id: "sealion7-dynamic-ev", trimId: "sealion7-dynamic", name: "82.5 kWh Electric AWD" },
+  { id: "sealion7-premium-ev", trimId: "sealion7-premium", name: "91.3 kWh Electric AWD" },
+
+  // ============ VOLVO VARIANTS ============
+  // XC40 Variants
+  { id: "xc40-momentum-b4", trimId: "xc40-momentum", name: "B4 Mild Hybrid Petrol AT" },
+  { id: "xc40-r-design-b4", trimId: "xc40-r-design", name: "B4 Mild Hybrid Petrol AT" },
+  { id: "xc40-inscription-b5", trimId: "xc40-inscription", name: "B5 Mild Hybrid Petrol AT AWD" },
+  
+  // XC60 Variants
+  { id: "xc60-momentum-b5", trimId: "xc60-momentum", name: "B5 Mild Hybrid Petrol AT" },
+  { id: "xc60-r-design-b5", trimId: "xc60-r-design", name: "B5 Mild Hybrid Petrol AT" },
+  { id: "xc60-inscription-b6", trimId: "xc60-inscription", name: "B6 Mild Hybrid Petrol AT AWD" },
+  
+  // XC90 Variants
+  { id: "xc90-momentum-b5", trimId: "xc90-momentum", name: "B5 Mild Hybrid Petrol AT" },
+  { id: "xc90-r-design-b6", trimId: "xc90-r-design", name: "B6 Mild Hybrid Petrol AT AWD" },
+  { id: "xc90-inscription-b6", trimId: "xc90-inscription", name: "B6 Mild Hybrid Petrol AT AWD" },
+  { id: "xc90-ultimate-b6", trimId: "xc90-ultimate", name: "B6 Mild Hybrid Petrol AT AWD" },
+  
+  // S90 Variants
+  { id: "s90-momentum-b5", trimId: "s90-momentum", name: "B5 Mild Hybrid Petrol AT" },
+  { id: "s90-inscription-b6", trimId: "s90-inscription", name: "B6 Mild Hybrid Petrol AT AWD" },
+  
+  // C40 Recharge Variants
+  { id: "c40recharge-core-ev", trimId: "c40recharge-core", name: "69 kWh Electric RWD" },
+  { id: "c40recharge-plus-ev", trimId: "c40recharge-plus", name: "78 kWh Electric RWD" },
+  { id: "c40recharge-ultimate-ev", trimId: "c40recharge-ultimate", name: "78 kWh Electric AWD" },
+  
+  // XC40 Recharge Variants
+  { id: "xc40recharge-core-ev", trimId: "xc40recharge-core", name: "69 kWh Electric RWD" },
+  { id: "xc40recharge-plus-ev", trimId: "xc40recharge-plus", name: "78 kWh Electric RWD" },
+  { id: "xc40recharge-ultimate-ev", trimId: "xc40recharge-ultimate", name: "78 kWh Electric AWD" },
 ];
 
 // Define fuel types
