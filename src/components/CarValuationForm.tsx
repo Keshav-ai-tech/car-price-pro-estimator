@@ -116,19 +116,13 @@ const CarValuationForm = () => {
   const [showLeadModal, setShowLeadModal] = useState(false);
   const leadModalTimerRef = useRef<NodeJS.Timeout | null>(null);
   
-  // Effect to show lead modal 10 seconds after valuation result
+  // Effect to show lead modal 10 seconds after valuation result (every valuation)
   useEffect(() => {
     if (valuationResult) {
-      // Check if popup was already shown this session
-      const popupShown = sessionStorage.getItem('leadPopupShown');
-      
-      if (!popupShown) {
-        // Set a 10-second timer
-        leadModalTimerRef.current = setTimeout(() => {
-          setShowLeadModal(true);
-          sessionStorage.setItem('leadPopupShown', 'true');
-        }, 10000);
-      }
+      // Set a 10-second timer for every valuation
+      leadModalTimerRef.current = setTimeout(() => {
+        setShowLeadModal(true);
+      }, 10000);
     }
     
     return () => {
@@ -379,6 +373,10 @@ const CarValuationForm = () => {
     
     setValuationResult(null);
     setStep(1);
+    setShowLeadModal(false);
+    if (leadModalTimerRef.current) {
+      clearTimeout(leadModalTimerRef.current);
+    }
   };
 
   if (valuationResult) {
