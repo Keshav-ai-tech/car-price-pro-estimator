@@ -12,6 +12,7 @@ import { AlertCircle } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import ValuationResult from "./ValuationResult";
 import LeadGenerationModal from "./LeadGenerationModal";
+import { supabase } from "@/integrations/supabase/client";
 import { 
   carMakes, 
   getModelsByMake, 
@@ -111,10 +112,14 @@ const CarValuationForm = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   
   const [valuationResult, setValuationResult] = useState<any>(null);
+  const [valuationId, setValuationId] = useState<string | null>(null);
   
   // Lead generation modal state
   const [showLeadModal, setShowLeadModal] = useState(false);
   const leadModalTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Generate a session ID for tracking
+  const sessionIdRef = useRef<string>(crypto.randomUUID());
   
   // Effect to show lead modal 10 seconds after valuation result (every valuation)
   useEffect(() => {
@@ -290,7 +295,61 @@ const CarValuationForm = () => {
     setStep(step - 1);
   };
   
-  const handleSubmit = (e: React.FormEvent) => {
+  const saveValuationToDatabase = async (result: any) => {
+    try {
+      const { data, error } = await supabase
+        .from('car_valuations')
+        .insert({
+          car_make: selectedMake,
+          car_model: selectedModel,
+          car_trim: selectedTrim || null,
+          car_variant: selectedVariant || null,
+          manufacture_year: year || currentYear,
+          fuel_type: fuelType,
+          transmission: transmission,
+          body_type: bodyType,
+          kilometers_driven: Number(kilometers),
+          owner_number: ownerNumber,
+          vehicle_condition: condition,
+          usage_type: usageType || null,
+          purchase_price: purchasePrice ? Number(purchasePrice) : null,
+          accident_history: accidentHistory,
+          service_records: serviceRecords,
+          mechanical_issues: mechanicalIssues,
+          paint_work: paintWork,
+          dents: dents,
+          additional_notes: additionalNotes || null,
+          registration_state: registrationState,
+          registration_city: registrationCity,
+          registration_number: registrationNumber,
+          challan_pending: challanPending,
+          insurance_type: insuranceType || null,
+          estimated_value: result.estimatedValue,
+          value_range_min: result.valueRange?.min,
+          value_range_max: result.valueRange?.max,
+          depreciation: result.depreciation,
+          depreciation_percentage: result.depreciationPercentage,
+          confidence_score: result.confidenceScore,
+          market_demand: result.marketDemand,
+          session_id: sessionIdRef.current
+        })
+        .select('id')
+        .single();
+
+      if (error) {
+        console.error("Error saving valuation:", error);
+        return null;
+      }
+
+      console.log("Valuation saved with ID:", data.id);
+      return data.id;
+    } catch (error) {
+      console.error("Error saving valuation to database:", error);
+      return null;
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!validateStep(step)) {
@@ -328,6 +387,12 @@ const CarValuationForm = () => {
       });
       
       setValuationResult(result);
+      
+      // Save to database (don't block UI on failure)
+      const savedId = await saveValuationToDatabase(result);
+      if (savedId) {
+        setValuationId(savedId);
+      }
       
       toast({
         title: "Valuation completed!",
@@ -372,11 +437,14 @@ const CarValuationForm = () => {
     setInsuranceType("");
     
     setValuationResult(null);
+    setValuationId(null);
     setStep(1);
     setShowLeadModal(false);
     if (leadModalTimerRef.current) {
       clearTimeout(leadModalTimerRef.current);
     }
+    // Generate new session ID for next valuation
+    sessionIdRef.current = crypto.randomUUID();
   };
 
   if (valuationResult) {
@@ -403,7 +471,8 @@ const CarValuationForm = () => {
         />
         <LeadGenerationModal 
           isOpen={showLeadModal} 
-          onClose={handleLeadModalClose} 
+          onClose={handleLeadModalClose}
+          valuationId={valuationId}
         />
       </>
     );

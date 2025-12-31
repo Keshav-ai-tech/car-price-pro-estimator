@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,13 +6,15 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { X, Phone, Mail, Car } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 interface LeadGenerationModalProps {
   isOpen: boolean;
   onClose: () => void;
+  valuationId?: string | null;
 }
 
-const LeadGenerationModal: React.FC<LeadGenerationModalProps> = ({ isOpen, onClose }) => {
+const LeadGenerationModal: React.FC<LeadGenerationModalProps> = ({ isOpen, onClose, valuationId }) => {
   const { toast } = useToast();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -53,16 +55,49 @@ const LeadGenerationModal: React.FC<LeadGenerationModalProps> = ({ isOpen, onClo
 
     setIsSubmitting(true);
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    toast({
-      title: "Thank you!",
-      description: "We'll connect you with verified dealers shortly."
-    });
-    
-    setIsSubmitting(false);
-    onClose();
+    try {
+      const { error } = await supabase
+        .from('lead_submissions')
+        .insert({
+          valuation_id: valuationId || null,
+          name: name.trim() || null,
+          phone: contactMethod === "phone" ? phone : null,
+          email: contactMethod === "email" ? email : null,
+          contact_method: contactMethod,
+          status: 'new'
+        });
+
+      if (error) {
+        console.error("Error saving lead:", error);
+        toast({
+          variant: "destructive",
+          title: "Submission failed",
+          description: "There was an error submitting your information. Please try again."
+        });
+        setIsSubmitting(false);
+        return;
+      }
+
+      toast({
+        title: "Thank you!",
+        description: "We'll connect you with verified dealers shortly."
+      });
+      
+      // Reset form
+      setName("");
+      setPhone("");
+      setEmail("");
+      onClose();
+    } catch (error) {
+      console.error("Error saving lead to database:", error);
+      toast({
+        variant: "destructive",
+        title: "Submission failed",
+        description: "There was an error submitting your information. Please try again."
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleSkip = () => {

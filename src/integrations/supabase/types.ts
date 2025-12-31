@@ -14,7 +14,158 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      car_valuations: {
+        Row: {
+          accident_history: boolean
+          additional_notes: string | null
+          body_type: string
+          car_make: string
+          car_model: string
+          car_trim: string | null
+          car_variant: string | null
+          challan_pending: boolean
+          confidence_score: number | null
+          created_at: string
+          dents: boolean
+          depreciation: number | null
+          depreciation_percentage: number | null
+          estimated_value: number | null
+          fuel_type: string
+          id: string
+          insurance_type: string | null
+          kilometers_driven: number
+          manufacture_year: number
+          market_demand: string | null
+          mechanical_issues: boolean
+          owner_number: number
+          paint_work: boolean
+          purchase_price: number | null
+          registration_city: string
+          registration_number: string
+          registration_state: string
+          service_records: boolean
+          session_id: string | null
+          transmission: string
+          usage_type: string | null
+          value_range_max: number | null
+          value_range_min: number | null
+          vehicle_condition: string
+        }
+        Insert: {
+          accident_history?: boolean
+          additional_notes?: string | null
+          body_type: string
+          car_make: string
+          car_model: string
+          car_trim?: string | null
+          car_variant?: string | null
+          challan_pending?: boolean
+          confidence_score?: number | null
+          created_at?: string
+          dents?: boolean
+          depreciation?: number | null
+          depreciation_percentage?: number | null
+          estimated_value?: number | null
+          fuel_type: string
+          id?: string
+          insurance_type?: string | null
+          kilometers_driven: number
+          manufacture_year: number
+          market_demand?: string | null
+          mechanical_issues?: boolean
+          owner_number: number
+          paint_work?: boolean
+          purchase_price?: number | null
+          registration_city: string
+          registration_number: string
+          registration_state: string
+          service_records?: boolean
+          session_id?: string | null
+          transmission: string
+          usage_type?: string | null
+          value_range_max?: number | null
+          value_range_min?: number | null
+          vehicle_condition: string
+        }
+        Update: {
+          accident_history?: boolean
+          additional_notes?: string | null
+          body_type?: string
+          car_make?: string
+          car_model?: string
+          car_trim?: string | null
+          car_variant?: string | null
+          challan_pending?: boolean
+          confidence_score?: number | null
+          created_at?: string
+          dents?: boolean
+          depreciation?: number | null
+          depreciation_percentage?: number | null
+          estimated_value?: number | null
+          fuel_type?: string
+          id?: string
+          insurance_type?: string | null
+          kilometers_driven?: number
+          manufacture_year?: number
+          market_demand?: string | null
+          mechanical_issues?: boolean
+          owner_number?: number
+          paint_work?: boolean
+          purchase_price?: number | null
+          registration_city?: string
+          registration_number?: string
+          registration_state?: string
+          service_records?: boolean
+          session_id?: string | null
+          transmission?: string
+          usage_type?: string | null
+          value_range_max?: number | null
+          value_range_min?: number | null
+          vehicle_condition?: string
+        }
+        Relationships: []
+      }
+      lead_submissions: {
+        Row: {
+          contact_method: string
+          created_at: string
+          email: string | null
+          id: string
+          name: string | null
+          phone: string | null
+          status: string
+          valuation_id: string | null
+        }
+        Insert: {
+          contact_method: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          name?: string | null
+          phone?: string | null
+          status?: string
+          valuation_id?: string | null
+        }
+        Update: {
+          contact_method?: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          name?: string | null
+          phone?: string | null
+          status?: string
+          valuation_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_submissions_valuation_id_fkey"
+            columns: ["valuation_id"]
+            isOneToOne: false
+            referencedRelation: "car_valuations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
