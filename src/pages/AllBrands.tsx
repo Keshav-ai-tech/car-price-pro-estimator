@@ -25,6 +25,7 @@ import mgLogo from "@/assets/logos/mg-logo.png";
 import jeepLogo from "@/assets/logos/jeep-logo.png";
 import fordLogo from "@/assets/logos/ford-logo.png";
 import citroenLogo from "@/assets/logos/citroen-logo.png";
+import bydLogo from "@/assets/logos/byd-logo.png";
 import volvoLogo from "@/assets/logos/volvo-logo.png";
 
 const AllBrands = () => {
@@ -51,6 +52,7 @@ const AllBrands = () => {
       jeep: jeepLogo,
       ford: fordLogo,
       citroen: citroenLogo,
+      byd: bydLogo,
       volvo: volvoLogo,
     };
     return logoMap[makeId] || marutiLogo; // fallback to Maruti logo
