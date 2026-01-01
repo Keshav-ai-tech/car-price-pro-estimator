@@ -333,18 +333,28 @@ const CarValuationForm = () => {
           market_demand: result.marketDemand,
           session_id: sessionIdRef.current
         })
-        .select('id')
+        .select('id, valuation_no')
         .single();
 
       if (error) {
         console.error("Error saving valuation:", error);
+        toast({
+          variant: "destructive",
+          title: "Failed to save valuation",
+          description: error.message || "Please try again."
+        });
         return null;
       }
 
-      console.log("Valuation saved with ID:", data.id);
+      console.log("Valuation saved - ID:", data.id, "Valuation No:", data.valuation_no);
       return data.id;
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error saving valuation to database:", error);
+      toast({
+        variant: "destructive",
+        title: "Database error",
+        description: error?.message || "Could not save valuation. Please try again."
+      });
       return null;
     }
   };

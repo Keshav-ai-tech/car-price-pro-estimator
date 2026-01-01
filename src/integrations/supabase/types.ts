@@ -47,6 +47,7 @@ export type Database = {
           session_id: string | null
           transmission: string
           usage_type: string | null
+          valuation_no: number
           value_range_max: number | null
           value_range_min: number | null
           vehicle_condition: string
@@ -83,6 +84,7 @@ export type Database = {
           session_id?: string | null
           transmission: string
           usage_type?: string | null
+          valuation_no?: number
           value_range_max?: number | null
           value_range_min?: number | null
           vehicle_condition: string
@@ -119,6 +121,7 @@ export type Database = {
           session_id?: string | null
           transmission?: string
           usage_type?: string | null
+          valuation_no?: number
           value_range_max?: number | null
           value_range_min?: number | null
           vehicle_condition?: string
