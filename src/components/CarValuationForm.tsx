@@ -296,10 +296,14 @@ const CarValuationForm = () => {
   };
   
   const saveValuationToDatabase = async (result: any) => {
+    // Generate UUID client-side to avoid needing SELECT after insert (RLS blocks SELECT)
+    const newValuationId = crypto.randomUUID();
+    
     try {
-      const { data, error } = await supabase
+      const { error } = await supabase
         .from('car_valuations')
         .insert({
+          id: newValuationId,
           car_make: selectedMake,
           car_model: selectedModel,
           car_trim: selectedTrim || null,
@@ -332,9 +336,7 @@ const CarValuationForm = () => {
           confidence_score: result.confidenceScore,
           market_demand: result.marketDemand,
           session_id: sessionIdRef.current
-        })
-        .select('id, valuation_no')
-        .single();
+        });
 
       if (error) {
         console.error("Error saving valuation:", error);
@@ -346,8 +348,8 @@ const CarValuationForm = () => {
         return null;
       }
 
-      console.log("Valuation saved - ID:", data.id, "Valuation No:", data.valuation_no);
-      return data.id;
+      console.log("Valuation saved successfully - ID:", newValuationId);
+      return newValuationId;
     } catch (error: any) {
       console.error("Error saving valuation to database:", error);
       toast({
