@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -8,7 +8,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import ValuationResult from "./ValuationResult";
 import LeadGenerationModal from "./LeadGenerationModal";
@@ -29,7 +29,6 @@ import { calculateValuation, VehicleCondition } from "@/utils/valuationCalculato
 const currentYear = new Date().getFullYear();
 const years = Array.from({ length: 25 }, (_, i) => currentYear - i);
 
-// Format number with Indian commas (1,25,00,000 for 1.25 crore)
 const formatIndianNumber = (num: number): string => {
   if (!num || num === 0) return '';
   const numStr = num.toString();
@@ -41,12 +40,10 @@ const formatIndianNumber = (num: number): string => {
   return otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree;
 };
 
-// Parse formatted string back to number
 const parseIndianNumber = (str: string): number => {
   return parseInt(str.replace(/,/g, ''), 10) || 0;
 };
 
-// Format number in words (Lakhs/Crores)
 const formatInWords = (num: number): string => {
   if (!num || num === 0) return '';
   if (num >= 10000000) {
@@ -72,6 +69,8 @@ const insuranceTypes = [
 const CarValuationForm = () => {
   const { toast } = useToast();
   const [step, setStep] = useState<number>(1);
+  const [isEditing, setIsEditing] = useState(false);
+  const [autoSaveMessage, setAutoSaveMessage] = useState<string | null>(null);
   
   const [selectedMake, setSelectedMake] = useState<string>("");
   const [selectedModel, setSelectedModel] = useState<string>("");
@@ -103,7 +102,6 @@ const CarValuationForm = () => {
   const [challanPending, setChallanPending] = useState<boolean>(false);
   const [insuranceType, setInsuranceType] = useState<string>("");
   
-  
   const [modelOptions, setModelOptions] = useState<any[]>([]);
   const [trimOptions, setTrimOptions] = useState<any[]>([]);
   const [variantOptions, setVariantOptions] = useState<any[]>([]);
@@ -114,28 +112,32 @@ const CarValuationForm = () => {
   const [valuationResult, setValuationResult] = useState<any>(null);
   const [valuationId, setValuationId] = useState<string | null>(null);
   
-  // Lead generation modal state
   const [showLeadModal, setShowLeadModal] = useState(false);
-  const leadModalTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const leadModalTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Generate a session ID for tracking
   const sessionIdRef = useRef<string>(crypto.randomUUID());
   
-  // Effect to show lead modal 10 seconds after valuation result (every valuation)
+  // Auto-save message fade out
   useEffect(() => {
-    if (valuationResult) {
-      // Set a 10-second timer for every valuation
+    if (autoSaveMessage) {
+      const timer = setTimeout(() => setAutoSaveMessage(null), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [autoSaveMessage]);
+
+  useEffect(() => {
+    if (valuationResult && !isEditing) {
       leadModalTimerRef.current = setTimeout(() => {
         setShowLeadModal(true);
       }, 10000);
     }
-    
     return () => {
       if (leadModalTimerRef.current) {
         clearTimeout(leadModalTimerRef.current);
       }
     };
-  }, [valuationResult]);
+  }, [valuationResult, isEditing]);
   
   const handleLeadModalClose = () => {
     setShowLeadModal(false);
@@ -145,10 +147,11 @@ const CarValuationForm = () => {
     if (selectedMake) {
       const models = getModelsByMake(selectedMake);
       setModelOptions(models);
-      setSelectedModel("");
-      setSelectedTrim("");
-      setSelectedVariant("");
-      console.log("Models loaded:", models.length);
+      if (!isEditing) {
+        setSelectedModel("");
+        setSelectedTrim("");
+        setSelectedVariant("");
+      }
     } else {
       setModelOptions([]);
     }
@@ -158,9 +161,10 @@ const CarValuationForm = () => {
     if (selectedModel) {
       const trims = getTrimsByModel(selectedModel);
       setTrimOptions(trims);
-      setSelectedTrim("");
-      setSelectedVariant("");
-      console.log("Trims loaded:", trims.length);
+      if (!isEditing) {
+        setSelectedTrim("");
+        setSelectedVariant("");
+      }
     } else {
       setTrimOptions([]);
     }
@@ -170,8 +174,9 @@ const CarValuationForm = () => {
     if (selectedTrim) {
       const variants = getVariantsByTrim(selectedTrim);
       setVariantOptions(variants);
-      setSelectedVariant("");
-      console.log("Variants loaded:", variants.length);
+      if (!isEditing) {
+        setSelectedVariant("");
+      }
     } else {
       setVariantOptions([]);
     }
@@ -180,7 +185,9 @@ const CarValuationForm = () => {
   useEffect(() => {
     if (registrationState) {
       setCityOptions(getCitiesByState(registrationState));
-      setRegistrationCity("");
+      if (!isEditing) {
+        setRegistrationCity("");
+      }
     } else {
       setCityOptions([]);
     }
@@ -227,30 +234,18 @@ const CarValuationForm = () => {
 
   const handleRegistrationNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    
     let formattedValue = '';
     if (value.length > 0) {
       formattedValue = value.substring(0, 2);
-      
-      if (value.length > 2) {
-        formattedValue += ' ' + value.substring(2, 4);
-      }
-      
-      if (value.length > 4) {
-        formattedValue += ' ' + value.substring(4, 6);
-      }
-      
-      if (value.length > 6) {
-        formattedValue += ' ' + value.substring(6, 10);
-      }
+      if (value.length > 2) formattedValue += ' ' + value.substring(2, 4);
+      if (value.length > 4) formattedValue += ' ' + value.substring(4, 6);
+      if (value.length > 6) formattedValue += ' ' + value.substring(6, 10);
     }
-    
     setRegistrationNumber(formattedValue);
   };
   
   const validateStep = (currentStep: number): boolean => {
     const newErrors: Record<string, string> = {};
-    
     if (currentStep === 1) {
       if (!selectedMake) newErrors.make = "Please select a car make";
       if (!selectedModel) newErrors.model = "Please select a car model";
@@ -280,7 +275,6 @@ const CarValuationForm = () => {
         newErrors.registrationNumber = "Please enter a complete registration number";
       }
     }
-    
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -294,11 +288,60 @@ const CarValuationForm = () => {
   const previousStep = () => {
     setStep(step - 1);
   };
+
+  const updateValuationInDatabase = useCallback(async (result: any) => {
+    if (!valuationId) return;
+    try {
+      const { error } = await supabase
+        .from('car_valuations')
+        .update({
+          car_make: selectedMake,
+          car_model: selectedModel,
+          car_trim: selectedTrim || null,
+          car_variant: selectedVariant || null,
+          manufacture_year: year || currentYear,
+          fuel_type: fuelType,
+          transmission: transmission,
+          body_type: bodyType,
+          kilometers_driven: Number(kilometers),
+          owner_number: ownerNumber,
+          vehicle_condition: condition,
+          usage_type: usageType || null,
+          purchase_price: purchasePrice ? Number(purchasePrice) : null,
+          accident_history: accidentHistory,
+          service_records: serviceRecords,
+          mechanical_issues: mechanicalIssues,
+          paint_work: paintWork,
+          dents: dents,
+          additional_notes: additionalNotes || null,
+          registration_state: registrationState,
+          registration_city: registrationCity,
+          registration_number: registrationNumber,
+          challan_pending: challanPending,
+          insurance_type: insuranceType || null,
+          estimated_value: result.estimatedValue,
+          value_range_min: result.valueRange?.min,
+          value_range_max: result.valueRange?.max,
+          depreciation: result.depreciation,
+          depreciation_percentage: result.depreciationPercentage,
+          confidence_score: result.confidenceScore,
+          market_demand: result.marketDemand,
+        })
+        .eq('id', valuationId);
+
+      if (error) {
+        console.error("Error updating valuation:", error);
+      } else {
+        console.log("Valuation updated successfully - ID:", valuationId);
+        setAutoSaveMessage("Changes saved automatically");
+      }
+    } catch (error) {
+      console.error("Error updating valuation in database:", error);
+    }
+  }, [valuationId, selectedMake, selectedModel, selectedTrim, selectedVariant, year, fuelType, transmission, bodyType, kilometers, ownerNumber, condition, usageType, purchasePrice, accidentHistory, serviceRecords, mechanicalIssues, paintWork, dents, additionalNotes, registrationState, registrationCity, registrationNumber, challanPending, insuranceType]);
   
   const saveValuationToDatabase = async (result: any) => {
-    // Generate UUID client-side to avoid needing SELECT after insert (RLS blocks SELECT)
     const newValuationId = crypto.randomUUID();
-    
     try {
       const { error } = await supabase
         .from('car_valuations')
@@ -347,7 +390,6 @@ const CarValuationForm = () => {
         });
         return null;
       }
-
       console.log("Valuation saved successfully - ID:", newValuationId);
       return newValuationId;
     } catch (error: any) {
@@ -361,6 +403,49 @@ const CarValuationForm = () => {
     }
   };
 
+  const recalculateAndUpdate = useCallback(async () => {
+    try {
+      const result = calculateValuation({
+        make: selectedMake,
+        model: selectedModel,
+        trim: selectedTrim,
+        variant: selectedVariant,
+        year: year || currentYear,
+        kilometers: Number(kilometers),
+        ownerNumber,
+        fuelType,
+        transmission,
+        bodyType,
+        condition,
+        accidentHistory,
+        serviceRecords,
+        hasMechanicalIssues: mechanicalIssues,
+        hasPaintWork: paintWork,
+        hasDents: dents,
+        registrationState,
+        registrationCity,
+        challanPending,
+        insuranceType,
+        purchasePrice: purchasePrice ? Number(purchasePrice) : undefined
+      });
+      
+      setValuationResult(result);
+      await updateValuationInDatabase(result);
+      
+      toast({
+        title: "Valuation updated!",
+        description: "Your car's valuation has been recalculated with the updated details."
+      });
+    } catch (error) {
+      console.error("Recalculation error:", error);
+      toast({
+        variant: "destructive",
+        title: "Recalculation error",
+        description: "There was an error recalculating. Please try again."
+      });
+    }
+  }, [selectedMake, selectedModel, selectedTrim, selectedVariant, year, kilometers, ownerNumber, fuelType, transmission, bodyType, condition, accidentHistory, serviceRecords, mechanicalIssues, paintWork, dents, registrationState, registrationCity, challanPending, insuranceType, purchasePrice, updateValuationInDatabase, toast]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -370,6 +455,13 @@ const CarValuationForm = () => {
         title: "Please fill all required fields",
         description: "Some required information is missing or incorrect."
       });
+      return;
+    }
+
+    // If editing, recalculate and update existing record
+    if (isEditing && valuationId) {
+      setIsEditing(false);
+      await recalculateAndUpdate();
       return;
     }
     
@@ -400,7 +492,6 @@ const CarValuationForm = () => {
       
       setValuationResult(result);
       
-      // Save to database (don't block UI on failure)
       const savedId = await saveValuationToDatabase(result);
       if (savedId) {
         setValuationId(savedId);
@@ -418,6 +509,37 @@ const CarValuationForm = () => {
         description: "There was an error calculating your car's value. Please try again."
       });
     }
+  };
+
+  const handleEditSection = (targetStep: number) => {
+    setIsEditing(true);
+    setValuationResult(null); // Hide result, show form
+    setStep(targetStep);
+    
+    // Scroll to form
+    setTimeout(() => {
+      const element = document.getElementById('valuation-form');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 100);
+  };
+
+  // Handle "Update Valuation" from edit mode - submit on last step or explicit action
+  const handleEditSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!validateStep(step)) {
+      toast({
+        variant: "destructive",
+        title: "Please fill all required fields",
+        description: "Some required information is missing or incorrect."
+      });
+      return;
+    }
+
+    setIsEditing(false);
+    await recalculateAndUpdate();
   };
   
   const resetForm = () => {
@@ -451,15 +573,15 @@ const CarValuationForm = () => {
     setValuationResult(null);
     setValuationId(null);
     setStep(1);
+    setIsEditing(false);
     setShowLeadModal(false);
     if (leadModalTimerRef.current) {
       clearTimeout(leadModalTimerRef.current);
     }
-    // Generate new session ID for next valuation
     sessionIdRef.current = crypto.randomUUID();
   };
 
-  if (valuationResult) {
+  if (valuationResult && !isEditing) {
     return (
       <>
         <ValuationResult
@@ -477,6 +599,7 @@ const CarValuationForm = () => {
           valuationBreakdown={valuationResult.valuationBreakdown}
           comparables={valuationResult.comparables}
           resetForm={resetForm}
+          onEditSection={handleEditSection}
           validUntil={valuationResult.validUntil}
           cityFactorDescription={valuationResult.cityFactorDescription}
           purchasePrice={purchasePrice ? Number(purchasePrice) : undefined}
@@ -490,14 +613,28 @@ const CarValuationForm = () => {
     );
   }
 
+  const formHandler = isEditing ? handleEditSubmit : handleSubmit;
+
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={formHandler}>
       <Card className="shadow-lg">
         <CardHeader className="bg-gradient-to-r from-blue-50 to-gray-50">
-          <CardTitle className="text-2xl font-bold text-carsecondary">Car Valuation Form</CardTitle>
+          <CardTitle className="text-2xl font-bold text-carsecondary">
+            {isEditing ? "Edit Car Details" : "Car Valuation Form"}
+          </CardTitle>
           <CardDescription>
-            Fill in your car details below to get an accurate valuation
+            {isEditing 
+              ? "Update your car details below. Your valuation will be recalculated automatically."
+              : "Fill in your car details below to get an accurate valuation"
+            }
           </CardDescription>
+          {/* Auto-save message */}
+          {autoSaveMessage && (
+            <div className="flex items-center gap-2 text-sm text-green-600 bg-green-50 px-3 py-1.5 rounded-md mt-2 animate-fade-in">
+              <CheckCircle2 className="h-4 w-4" />
+              {autoSaveMessage}
+            </div>
+          )}
         </CardHeader>
         <CardContent className="pt-6">
           {/* Progress Indicator */}
@@ -514,15 +651,31 @@ const CarValuationForm = () => {
             </div>
           </div>
 
+          {/* Editing mode: allow clicking tabs to navigate */}
           <Tabs value={`step-${step}`} className="w-full">
             <TabsList className="grid w-full grid-cols-3 mb-8">
-              <TabsTrigger value="step-1" disabled={step !== 1} className="text-xs sm:text-sm">
+              <TabsTrigger 
+                value="step-1" 
+                disabled={!isEditing && step !== 1}
+                onClick={() => isEditing && setStep(1)}
+                className="text-xs sm:text-sm"
+              >
                 Car Details
               </TabsTrigger>
-              <TabsTrigger value="step-2" disabled={step !== 2} className="text-xs sm:text-sm">
+              <TabsTrigger 
+                value="step-2" 
+                disabled={!isEditing && step !== 2}
+                onClick={() => isEditing && setStep(2)}
+                className="text-xs sm:text-sm"
+              >
                 Usage & Condition
               </TabsTrigger>
-              <TabsTrigger value="step-3" disabled={step !== 3} className="text-xs sm:text-sm">
+              <TabsTrigger 
+                value="step-3" 
+                disabled={!isEditing && step !== 3}
+                onClick={() => isEditing && setStep(3)}
+                className="text-xs sm:text-sm"
+              >
                 Registration
               </TabsTrigger>
             </TabsList>
@@ -535,7 +688,6 @@ const CarValuationForm = () => {
                     value={selectedMake}
                     onValueChange={(value) => {
                       setSelectedMake(value);
-                      console.log("Selected make:", value);
                     }}
                   >
                     <SelectTrigger id="make" className={errors.make ? "border-red-500" : ""}>
@@ -558,7 +710,6 @@ const CarValuationForm = () => {
                     value={selectedModel}
                     onValueChange={(value) => {
                       setSelectedModel(value);
-                      console.log("Selected model:", value);
                     }}
                     disabled={!selectedMake || modelOptions.length === 0}
                   >
@@ -586,7 +737,6 @@ const CarValuationForm = () => {
                     value={selectedTrim}
                     onValueChange={(value) => {
                       setSelectedTrim(value);
-                      console.log("Selected trim:", value);
                     }}
                     disabled={!selectedModel || trimOptions.length === 0}
                   >
@@ -613,7 +763,6 @@ const CarValuationForm = () => {
                     value={selectedVariant}
                     onValueChange={(value) => {
                       setSelectedVariant(value);
-                      console.log("Selected variant:", value);
                     }}
                     disabled={!selectedTrim || variantOptions.length === 0}
                   >
@@ -715,10 +864,23 @@ const CarValuationForm = () => {
                 </div>
               </div>
               
-              <div className="flex justify-end mt-6">
-                <Button type="button" onClick={nextStep}>
-                  Next Step
-                </Button>
+              <div className="flex justify-between mt-6">
+                {isEditing && (
+                  <Button type="button" variant="outline" onClick={() => { setIsEditing(false); recalculateAndUpdate(); }}>
+                    Back to Results
+                  </Button>
+                )}
+                <div className={isEditing ? "" : "ml-auto"}>
+                  {isEditing ? (
+                    <Button type="submit" className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-2.5 font-semibold">
+                      Update Valuation
+                    </Button>
+                  ) : (
+                    <Button type="button" onClick={nextStep}>
+                      Next Step
+                    </Button>
+                  )}
+                </div>
               </div>
             </TabsContent>
             
@@ -897,12 +1059,25 @@ const CarValuationForm = () => {
               </div>
               
               <div className="flex justify-between mt-6">
-                <Button type="button" variant="outline" onClick={previousStep}>
-                  Previous Step
-                </Button>
-                <Button type="button" onClick={nextStep}>
-                  Next Step
-                </Button>
+                {isEditing ? (
+                  <>
+                    <Button type="button" variant="outline" onClick={() => { setIsEditing(false); recalculateAndUpdate(); }}>
+                      Back to Results
+                    </Button>
+                    <Button type="submit" className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-2.5 font-semibold">
+                      Update Valuation
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button type="button" variant="outline" onClick={previousStep}>
+                      Previous Step
+                    </Button>
+                    <Button type="button" onClick={nextStep}>
+                      Next Step
+                    </Button>
+                  </>
+                )}
               </div>
             </TabsContent>
             
@@ -1012,12 +1187,25 @@ const CarValuationForm = () => {
               </div>
               
               <div className="flex justify-between mt-6">
-                <Button type="button" variant="outline" onClick={previousStep} className="px-6">
-                  Previous Step
-                </Button>
-                <Button type="submit" className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-2.5 font-semibold">
-                  Get Valuation
-                </Button>
+                {isEditing ? (
+                  <>
+                    <Button type="button" variant="outline" onClick={() => { setIsEditing(false); recalculateAndUpdate(); }}>
+                      Back to Results
+                    </Button>
+                    <Button type="submit" className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-2.5 font-semibold">
+                      Update Valuation
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button type="button" variant="outline" onClick={previousStep} className="px-6">
+                      Previous Step
+                    </Button>
+                    <Button type="submit" className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-2.5 font-semibold">
+                      Get Valuation
+                    </Button>
+                  </>
+                )}
               </div>
             </TabsContent>
           </Tabs>
