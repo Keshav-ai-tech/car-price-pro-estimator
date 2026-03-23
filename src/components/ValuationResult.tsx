@@ -16,7 +16,7 @@ import { format, addDays } from "date-fns";
 import { useToast } from "@/components/ui/use-toast";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
-import { Download, FileText, FileImage } from "lucide-react";
+import { Download, FileText, FileImage, Pencil } from "lucide-react";
 
 interface ValuationResultProps {
   make: string;
@@ -48,25 +48,35 @@ interface ValuationResultProps {
     difference: string;
   }>;
   resetForm: () => void;
+  onEditSection?: (step: number) => void;
   validUntil?: Date;
   cityFactorDescription?: string;
   purchasePrice?: number;
 }
 
 const formatCurrency = (value: number): string => {
-  // If value is 1 lakh or more, format as X.YY Lakh
   if (value >= 100000) {
     const lakhs = value / 100000;
     return `₹ ${lakhs.toFixed(2)} Lakh`;
   }
-  
-  // Otherwise format with thousand separators
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
     maximumFractionDigits: 0
   }).format(value);
 };
+
+const SectionEditButton = ({ onClick, label }: { onClick: () => void; label: string }) => (
+  <Button
+    variant="ghost"
+    size="sm"
+    onClick={onClick}
+    className="text-primary hover:text-primary/80 hover:bg-primary/10 gap-1.5 text-xs"
+  >
+    <Pencil className="h-3 w-3" />
+    Edit {label}
+  </Button>
+);
 
 const ValuationResult = ({
   make,
@@ -83,6 +93,7 @@ const ValuationResult = ({
   valuationBreakdown,
   comparables,
   resetForm,
+  onEditSection,
   validUntil,
   cityFactorDescription,
   purchasePrice,
@@ -101,7 +112,6 @@ const ValuationResult = ({
   
   const getDemandBadge = (demand: string | undefined) => {
     if (!demand) return null;
-    
     switch (demand) {
       case "High":
         return <Badge className="bg-green-500">High Demand</Badge>;
@@ -116,95 +126,47 @@ const ValuationResult = ({
 
   const handleDownloadPDF = async () => {
     if (!reportRef.current) return;
-    
     try {
-      toast({
-        title: "Preparing PDF...",
-        description: "Please wait while we generate your report."
-      });
-      
+      toast({ title: "Preparing PDF...", description: "Please wait while we generate your report." });
       const scale = 2;
-      const canvas = await html2canvas(reportRef.current, {
-        scale: scale,
-        logging: false,
-        useCORS: true,
-        allowTaint: true
-      });
-      
+      const canvas = await html2canvas(reportRef.current, { scale, logging: false, useCORS: true, allowTaint: true });
       const imgData = canvas.toDataURL('image/jpeg', 1.0);
-      const pdf = new jsPDF({
-        orientation: 'portrait',
-        unit: 'mm',
-        format: 'a4'
-      });
-      
-      // Calculate dimensions
-      const imgWidth = 210; // A4 width in mm
-      const pageHeight = 297; // A4 height in mm
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const imgWidth = 210;
+      const pageHeight = 297;
       const imgHeight = (canvas.height * imgWidth) / canvas.width;
-      
       let heightLeft = imgHeight;
       let position = 0;
       pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
       heightLeft -= pageHeight;
-      
-      // Add new pages if content overflows
       while (heightLeft >= 0) {
         position = heightLeft - imgHeight;
         pdf.addPage();
         pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
         heightLeft -= pageHeight;
       }
-      
       pdf.save(`${make}-${model}-valuation-${format(new Date(), 'yyyy-MM-dd')}.pdf`);
-      
-      toast({
-        title: "PDF Downloaded",
-        description: "Your valuation report has been downloaded successfully."
-      });
+      toast({ title: "PDF Downloaded", description: "Your valuation report has been downloaded successfully." });
     } catch (error) {
       console.error("PDF generation error:", error);
-      toast({
-        variant: "destructive",
-        title: "Download failed",
-        description: "There was an error generating your PDF. Please try again."
-      });
+      toast({ variant: "destructive", title: "Download failed", description: "There was an error generating your PDF. Please try again." });
     }
   };
 
   const handleDownloadImage = async () => {
     if (!reportRef.current) return;
-    
     try {
-      toast({
-        title: "Preparing Image...",
-        description: "Please wait while we generate your report."
-      });
-      
+      toast({ title: "Preparing Image...", description: "Please wait while we generate your report." });
       const scale = 2;
-      const canvas = await html2canvas(reportRef.current, {
-        scale: scale,
-        logging: false,
-        useCORS: true,
-        allowTaint: true
-      });
-      
+      const canvas = await html2canvas(reportRef.current, { scale, logging: false, useCORS: true, allowTaint: true });
       const link = document.createElement('a');
       link.download = `${make}-${model}-valuation-${format(new Date(), 'yyyy-MM-dd')}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
-      
-      toast({
-        title: "Image Downloaded",
-        description: "Your valuation report has been downloaded as an image."
-      });
+      toast({ title: "Image Downloaded", description: "Your valuation report has been downloaded as an image." });
     } catch (error) {
       console.error("Image generation error:", error);
-      toast({
-        variant: "destructive",
-        title: "Download failed",
-        description: "There was an error generating your image. Please try again."
-      });
+      toast({ variant: "destructive", title: "Download failed", description: "There was an error generating your image. Please try again." });
     }
   };
   
@@ -226,9 +188,14 @@ const ValuationResult = ({
               </div>
             )}
           </div>
-          <p className="text-sm text-gray-600">
-            {make} {model}, {year}
-          </p>
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-gray-600">
+              {make} {model}, {year}
+            </p>
+            {onEditSection && (
+              <SectionEditButton onClick={() => onEditSection(1)} label="Car Details" />
+            )}
+          </div>
           {marketDemand && (
             <div className="mt-2">
               {getDemandBadge(marketDemand)}
@@ -257,12 +224,24 @@ const ValuationResult = ({
               )}
             </div>
 
+            {/* Edit Sections Bar */}
+            {onEditSection && (
+              <div className="flex flex-wrap gap-2 justify-center p-3 bg-muted/50 rounded-lg border border-border">
+                <span className="text-xs text-muted-foreground self-center mr-1">Quick Edit:</span>
+                <SectionEditButton onClick={() => onEditSection(1)} label="Car Details" />
+                <SectionEditButton onClick={() => onEditSection(2)} label="Usage & Condition" />
+                <SectionEditButton onClick={() => onEditSection(3)} label="Registration" />
+              </div>
+            )}
             
-            {/* Purchase Price Comparison (if provided) */}
+            {/* Purchase Price Comparison */}
             {purchasePrice && (
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-blue-50 p-4 rounded-lg">
-                  <h3 className="text-lg font-semibold text-carprimary mb-2">Purchase Price</h3>
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-lg font-semibold text-carprimary mb-2">Purchase Price</h3>
+                    {onEditSection && <SectionEditButton onClick={() => onEditSection(2)} label="" />}
+                  </div>
                   <div className="text-2xl font-bold mb-2">{formatCurrency(purchasePrice)}</div>
                   <p className="text-sm text-gray-600">Your original investment</p>
                 </div>
@@ -305,7 +284,10 @@ const ValuationResult = ({
             
             {cityFactorDescription && (
               <div className="bg-blue-50 p-4 rounded-lg text-sm">
-                <p className="font-medium text-blue-700">Location Impact:</p>
+                <div className="flex items-center justify-between">
+                  <p className="font-medium text-blue-700">Location Impact:</p>
+                  {onEditSection && <SectionEditButton onClick={() => onEditSection(3)} label="Location" />}
+                </div>
                 <p className="text-blue-600">{cityFactorDescription}</p>
               </div>
             )}
@@ -389,6 +371,7 @@ const ValuationResult = ({
                     <h3 className="text-sm font-medium">Current Insurance Type</h3>
                     <p>{insuranceType}</p>
                   </div>
+                  {onEditSection && <SectionEditButton onClick={() => onEditSection(3)} label="" />}
                 </div>
               </div>
             )}
