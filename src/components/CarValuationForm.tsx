@@ -389,7 +389,7 @@ const CarValuationForm = () => {
   const updateValuationInDatabase = useCallback(async (result: any) => {
     if (!valuationId) return;
     try {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('car_valuations')
         .update({
           car_make: selectedMake,
@@ -425,10 +425,13 @@ const CarValuationForm = () => {
           market_demand: result.marketDemand,
         })
         .eq('id', valuationId)
-        .eq('session_id', sessionIdRef.current);
+        .eq('session_id', sessionIdRef.current)
+        .select();
 
       if (error) {
         console.error("Error updating valuation:", error);
+      } else if (!data || data.length === 0) {
+        console.warn("updateValuationInDatabase matched 0 rows for ID:", valuationId);
       } else {
         console.log("Valuation updated successfully - ID:", valuationId);
         setAutoSaveMessage("Changes saved automatically");
