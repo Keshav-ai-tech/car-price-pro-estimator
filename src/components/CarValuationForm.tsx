@@ -389,7 +389,7 @@ const CarValuationForm = () => {
   const updateValuationInDatabase = useCallback(async (result: any) => {
     if (!valuationId) return;
     try {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('car_valuations')
         .update({
           car_make: selectedMake,
@@ -425,10 +425,13 @@ const CarValuationForm = () => {
           market_demand: result.marketDemand,
         })
         .eq('id', valuationId)
-        .eq('session_id', sessionIdRef.current);
+        .eq('session_id', sessionIdRef.current)
+        .select();
 
       if (error) {
         console.error("Error updating valuation:", error);
+      } else if (!data || data.length === 0) {
+        console.warn("updateValuationInDatabase matched 0 rows for ID:", valuationId);
       } else {
         console.log("Valuation updated successfully - ID:", valuationId);
         setAutoSaveMessage("Changes saved automatically");
@@ -477,7 +480,7 @@ const CarValuationForm = () => {
     try {
       // If we already have a record from auto-save, update it with valuation results
       if (valuationId) {
-        const { error } = await supabase
+        const { data, error } = await supabase
           .from('car_valuations')
           .update({
             ...formData,
@@ -490,7 +493,8 @@ const CarValuationForm = () => {
             market_demand: result.marketDemand,
           })
           .eq('id', valuationId)
-          .eq('session_id', sessionIdRef.current);
+          .eq('session_id', sessionIdRef.current)
+          .select();
 
         if (error) {
           console.error("Error updating valuation with results:", error);
@@ -500,6 +504,19 @@ const CarValuationForm = () => {
             description: error.message || "Please try again."
           });
           return null;
+        }
+        if (!data || data.length === 0) {
+          console.warn("saveValuation update matched 0 rows, inserting fresh record");
+          const newId = crypto.randomUUID();
+          const { error: insertError } = await supabase
+            .from('car_valuations')
+            .insert({ id: newId, ...formData, estimated_value: result.estimatedValue, value_range_min: result.valueRange?.min, value_range_max: result.valueRange?.max, depreciation: result.depreciation, depreciation_percentage: result.depreciationPercentage, confidence_score: result.confidenceScore, market_demand: result.marketDemand });
+          if (insertError) {
+            console.error("Fallback insert error:", insertError);
+            return null;
+          }
+          setValuationId(newId);
+          return newId;
         }
         console.log("Valuation finalized (update) - ID:", valuationId);
         return valuationId;
