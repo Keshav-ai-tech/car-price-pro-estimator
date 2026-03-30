@@ -171,14 +171,27 @@ const CarValuationForm = () => {
       try {
         if (valuationId) {
           // Update existing record
-          const { error } = await supabase
+          const { data, error } = await supabase
             .from('car_valuations')
             .update(formData)
             .eq('id', valuationId)
-            .eq('session_id', sessionIdRef.current);
+            .eq('session_id', sessionIdRef.current)
+            .select();
 
           if (error) {
             console.error("Auto-save update error:", error);
+          } else if (!data || data.length === 0) {
+            console.warn("Auto-save update matched 0 rows, re-inserting...");
+            // Record may have been lost; re-insert
+            const { error: reInsertError } = await supabase
+              .from('car_valuations')
+              .insert({ id: valuationId, ...formData });
+            if (reInsertError) {
+              console.error("Auto-save re-insert error:", reInsertError);
+            } else {
+              console.log("Auto-save re-inserted - ID:", valuationId);
+              setAutoSaveMessage("Changes saved automatically");
+            }
           } else {
             console.log("Auto-saved (update) - ID:", valuationId);
             setAutoSaveMessage("Changes saved automatically");
