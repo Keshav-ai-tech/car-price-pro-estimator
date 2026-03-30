@@ -426,45 +426,77 @@ const CarValuationForm = () => {
   }, [valuationId, selectedMake, selectedModel, selectedTrim, selectedVariant, year, fuelType, transmission, bodyType, kilometers, ownerNumber, condition, usageType, purchasePrice, accidentHistory, serviceRecords, mechanicalIssues, paintWork, dents, additionalNotes, registrationState, registrationCity, registrationNumber, challanPending, insuranceType]);
   
   const saveValuationToDatabase = async (result: any) => {
-    const newValuationId = crypto.randomUUID();
+    const formData = {
+      car_make: selectedMake,
+      car_model: selectedModel,
+      car_trim: selectedTrim || null,
+      car_variant: selectedVariant || null,
+      manufacture_year: year || currentYear,
+      fuel_type: fuelType,
+      transmission: transmission,
+      body_type: bodyType,
+      kilometers_driven: Number(kilometers),
+      owner_number: ownerNumber,
+      vehicle_condition: condition,
+      usage_type: usageType || null,
+      purchase_price: purchasePrice ? Number(purchasePrice) : null,
+      accident_history: accidentHistory,
+      service_records: serviceRecords,
+      mechanical_issues: mechanicalIssues,
+      paint_work: paintWork,
+      dents: dents,
+      additional_notes: additionalNotes || null,
+      registration_state: registrationState,
+      registration_city: registrationCity,
+      registration_number: registrationNumber,
+      challan_pending: challanPending,
+      insurance_type: insuranceType || null,
+      estimated_value: result.estimatedValue,
+      value_range_min: result.valueRange?.min,
+      value_range_max: result.valueRange?.max,
+      depreciation: result.depreciation,
+      depreciation_percentage: result.depreciationPercentage,
+      confidence_score: result.confidenceScore,
+      market_demand: result.marketDemand,
+      session_id: sessionIdRef.current
+    };
+
     try {
+      // If we already have a record from auto-save, update it with valuation results
+      if (valuationId) {
+        const { error } = await supabase
+          .from('car_valuations')
+          .update({
+            ...formData,
+            estimated_value: result.estimatedValue,
+            value_range_min: result.valueRange?.min,
+            value_range_max: result.valueRange?.max,
+            depreciation: result.depreciation,
+            depreciation_percentage: result.depreciationPercentage,
+            confidence_score: result.confidenceScore,
+            market_demand: result.marketDemand,
+          })
+          .eq('id', valuationId)
+          .eq('session_id', sessionIdRef.current);
+
+        if (error) {
+          console.error("Error updating valuation with results:", error);
+          toast({
+            variant: "destructive",
+            title: "Failed to save valuation",
+            description: error.message || "Please try again."
+          });
+          return null;
+        }
+        console.log("Valuation finalized (update) - ID:", valuationId);
+        return valuationId;
+      }
+
+      // Otherwise create new record
+      const newValuationId = crypto.randomUUID();
       const { error } = await supabase
         .from('car_valuations')
-        .insert({
-          id: newValuationId,
-          car_make: selectedMake,
-          car_model: selectedModel,
-          car_trim: selectedTrim || null,
-          car_variant: selectedVariant || null,
-          manufacture_year: year || currentYear,
-          fuel_type: fuelType,
-          transmission: transmission,
-          body_type: bodyType,
-          kilometers_driven: Number(kilometers),
-          owner_number: ownerNumber,
-          vehicle_condition: condition,
-          usage_type: usageType || null,
-          purchase_price: purchasePrice ? Number(purchasePrice) : null,
-          accident_history: accidentHistory,
-          service_records: serviceRecords,
-          mechanical_issues: mechanicalIssues,
-          paint_work: paintWork,
-          dents: dents,
-          additional_notes: additionalNotes || null,
-          registration_state: registrationState,
-          registration_city: registrationCity,
-          registration_number: registrationNumber,
-          challan_pending: challanPending,
-          insurance_type: insuranceType || null,
-          estimated_value: result.estimatedValue,
-          value_range_min: result.valueRange?.min,
-          value_range_max: result.valueRange?.max,
-          depreciation: result.depreciation,
-          depreciation_percentage: result.depreciationPercentage,
-          confidence_score: result.confidenceScore,
-          market_demand: result.marketDemand,
-          session_id: sessionIdRef.current
-        });
+        .insert({ id: newValuationId, ...formData });
 
       if (error) {
         console.error("Error saving valuation:", error);
