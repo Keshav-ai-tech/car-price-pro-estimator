@@ -117,6 +117,7 @@ const CarValuationForm = () => {
   const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const sessionIdRef = useRef<string>(crypto.randomUUID());
+  const autoSavePendingRef = useRef<boolean>(false);
   
   // Auto-save message fade out
   useEffect(() => {
@@ -125,6 +126,89 @@ const CarValuationForm = () => {
       return () => clearTimeout(timer);
     }
   }, [autoSaveMessage]);
+
+  // Build the current form data snapshot for auto-save
+  const buildFormData = useCallback(() => ({
+    car_make: selectedMake,
+    car_model: selectedModel,
+    car_trim: selectedTrim || null,
+    car_variant: selectedVariant || null,
+    manufacture_year: year || currentYear,
+    fuel_type: fuelType || 'petrol',
+    transmission: transmission || 'manual',
+    body_type: bodyType || 'sedan',
+    kilometers_driven: Number(kilometers) || 0,
+    owner_number: ownerNumber,
+    vehicle_condition: condition,
+    usage_type: usageType || null,
+    purchase_price: purchasePrice ? Number(purchasePrice) : null,
+    accident_history: accidentHistory,
+    service_records: serviceRecords,
+    mechanical_issues: mechanicalIssues,
+    paint_work: paintWork,
+    dents: dents,
+    additional_notes: additionalNotes || null,
+    registration_state: registrationState || 'NA',
+    registration_city: registrationCity || 'NA',
+    registration_number: registrationNumber || 'NA',
+    challan_pending: challanPending,
+    insurance_type: insuranceType || null,
+    session_id: sessionIdRef.current,
+  }), [selectedMake, selectedModel, selectedTrim, selectedVariant, year, fuelType, transmission, bodyType, kilometers, ownerNumber, condition, usageType, purchasePrice, accidentHistory, serviceRecords, mechanicalIssues, paintWork, dents, additionalNotes, registrationState, registrationCity, registrationNumber, challanPending, insuranceType]);
+
+  // Auto-save: debounced effect that persists every field change to Supabase
+  useEffect(() => {
+    // Only auto-save if user has started filling the form (at least a make selected)
+    if (!selectedMake) return;
+
+    if (autoSaveTimerRef.current) {
+      clearTimeout(autoSaveTimerRef.current);
+    }
+
+    autoSaveTimerRef.current = setTimeout(async () => {
+      const formData = buildFormData();
+
+      try {
+        if (valuationId) {
+          // Update existing record
+          const { error } = await supabase
+            .from('car_valuations')
+            .update(formData)
+            .eq('id', valuationId)
+            .eq('session_id', sessionIdRef.current);
+
+          if (error) {
+            console.error("Auto-save update error:", error);
+          } else {
+            console.log("Auto-saved (update) - ID:", valuationId);
+            setAutoSaveMessage("Changes saved automatically");
+          }
+        } else {
+          // Create new record on first meaningful interaction
+          const newId = crypto.randomUUID();
+          const { error } = await supabase
+            .from('car_valuations')
+            .insert({ id: newId, ...formData });
+
+          if (error) {
+            console.error("Auto-save insert error:", error);
+          } else {
+            setValuationId(newId);
+            console.log("Auto-saved (insert) - ID:", newId);
+            setAutoSaveMessage("Draft saved automatically");
+          }
+        }
+      } catch (err) {
+        console.error("Auto-save error:", err);
+      }
+    }, 1500); // 1.5s debounce
+
+    return () => {
+      if (autoSaveTimerRef.current) {
+        clearTimeout(autoSaveTimerRef.current);
+      }
+    };
+  }, [selectedMake, selectedModel, selectedTrim, selectedVariant, year, fuelType, transmission, bodyType, kilometers, ownerNumber, condition, usageType, purchasePrice, accidentHistory, serviceRecords, mechanicalIssues, paintWork, dents, additionalNotes, registrationState, registrationCity, registrationNumber, challanPending, insuranceType, valuationId, buildFormData]);
 
   useEffect(() => {
     if (valuationResult && !isEditing) {
