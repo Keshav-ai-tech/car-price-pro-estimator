@@ -327,7 +327,8 @@ const CarValuationForm = () => {
           confidence_score: result.confidenceScore,
           market_demand: result.marketDemand,
         })
-        .eq('id', valuationId);
+        .eq('id', valuationId)
+        .eq('session_id', sessionIdRef.current);
 
       if (error) {
         console.error("Error updating valuation:", error);
