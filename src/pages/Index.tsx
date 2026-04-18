@@ -27,10 +27,10 @@ const Index = () => {
         <img
           src={heroCar}
           alt="Premium silver sedan with dynamic blue and red light trails"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover animate-ken-burns"
           loading="eager"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background/80"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/80"></div>
         <div className="car-container relative z-10">
           <div className="text-center text-white animate-fade-in px-4 sm:px-0">
             <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 leading-tight">
