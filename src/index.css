@@ -223,3 +223,13 @@ h1, h2, h3, h4, h5, h6 {
   animation: ken-burns 20s ease-in-out infinite alternate;
   will-change: transform;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-slide-up,
+  .animate-glow {
+    animation: none !important;
+  }
+}
