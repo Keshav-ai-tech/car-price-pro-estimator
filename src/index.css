@@ -213,3 +213,13 @@ h1, h2, h3, h4, h5, h6 {
 .accent-gradient {
   background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--success)) 100%);
 }
+
+@keyframes ken-burns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.15) translate(-1.5%, -1%); }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
