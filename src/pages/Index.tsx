@@ -30,16 +30,9 @@ const Index = () => {
           className="absolute inset-0 w-full h-full object-cover animate-ken-burns"
           loading="eager"
         />
-        {/* Dark gradient for text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/85"></div>
-        {/* Cinematic vignette */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.65) 100%)",
-          }}
-        ></div>
+        {/* Subtle gradient only at top/bottom for text legibility */}
+        <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black/40 to-transparent pointer-events-none"></div>
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
         <div className="car-container relative z-10">
           <div className="text-center text-white animate-fade-in px-4 sm:px-0">
             <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 leading-tight drop-shadow-2xl">
