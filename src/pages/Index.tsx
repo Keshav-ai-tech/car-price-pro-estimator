@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { CheckCircle, TrendingUp, Shield, Zap, Car, Users, Award, Clock, IndianRupee } from "lucide-react";
+import heroCar from "@/assets/hero-car.jpg";
 
 const Index = () => {
   useScrollToTop();
