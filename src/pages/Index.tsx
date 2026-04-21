@@ -182,16 +182,15 @@ const HowItWorks = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {cards.map(({ n, Icon, title, body }, i) => {
-            const r = useReveal<HTMLDivElement>();
-            return (
-              <div
-                key={n}
-                ref={r.ref}
-                className={`${r.className} group relative overflow-hidden surface-2 border border-white/[0.07] rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30`}
-                style={{ transitionDelay: `${i * 100}ms` }}
-              >
+        <CardsGrid cards={cards} />
+        {/* end cards */}
+        <div className="hidden">
+          {cards.map(({ n, Icon, title, body }, i) => (
+            <div
+              key={n}
+              className="group relative overflow-hidden surface-2 border border-white/[0.07] rounded-2xl p-8"
+              style={{ transitionDelay: `${i * 100}ms` }}
+            >
                 {/* Shimmer top edge on hover */}
                 <span className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 {/* Ghost number */}
