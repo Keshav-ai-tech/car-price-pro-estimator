@@ -1,269 +1,389 @@
-import React from "react";
+import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CarValuationForm from "@/components/CarValuationForm";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
-import { CheckCircle, TrendingUp, Shield, Zap, Car, Users, Award, Clock, IndianRupee } from "lucide-react";
-import heroCar from "@/assets/hero-car.jpg";
+import { useReveal, useCountUp } from "@/hooks/useReveal";
+import { CheckCircle2, BarChart3, Zap, Search, Shield, TrendingUp, Star, ChevronDown, ArrowRight } from "lucide-react";
+import heroSwift from "@/assets/hero-swift.jpg";
 
-const Index = () => {
-  useScrollToTop();
+const scrollToValuation = () => {
+  const el = document.getElementById("valuation-form");
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+};
 
-  const scrollToValuation = () => {
-    const element = document.getElementById('valuation-form');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+/* ───────── Hero ───────── */
+const Hero = () => {
+  const left = useReveal<HTMLDivElement>();
+  const right = useReveal<HTMLDivElement>();
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      
-      {/* Hero Section - Full Screen Banner */}
-      <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center pt-16 scroll-mt-16 overflow-hidden">
-        <img
-          src={heroCar}
-          alt="Premium silver sedan with dynamic blue and red light trails"
-          className="absolute inset-0 w-full h-full object-cover animate-ken-burns"
-          loading="eager"
-        />
-        {/* Subtle gradient only at top/bottom for text legibility */}
-        <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black/40 to-transparent pointer-events-none"></div>
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
-        <div className="car-container relative z-10">
-          <div className="text-center text-white animate-fade-in px-4 sm:px-0">
-            <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 leading-tight drop-shadow-2xl">
+    <section className="relative pt-28 md:pt-32 pb-16 md:pb-24 overflow-hidden">
+      {/* Dot grid backdrop */}
+      <div className="absolute inset-0 dot-grid pointer-events-none" />
+      {/* Orange radial glow */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 50% 50% at 70% 50%, rgba(255,87,34,0.12), transparent 60%)",
+        }}
+      />
+
+      <div className="car-container relative">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+          {/* Left */}
+          <div ref={left.ref} className={left.className}>
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium border border-primary/30 bg-primary/5 text-foreground/90">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-orange" />
+              India's #1 Car Valuation Platform
+            </span>
+
+            <h1 className="font-heading text-5xl sm:text-6xl lg:text-7xl font-extrabold mt-6 leading-[1.02] tracking-[-0.04em]">
               Know Your Car's
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-accent via-success to-accent">
-                True Value
-              </span>
-              <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white/95">in Seconds</span>
+              <br />
+              <span className="gradient-orange-text">True Value</span>
+              <br />
+              in Seconds
             </h1>
-            <p className="text-lg sm:text-xl md:text-2xl mb-8 sm:mb-12 text-white/90 max-w-4xl mx-auto font-body drop-shadow-lg">
-              India's most trusted car valuation platform. Get instant, accurate estimates 
-              backed by real market data and AI-powered analysis.
+
+            <p className="text-lg text-muted-foreground mt-6 max-w-xl font-light leading-relaxed">
+              Instant, AI-powered valuations backed by real market data from across India.
+              Get a professional report in under 60 seconds — completely free.
             </p>
-            
-            {/* CTA Button */}
-            <Button 
-              onClick={scrollToValuation}
-              size="lg" 
-              className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 sm:px-12 py-4 sm:py-6 text-base sm:text-lg rounded-full shadow-2xl hover-lift animate-glow mb-12 sm:mb-16"
+
+            <div className="flex flex-wrap gap-3 mt-8">
+              <button
+                onClick={scrollToValuation}
+                className="btn-gradient rounded-full px-7 py-3.5 font-semibold inline-flex items-center gap-2"
+              >
+                Get Free Valuation <ArrowRight className="w-4 h-4" />
+              </button>
+              <a
+                href="#how-it-works"
+                className="btn-ghost-line rounded-full px-7 py-3.5 font-semibold inline-flex items-center"
+              >
+                How It Works
+              </a>
+            </div>
+
+            {/* Stat pills */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-10">
+              {[
+                { Icon: CheckCircle2, value: "50,000+", label: "Cars Valued" },
+                { Icon: BarChart3, value: "95% Accuracy", label: "Real-time data" },
+                { Icon: Zap, value: "Instant PDF", label: "Pro reports" },
+              ].map(({ Icon, value, label }) => (
+                <div
+                  key={label}
+                  className="flex items-center gap-3 surface-2 border border-white/[0.07] rounded-2xl px-4 py-3"
+                >
+                  <span className="w-9 h-9 grid place-items-center rounded-lg bg-primary/10 text-primary flex-shrink-0">
+                    <Icon className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <div className="text-sm font-semibold text-foreground leading-tight">{value}</div>
+                    <div className="text-xs text-muted-foreground">{label}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: floating glass card */}
+          <div ref={right.ref} className={`${right.className} relative`} style={{ transitionDelay: "120ms" }}>
+            <div className="relative max-w-md mx-auto lg:ml-auto">
+              {/* Top-right floating badge */}
+              <div className="absolute -top-4 -right-2 z-20 surface-2 border border-white/[0.12] rounded-full px-3 py-1.5 text-xs font-semibold text-[#4ade80] shadow-xl animate-float">
+                ↑ +4.2% this month
+              </div>
+
+              {/* Bottom-left floating badge */}
+              <div
+                className="absolute -bottom-4 -left-2 z-20 surface-2 border border-white/[0.12] rounded-full px-3 py-1.5 text-xs font-medium text-foreground shadow-xl flex items-center gap-1.5 animate-float"
+                style={{ animationDelay: "1.2s" }}
+              >
+                <span className="text-primary">★★★★★</span>
+                <span className="text-muted-foreground">4.8 · 12k+ reviews</span>
+              </div>
+
+              <div className="glass-card rounded-3xl p-6 shadow-2xl">
+                <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-black/40 mb-4 ring-1 ring-white/[0.06]">
+                  <img
+                    src={heroSwift}
+                    alt="Maruti Swift VXi car valuation preview"
+                    className="w-full h-full object-cover animate-ken-burns"
+                    width={1024}
+                    height={768}
+                    loading="eager"
+                  />
+                </div>
+
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="text-xs uppercase tracking-widest text-muted-foreground">Latest Valuation</div>
+                    <div className="font-heading text-xl font-extrabold mt-1">Maruti Swift VXi</div>
+                    <div className="text-xs text-muted-foreground mt-1">2021 · Petrol · 28,500 km · Manual</div>
+                  </div>
+                  <span className="gradient-orange text-white font-extrabold text-sm rounded-full px-4 py-2 shadow-[0_8px_24px_-8px_rgba(255,87,34,0.6)]">
+                    ₹6.2L
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ───────── Form section ───────── */
+const FormSection = () => {
+  const r = useReveal<HTMLDivElement>();
+  return (
+    <section id="valuation-form" className="surface-1 py-16 sm:py-24 border-y border-white/[0.07]">
+      <div className="car-container">
+        <div ref={r.ref} className={`${r.className} text-center max-w-2xl mx-auto mb-10`}>
+          <span className="text-xs uppercase tracking-[0.25em] gradient-orange-text font-semibold">
+            Free valuation tool
+          </span>
+          <h2 className="font-heading text-4xl sm:text-5xl font-extrabold mt-3">Get Your Car Valuation</h2>
+          <p className="text-muted-foreground mt-3 font-light">
+            Answer a few questions and receive an accurate market estimate instantly.
+          </p>
+        </div>
+        <div className="max-w-5xl mx-auto">
+          <CarValuationForm />
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ───────── How It Works ───────── */
+const HowItWorks = () => {
+  const head = useReveal<HTMLDivElement>();
+  const cards = [
+    { n: "01", Icon: Search, title: "Vehicle Details Analysis", body: "Tell us about your car — make, model, year, variant — and our system instantly establishes a precise baseline." },
+    { n: "02", Icon: Shield, title: "Condition & History Assessment", body: "Accident history, ownership records, and current condition feed into accurate value adjustments." },
+    { n: "03", Icon: TrendingUp, title: "Market Trend Analysis", body: "Real-time intelligence from dealers and auctions ensures pricing reflects today's demand." },
+  ];
+  return (
+    <section id="how-it-works" className="py-20 sm:py-28">
+      <div className="car-container">
+        <div ref={head.ref} className={`${head.className} text-center max-w-2xl mx-auto mb-14`}>
+          <span className="text-xs uppercase tracking-[0.25em] gradient-orange-text font-semibold">
+            The process
+          </span>
+          <h2 className="font-heading text-4xl sm:text-5xl font-extrabold mt-3">How It Works</h2>
+          <p className="text-muted-foreground mt-3 font-light">
+            Three precise steps. One accurate valuation.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {cards.map(({ n, Icon, title, body }, i) => {
+            const r = useReveal<HTMLDivElement>();
+            return (
+              <div
+                key={n}
+                ref={r.ref}
+                className={`${r.className} group relative overflow-hidden surface-2 border border-white/[0.07] rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30`}
+                style={{ transitionDelay: `${i * 100}ms` }}
+              >
+                {/* Shimmer top edge on hover */}
+                <span className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                {/* Ghost number */}
+                <span className="absolute top-4 right-5 font-heading text-7xl font-extrabold text-white/[0.04] select-none">
+                  {n}
+                </span>
+                <span className="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-primary/10 text-primary mb-5">
+                  <Icon className="w-6 h-6" />
+                </span>
+                <h3 className="font-heading text-xl font-extrabold mb-2">{title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed font-light">{body}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ───────── Stats Bar ───────── */
+const StatItem = ({ value, suffix = "", label }: { value: number; suffix?: string; label: string }) => {
+  const { ref, value: v } = useCountUp(value);
+  return (
+    <div className="text-center">
+      <div className="font-heading text-4xl sm:text-5xl font-extrabold gradient-orange-text">
+        <span ref={ref}>{v.toLocaleString("en-IN")}</span>
+        {suffix}
+      </div>
+      <div className="text-sm text-muted-foreground mt-2 font-light">{label}</div>
+    </div>
+  );
+};
+
+const StatsBar = () => (
+  <section className="surface-1 border-y border-white/[0.07] py-14">
+    <div className="car-container">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <StatItem value={50} suffix="K+" label="Cars Valued" />
+        <StatItem value={95} suffix="%" label="Accuracy Rate" />
+        <div className="text-center">
+          <div className="font-heading text-4xl sm:text-5xl font-extrabold gradient-orange-text">24/7</div>
+          <div className="text-sm text-muted-foreground mt-2 font-light">Service</div>
+        </div>
+        <StatItem value={500} suffix="+" label="Dealer Partners" />
+      </div>
+    </div>
+  </section>
+);
+
+/* ───────── Brands Bar ───────── */
+const BrandsBar = () => {
+  const r = useReveal<HTMLDivElement>();
+  const brands = ["Maruti Suzuki", "Hyundai", "Tata Motors", "Honda", "Toyota", "Kia", "MG Motors", "Mahindra", "Skoda"];
+  return (
+    <section className="py-16">
+      <div ref={r.ref} className={`${r.className} car-container text-center`}>
+        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-6">
+          Trusted for valuations across all popular brands
+        </p>
+        <div className="flex flex-wrap justify-center gap-2.5">
+          {brands.map((b) => (
+            <span
+              key={b}
+              className="px-4 py-2 rounded-full text-sm font-medium surface-2 border border-white/[0.07] text-muted-foreground hover:text-foreground hover:border-primary/30 hover:bg-primary/5 transition-all cursor-default"
             >
-              Get Instant Valuation
-              <Zap className="ml-2 h-5 w-5 sm:h-6 sm:w-6" />
-            </Button>
-            
-            {/* Trust Badges */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 max-w-4xl mx-auto">
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 animate-scale-in">
-                <CheckCircle className="h-6 w-6 sm:h-8 sm:w-8 text-success" />
-                <div className="text-center sm:text-left">
-                  <div className="font-semibold text-base sm:text-lg">Trusted by 50,000+</div>
-                  <div className="text-xs sm:text-sm opacity-80">Car owners & dealers</div>
-                </div>
-              </div>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 animate-scale-in" style={{ animationDelay: "0.2s" }}>
-                <TrendingUp className="h-6 w-6 sm:h-8 sm:w-8 text-success" />
-                <div className="text-center sm:text-left">
-                  <div className="font-semibold text-base sm:text-lg">95% Accuracy</div>
-                  <div className="text-xs sm:text-sm opacity-80">Real-time market data</div>
-                </div>
-              </div>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 animate-scale-in" style={{ animationDelay: "0.4s" }}>
-                <Shield className="h-6 w-6 sm:h-8 sm:w-8 text-success" />
-                <div className="text-center sm:text-left">
-                  <div className="font-semibold text-base sm:text-lg">Instant Reports</div>
-                  <div className="text-xs sm:text-sm opacity-80">Professional PDF reports</div>
-                </div>
-              </div>
-            </div>
-          </div>
+              {b}
+            </span>
+          ))}
+          <span className="px-4 py-2 rounded-full text-sm font-medium surface-2 border border-white/[0.07] text-muted-foreground">
+            + More
+          </span>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+};
 
-      {/* Car Valuation Form Section */}
-      <section className="py-8 sm:py-12 lg:py-16 bg-muted/30 scroll-mt-16" id="valuation-form">
-        <div className="car-container">
-          <div className="text-center mb-12 sm:mb-16 animate-slide-up px-4 sm:px-0">
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 sm:mb-6">
-              Get Your Car Valuation
-            </h2>
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto font-body">
-              Simply fill in your car details below and get an instant, accurate valuation report 
-              with market comparisons and professional insights.
-            </p>
-          </div>
-          <div className="animate-fade-in px-4 sm:px-0" style={{ animationDelay: "0.3s" }}>
-            <CarValuationForm />
-          </div>
+/* ───────── FAQ ───────── */
+const faqs = [
+  { q: "How accurate are your car valuations?", a: "Our valuations achieve 95% accuracy through advanced algorithms that analyze thousands of data points including recent sales, market trends, regional pricing, and vehicle condition — typically within 3–7% of actual market value." },
+  { q: "What information do I need to provide?", a: "Just the basics — make, model, year, variant, fuel type, transmission, kilometers driven, and current condition. The smart form guides you through each step." },
+  { q: "Is the valuation service free?", a: "Yes, completely free. Get instant estimates and download a detailed PDF report with market comparisons at no cost." },
+  { q: "How often are valuations updated?", a: "Our models update in real-time with fresh data from dealers, auctions, and classified platforms — so pricing always reflects today's market." },
+];
+
+const FAQItem = ({ q, a, defaultOpen = false }: { q: string; a: string; defaultOpen?: boolean }) => {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div
+      className={`surface-2 rounded-2xl border transition-colors ${
+        open ? "border-primary/40" : "border-white/[0.07]"
+      }`}
+    >
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
+      >
+        <span className="font-heading text-base sm:text-lg font-bold">{q}</span>
+        <ChevronDown
+          className={`w-5 h-5 text-primary flex-shrink-0 transition-transform duration-300 ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+      <div
+        className="overflow-hidden transition-[max-height] duration-300"
+        style={{ maxHeight: open ? 240 : 0 }}
+      >
+        <div className="px-6 pb-5 text-sm text-muted-foreground font-light leading-relaxed">{a}</div>
+      </div>
+    </div>
+  );
+};
+
+const FAQSection = () => {
+  const left = useReveal<HTMLDivElement>();
+  return (
+    <section className="py-20 sm:py-28">
+      <div className="car-container grid lg:grid-cols-2 gap-12">
+        <div ref={left.ref} className={`${left.className} lg:sticky lg:top-28 self-start`}>
+          <span className="text-xs uppercase tracking-[0.25em] gradient-orange-text font-semibold">FAQ</span>
+          <h2 className="font-heading text-4xl sm:text-5xl font-extrabold mt-3">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-muted-foreground mt-4 font-light">
+            Everything you need to know about getting a precise, professional car valuation in seconds.
+          </p>
+          <button
+            onClick={scrollToValuation}
+            className="btn-gradient rounded-full px-6 py-3 font-semibold mt-6 inline-flex items-center gap-2"
+          >
+            Get Started <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
-      </section>
-
-      {/* How Our Valuation Works */}
-      <section className="py-8 sm:py-12 lg:py-16 scroll-mt-16">
-        <div className="car-container">
-          <div className="text-center mb-12 sm:mb-16 animate-slide-up px-4 sm:px-0">
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 sm:mb-6">
-              How Our Valuation Works
-            </h2>
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto font-body">
-              Our advanced AI algorithm combines multiple data sources to deliver the most accurate 
-              and reliable car valuations in the market.
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 px-4 sm:px-0">
-            <Card className="group hover-lift border-0 shadow-xl bg-card animate-fade-in">
-              <CardContent className="p-6 sm:p-8 text-center">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <Car className="w-8 h-8 sm:w-10 sm:h-10 text-primary" />
-                </div>
-                <h3 className="font-heading text-xl sm:text-2xl font-semibold text-foreground mb-3 sm:mb-4">Vehicle Details Analysis</h3>
-                <p className="text-muted-foreground font-body leading-relaxed text-sm sm:text-base">
-                  Advanced analysis of your car's specifications, mileage, condition, and service history 
-                  to establish accurate baseline pricing.
-                </p>
-              </CardContent>
-            </Card>
-            
-            <Card className="group hover-lift border-0 shadow-xl bg-card animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              <CardContent className="p-8 text-center">
-                <div className="w-20 h-20 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <Shield className="w-10 h-10 text-success" />
-                </div>
-                <h3 className="font-heading text-2xl font-semibold text-foreground mb-4">Condition & History Assessment</h3>
-                <p className="text-muted-foreground font-body leading-relaxed">
-                  Comprehensive evaluation including accident history, ownership records, and current 
-                  condition to provide precise value adjustments.
-                </p>
-              </CardContent>
-            </Card>
-            
-            <Card className="group hover-lift border-0 shadow-xl bg-card animate-fade-in" style={{ animationDelay: "0.4s" }}>
-              <CardContent className="p-8 text-center">
-                <div className="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <TrendingUp className="w-10 h-10 text-accent" />
-                </div>
-                <h3 className="font-heading text-2xl font-semibold text-foreground mb-4">Market Trend Analysis</h3>
-                <p className="text-muted-foreground font-body leading-relaxed">
-                  Real-time market intelligence and regional pricing data ensure your valuation 
-                  reflects current market dynamics and demand patterns.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
+        <div className="space-y-3">
+          {faqs.map((f, i) => (
+            <FAQItem key={f.q} q={f.q} a={f.a} defaultOpen={i === 0} />
+          ))}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+};
 
-      {/* Stats Section */}
-      <section className="py-8 sm:py-12 lg:py-16 bg-muted/30 scroll-mt-16">
-        <div className="car-container">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 text-center px-4 sm:px-0">
-            <div className="animate-fade-in">
-              <div className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-primary mb-2">50,000+</div>
-              <div className="text-muted-foreground font-body text-sm sm:text-base">Cars Valued</div>
-            </div>
-            <div className="animate-fade-in" style={{ animationDelay: "0.1s" }}>
-              <div className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-2">95%</div>
-              <div className="text-muted-foreground font-body text-sm sm:text-base">Accuracy Rate</div>
-            </div>
-            <div className="animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              <div className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-success mb-2">24/7</div>
-              <div className="text-muted-foreground font-body text-sm sm:text-base">Service Available</div>
-            </div>
-            <div className="animate-fade-in" style={{ animationDelay: "0.3s" }}>
-              <div className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-secondary mb-2">500+</div>
-              <div className="text-muted-foreground font-body text-sm sm:text-base">Dealer Partners</div>
-            </div>
-          </div>
+/* ───────── CTA ───────── */
+const CTASection = () => {
+  const r = useReveal<HTMLDivElement>();
+  return (
+    <section className="relative py-24 sm:py-32 overflow-hidden surface-1 border-t border-white/[0.07]">
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 60% 60% at 50% 100%, rgba(255,87,34,0.18), transparent 70%)",
+        }}
+      />
+      <div ref={r.ref} className={`${r.className} car-container relative text-center max-w-3xl mx-auto`}>
+        <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05]">
+          Ready to Know Your Car's
+          <br />
+          <span className="gradient-orange-text">True Worth?</span>
+        </h2>
+        <p className="text-muted-foreground mt-5 font-light max-w-xl mx-auto">
+          Join 50,000+ car owners who trust CarPricePro for accurate, instant valuations.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3 mt-8">
+          <button onClick={scrollToValuation} className="btn-gradient rounded-full px-7 py-3.5 font-semibold inline-flex items-center gap-2">
+            Start Free Valuation <ArrowRight className="w-4 h-4" />
+          </button>
+          <a href="#how-it-works" className="btn-ghost-line rounded-full px-7 py-3.5 font-semibold">
+            Learn More
+          </a>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+};
 
-      {/* FAQ Section */}
-      <section className="py-8 sm:py-12 lg:py-16 scroll-mt-16">
-        <div className="car-container">
-          <div className="text-center mb-12 sm:mb-16 animate-slide-up px-4 sm:px-0">
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 sm:mb-6">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto font-body">
-              Get answers to common questions about our premium car valuation service
-            </p>
-          </div>
-          
-          <div className="max-w-4xl mx-auto space-y-8">
-            <Card className="hover-lift border-0 shadow-lg animate-fade-in">
-              <CardContent className="p-8">
-                <h3 className="font-heading text-2xl font-semibold text-foreground mb-4">How accurate are your car valuations?</h3>
-                <p className="text-muted-foreground font-body leading-relaxed text-lg">
-                  Our valuations achieve 95% accuracy through advanced AI algorithms that analyze thousands of 
-                  data points including recent sales, market trends, regional pricing, and vehicle condition. 
-                  Typically within 3-7% of actual market value.
-                </p>
-              </CardContent>
-            </Card>
-            
-            <Card className="hover-lift border-0 shadow-lg animate-fade-in" style={{ animationDelay: "0.1s" }}>
-              <CardContent className="p-8">
-                <h3 className="font-heading text-2xl font-semibold text-foreground mb-4">What information do I need to provide?</h3>
-                <p className="text-muted-foreground font-body leading-relaxed text-lg">
-                  Simply provide your car's make, model, year, variant, fuel type, transmission type, 
-                  kilometers driven, and current condition. Our smart form guides you through each step.
-                </p>
-              </CardContent>
-            </Card>
-            
-            <Card className="hover-lift border-0 shadow-lg animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              <CardContent className="p-8">
-                <h3 className="font-heading text-2xl font-semibold text-foreground mb-4">Is the valuation service free?</h3>
-                <p className="text-muted-foreground font-body leading-relaxed text-lg">
-                  Yes! Our professional car valuation service is completely free. Get instant estimates 
-                  and download detailed PDF reports with market comparisons at no cost.
-                </p>
-              </CardContent>
-            </Card>
-            
-            <Card className="hover-lift border-0 shadow-lg animate-fade-in" style={{ animationDelay: "0.3s" }}>
-              <CardContent className="p-8">
-                <h3 className="font-heading text-2xl font-semibold text-foreground mb-4">How often are valuations updated?</h3>
-                <p className="text-muted-foreground font-body leading-relaxed text-lg">
-                  Our valuation models update in real-time with fresh market data from dealers, 
-                  auctions, and classified platforms to ensure you always get current pricing.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <section className="py-8 sm:py-12 lg:py-16 premium-gradient text-white relative overflow-hidden scroll-mt-16">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="car-container text-center relative z-10">
-          <div className="animate-fade-in px-4 sm:px-0">
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6">
-              Ready to Get Started?
-            </h2>
-            <p className="text-lg sm:text-xl md:text-2xl mb-8 sm:mb-12 opacity-90 max-w-3xl mx-auto font-body">
-              Join 50,000+ satisfied customers who trust our platform for accurate, 
-              professional car valuations. Get started in seconds.
-            </p>
-            <Button 
-              onClick={scrollToValuation}
-              size="lg" 
-              className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 sm:px-12 py-4 sm:py-6 text-lg sm:text-xl rounded-full shadow-2xl hover-lift animate-glow"
-            >
-              Get Your Valuation Now
-              <Car className="ml-2 sm:ml-3 h-5 w-5 sm:h-6 sm:w-6" />
-            </Button>
-          </div>
-        </div>
-      </section>
-
+/* ───────── Page ───────── */
+const Index = () => {
+  useScrollToTop();
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Navbar />
+      <Hero />
+      <FormSection />
+      <HowItWorks />
+      <StatsBar />
+      <BrandsBar />
+      <FAQSection />
+      <CTASection />
       <Footer />
     </div>
   );
