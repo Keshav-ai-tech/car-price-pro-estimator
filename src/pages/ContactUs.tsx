@@ -117,139 +117,99 @@ const ContactUs = () => {
   };
   
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Navbar />
-      <main className="flex-grow bg-gray-50 pt-16"> {/* Add top padding for fixed header */}
-        <div className="car-container py-12">
-          <h1 className="text-2xl sm:text-3xl font-bold mb-8 text-carsecondary">Contact Us</h1>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+      <main className="flex-grow pt-28 pb-20">
+        <div className="car-container max-w-6xl">
+          <span className="text-xs uppercase tracking-[0.25em] gradient-orange-text font-semibold">Get in touch</span>
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold mt-3 mb-10">
+            Contact <span className="gradient-orange-text">Us</span>
+          </h1>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2">
-              <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md">
-                <h2 className="text-xl sm:text-2xl font-semibold text-carprimary mb-6">Get In Touch</h2>
-                
+              <div className="surface-2 border border-white/[0.07] rounded-2xl p-6 sm:p-8">
+                <h2 className="font-heading text-2xl font-bold mb-6">Send a message</h2>
+
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-                      Your Name <span className="text-red-500">*</span>
+                    <label htmlFor="name" className="block text-sm font-medium text-foreground/90 mb-1.5">
+                      Your Name <span className="text-primary">*</span>
                     </label>
-                    <Input
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="John Doe"
-                      required
-                      disabled={isSubmitting}
-                    />
+                    <Input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="John Doe" required disabled={isSubmitting} className="bg-input border-white/10 text-foreground placeholder:text-muted-foreground/60" />
                   </div>
-                  
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                      Email Address <span className="text-red-500">*</span>
+                    <label htmlFor="email" className="block text-sm font-medium text-foreground/90 mb-1.5">
+                      Email Address <span className="text-primary">*</span>
                     </label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="john@example.com"
-                      required
-                      disabled={isSubmitting}
-                    />
+                    <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="john@example.com" required disabled={isSubmitting} className="bg-input border-white/10 text-foreground placeholder:text-muted-foreground/60" />
                   </div>
-                  
                   <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="phone" className="block text-sm font-medium text-foreground/90 mb-1.5">
                       Phone Number
                     </label>
-                    <Input
-                      id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="+91 98765 43210"
-                      disabled={isSubmitting}
-                    />
+                    <Input id="phone" name="phone" value={formData.phone} onChange={handleChange} placeholder="+91 98765 43210" disabled={isSubmitting} className="bg-input border-white/10 text-foreground placeholder:text-muted-foreground/60" />
                   </div>
-                  
                   <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
-                      Your Message <span className="text-red-500">*</span>
+                    <label htmlFor="message" className="block text-sm font-medium text-foreground/90 mb-1.5">
+                      Your Message <span className="text-primary">*</span>
                     </label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder="How can we help you?"
-                      rows={5}
-                      required
-                      disabled={isSubmitting}
-                    />
+                    <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="How can we help you?" rows={5} required disabled={isSubmitting} className="bg-input border-white/10 text-foreground placeholder:text-muted-foreground/60" />
                   </div>
-                  
-                  <Button 
-                    type="submit" 
-                    size="lg"
-                    className="w-full sm:w-auto bg-gradient-to-r from-carprimary to-blue-700 hover:from-blue-700 hover:to-carprimary text-white font-semibold px-8 py-3 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+
+                  <button
+                    type="submit"
                     disabled={isSubmitting}
+                    className="btn-gradient rounded-full px-7 py-3 font-semibold inline-flex items-center gap-2 disabled:opacity-60"
                   >
                     {isSubmitting ? (
                       <>
-                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                        Sending Your Message...
+                        <Loader2 className="h-4 w-4 animate-spin" /> Sending...
                       </>
                     ) : (
                       "Submit Message"
                     )}
-                  </Button>
+                  </button>
                 </form>
               </div>
             </div>
-            
-            <div>
-              <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md mb-6">
-                <h3 className="text-lg sm:text-xl font-semibold text-carprimary mb-4">Contact Information</h3>
-                
-                <div className="space-y-4">
-                  <div className="flex items-start">
-                    <MapPin className="h-5 w-5 text-carprimary mr-3 mt-1" />
+
+            <div className="space-y-6">
+              <div className="surface-2 border border-white/[0.07] rounded-2xl p-6">
+                <h3 className="font-heading text-lg font-bold mb-5">Contact Information</h3>
+                <div className="space-y-4 text-sm">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-medium">Address</p>
-                      <p className="text-gray-600">South City, Ludhiana</p>
-                      <p className="text-gray-600">Punjab, India</p>
+                      <p className="font-semibold">Address</p>
+                      <p className="text-muted-foreground">South City, Ludhiana</p>
+                      <p className="text-muted-foreground">Punjab, India</p>
                     </div>
                   </div>
-                  
-                  <div className="flex items-start">
-                    <Phone className="h-5 w-5 text-carprimary mr-3 mt-1" />
+                  <div className="flex items-start gap-3">
+                    <Phone className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-medium">Phone</p>
-                      <a href="tel:+919888246148" className="text-gray-600 hover:text-carprimary transition-colors">
-                        +91 9888246148
+                      <p className="font-semibold">Phone</p>
+                      <a href="tel:+919888246148" className="text-muted-foreground hover:text-foreground transition-colors">
+                        +91 98882 46148
                       </a>
                     </div>
                   </div>
-                  
-                  <div className="flex items-start">
-                    <Mail className="h-5 w-5 text-carprimary mr-3 mt-1" />
+                  <div className="flex items-start gap-3">
+                    <Mail className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-medium">Email</p>
-                      <p className="text-gray-600">info.carpricepro555@gmail.com</p>
+                      <p className="font-semibold">Email</p>
+                      <p className="text-muted-foreground break-all">info.carpricepro555@gmail.com</p>
                     </div>
                   </div>
                 </div>
               </div>
-              
-              <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md">
-                <h3 className="text-lg sm:text-xl font-semibold text-carprimary mb-4">Business Hours</h3>
-                <div className="space-y-2">
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Monday - Sunday:</span>
-                    <span>10:00 AM - 6:00 PM</span>
-                  </div>
+
+              <div className="surface-2 border border-white/[0.07] rounded-2xl p-6">
+                <h3 className="font-heading text-lg font-bold mb-4">Business Hours</h3>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Monday – Sunday</span>
+                  <span className="text-foreground font-medium">10:00 AM – 6:00 PM</span>
                 </div>
               </div>
             </div>

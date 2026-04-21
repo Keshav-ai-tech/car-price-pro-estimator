@@ -1,68 +1,69 @@
-
 import React from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
+import { Sparkles, MapPin, ShieldCheck } from "lucide-react";
 
 const AboutUs = () => {
   useScrollToTop();
-  
+
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Navbar />
-      <main className="flex-grow bg-gray-50 pt-16"> {/* Add top padding for fixed header */}
-        <div className="car-container py-8 sm:py-12">
-          <h1 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-carsecondary">About CarPricePro</h1>
-          
-          <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md mb-6 sm:mb-8">
-            <h2 className="text-xl sm:text-2xl font-semibold text-carprimary mb-4">Our Story</h2>
-            <p className="text-gray-700 mb-6">
-              Founded in 2020, CarPricePro emerged from a simple idea: car valuation should be 
-              transparent, accurate, and accessible to everyone. What began as a small project 
-              by a team of automotive enthusiasts and data scientists has grown into India's 
-              most trusted vehicle valuation platform.
+      <main className="flex-grow pt-28 pb-20">
+        <div className="car-container max-w-5xl">
+          <span className="text-xs uppercase tracking-[0.25em] gradient-orange-text font-semibold">About</span>
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold mt-3 mb-10">
+            About <span className="gradient-orange-text">CarPricePro</span>
+          </h1>
+
+          <section className="surface-2 border border-white/[0.07] rounded-2xl p-8 mb-6">
+            <h2 className="font-heading text-2xl font-bold mb-4">Our Story</h2>
+            <p className="text-muted-foreground font-light leading-relaxed mb-4">
+              Founded in 2020, CarPricePro emerged from a simple idea: car valuation should be
+              transparent, accurate, and accessible to everyone. What began as a small project by
+              a team of automotive enthusiasts and data scientists has grown into India's most
+              trusted vehicle valuation platform.
             </p>
-            <p className="text-gray-700">
-              Our mission is to empower car buyers and sellers with precise, data-driven valuations 
-              that reflect the true market value of their vehicles, eliminating the guesswork 
-              from the car selling and buying process.
+            <p className="text-muted-foreground font-light leading-relaxed">
+              Our mission is to empower car buyers and sellers with precise, data-driven
+              valuations that reflect the true market value of their vehicles, eliminating the
+              guesswork from the process.
             </p>
-          </div>
-          
-          <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md mb-6 sm:mb-8">
-            <h2 className="text-xl sm:text-2xl font-semibold text-carprimary mb-4">What Sets Us Apart</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-              <div className="border border-gray-200 p-4 rounded-md">
-                <h3 className="font-medium text-lg mb-2">Advanced AI Technology</h3>
-                <p className="text-gray-600">
-                  Our proprietary valuation algorithm processes millions of data points to provide the most accurate
-                  valuations in the market.
-                </p>
-              </div>
-              <div className="border border-gray-200 p-4 rounded-md">
-                <h3 className="font-medium text-lg mb-2">Local Market Expertise</h3>
-                <p className="text-gray-600">
-                  We factor in regional variations across India to ensure our valuations reflect local market conditions.
-                </p>
-              </div>
-              <div className="border border-gray-200 p-4 rounded-md">
-                <h3 className="font-medium text-lg mb-2">Transparent Methodology</h3>
-                <p className="text-gray-600">
-                  We show you exactly how we arrive at each valuation, with detailed breakdowns of all contributing factors.
-                </p>
-              </div>
+          </section>
+
+          <section className="surface-2 border border-white/[0.07] rounded-2xl p-8 mb-6">
+            <h2 className="font-heading text-2xl font-bold mb-6">What Sets Us Apart</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {[
+                { Icon: Sparkles, title: "Advanced AI Technology", body: "Our proprietary algorithm processes millions of data points to deliver the most accurate valuations." },
+                { Icon: MapPin, title: "Local Market Expertise", body: "We factor in regional variations across India for valuations that match local conditions." },
+                { Icon: ShieldCheck, title: "Transparent Methodology", body: "We show exactly how we arrive at each valuation, with detailed breakdowns of every factor." },
+              ].map(({ Icon, title, body }) => (
+                <div key={title} className="rounded-xl p-5 bg-white/[0.02] border border-white/[0.07]">
+                  <span className="inline-grid place-items-center w-11 h-11 rounded-xl bg-primary/10 text-primary mb-3">
+                    <Icon className="w-5 h-5" />
+                  </span>
+                  <h3 className="font-heading font-bold mb-2">{title}</h3>
+                  <p className="text-sm text-muted-foreground font-light leading-relaxed">{body}</p>
+                </div>
+              ))}
             </div>
-          </div>
-          
-          <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md">
-            <h2 className="text-xl sm:text-2xl font-semibold text-carprimary mb-4">Our Commitment</h2>
-            <p className="text-gray-700 mb-6">
-              At CarPricePro, we are dedicated to providing the most accurate and reliable car valuations in India. Our team of experts continuously updates our valuation models to reflect the latest market trends, ensuring that you always receive the most current and precise valuation for your vehicle.
+          </section>
+
+          <section className="surface-2 border border-white/[0.07] rounded-2xl p-8">
+            <h2 className="font-heading text-2xl font-bold mb-4">Our Commitment</h2>
+            <p className="text-muted-foreground font-light leading-relaxed mb-4">
+              At CarPricePro, we are dedicated to providing the most accurate and reliable car
+              valuations in India. Our team continuously updates our valuation models to reflect
+              the latest market trends, ensuring you always receive the most current valuation
+              for your vehicle.
             </p>
-            <p className="text-gray-700">
-              We understand that buying or selling a car is a significant financial decision, and our goal is to provide you with the information you need to make confident choices. Whether you're looking to sell your current vehicle, buy a used car, or simply curious about your car's worth, CarPricePro is here to help with transparent, data-driven valuations you can trust.
+            <p className="text-muted-foreground font-light leading-relaxed">
+              Whether you're looking to sell, buy, or simply curious about your car's worth,
+              CarPricePro is here to help with transparent, data-driven valuations you can trust.
             </p>
-          </div>
+          </section>
         </div>
       </main>
       <Footer />

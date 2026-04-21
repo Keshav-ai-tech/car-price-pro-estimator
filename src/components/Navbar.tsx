@@ -1,125 +1,113 @@
-import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
-import { Car, Menu, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+
+const navLinks = [
+  { to: "/", label: "Home" },
+  { to: "/brands", label: "All Brands" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
+];
 
 const Navbar = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-  
-  const toggleMenu = () => {
-    setMenuOpen(!menuOpen);
-  };
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => setOpen(false), [location.pathname]);
 
   const scrollToValuation = () => {
-    const element = document.getElementById('valuation-form');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-    setMenuOpen(false);
+    const el = document.getElementById("valuation-form");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+    setOpen(false);
   };
-  
+
   return (
-    <nav className="bg-primary/95 backdrop-blur-sm text-primary-foreground fixed w-full top-0 z-50 shadow-xl">
+    <nav
+      className="fixed top-0 inset-x-0 z-50 transition-colors duration-300"
+      style={{
+        background: scrolled ? "rgba(8,8,8,0.85)" : "rgba(8,8,8,0.6)",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
+        borderBottom: "0.5px solid rgba(255,255,255,0.07)",
+      }}
+    >
       <div className="car-container">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex items-center">
-            <Link to="/" className="flex items-center space-x-2 font-heading text-2xl font-bold hover:text-accent transition-colors">
-              <Car className="h-8 w-8 text-accent" />
-              <span>CarPricePro</span>
-            </Link>
+        <div className="flex items-center justify-between" style={{ height: 68 }}>
+          <Link to="/" className="flex items-center gap-2.5 font-heading">
+            <span className="w-8 h-8 rounded-lg gradient-orange flex items-center justify-center shadow-[0_4px_14px_-2px_rgba(255,87,34,0.5)]">
+              <span className="text-white font-extrabold text-sm">C</span>
+            </span>
+            <span className="text-xl font-extrabold tracking-tight">
+              <span className="text-foreground">Car</span>
+              <span className="gradient-orange-text">PricePro</span>
+            </span>
+          </Link>
+
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                className={`text-sm font-medium transition-colors ${
+                  location.pathname === l.to
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {l.label}
+              </Link>
+            ))}
           </div>
-          
-          <div className="hidden md:flex items-center space-x-8">
-            <Link 
-              to="/" 
-              className="font-body font-medium hover:text-accent transition-colors duration-300 relative group"
-            >
-              Home
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
-            </Link>
-            <Link 
-              to="/brands" 
-              className="font-body font-medium hover:text-accent transition-colors duration-300 relative group"
-            >
-              All Brands
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
-            </Link>
-            <Link 
-              to="/about" 
-              className="font-body font-medium hover:text-accent transition-colors duration-300 relative group"
-            >
-              About Us
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
-            </Link>
-            <Link 
-              to="/contact" 
-              className="font-body font-medium hover:text-accent transition-colors duration-300 relative group"
-            >
-              Contact
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
-            </Link>
-          </div>
-          
+
           <div className="hidden md:block">
-            <Button 
+            <button
               onClick={scrollToValuation}
-              className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6 py-2 rounded-full shadow-lg hover-lift"
+              className="btn-gradient rounded-full px-5 py-2.5 text-sm font-semibold"
             >
               Get Valuation
-            </Button>
-          </div>
-          
-          <div className="md:hidden">
-            <button
-              type="button"
-              className="inline-flex items-center justify-center p-2 rounded-md hover:text-accent focus:outline-none transition-colors"
-              aria-controls="mobile-menu"
-              aria-expanded={menuOpen}
-              onClick={toggleMenu}
-            >
-              <span className="sr-only">Open main menu</span>
-              {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
+
+          <button
+            className="md:hidden p-2 text-foreground"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
-      
-      <div className={`md:hidden transition-all duration-300 ${menuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'} overflow-hidden bg-primary`} id="mobile-menu">
-        <div className="px-4 pt-4 pb-6 space-y-3">
-          <Link
-            to="/"
-            className="block px-4 py-3 rounded-lg font-body font-medium hover:bg-accent/10 hover:text-accent transition-colors"
-            onClick={() => setMenuOpen(false)}
-          >
-            Home
-          </Link>
-          <Link
-            to="/brands"
-            className="block px-4 py-3 rounded-lg font-body font-medium hover:bg-accent/10 hover:text-accent transition-colors"
-            onClick={() => setMenuOpen(false)}
-          >
-            All Brands
-          </Link>
-          <Link
-            to="/about"
-            className="block px-4 py-3 rounded-lg font-body font-medium hover:bg-accent/10 hover:text-accent transition-colors"
-            onClick={() => setMenuOpen(false)}
-          >
-            About Us
-          </Link>
-          <Link
-            to="/contact"
-            className="block px-4 py-3 rounded-lg font-body font-medium hover:bg-accent/10 hover:text-accent transition-colors"
-            onClick={() => setMenuOpen(false)}
-          >
-            Contact
-          </Link>
-          <Button 
+
+      <div
+        className={`md:hidden overflow-hidden transition-[max-height,opacity] duration-300 ${
+          open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        }`}
+        style={{ background: "rgba(8,8,8,0.95)", borderTop: "0.5px solid rgba(255,255,255,0.07)" }}
+      >
+        <div className="px-4 py-4 space-y-1">
+          {navLinks.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="block px-3 py-3 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-white/5"
+            >
+              {l.label}
+            </Link>
+          ))}
+          <button
             onClick={scrollToValuation}
-            className="w-full mt-4 bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6 py-3 rounded-full shadow-lg"
+            className="w-full mt-3 btn-gradient rounded-full px-5 py-3 text-sm font-semibold"
           >
             Get Valuation
-          </Button>
+          </button>
         </div>
       </div>
     </nav>
