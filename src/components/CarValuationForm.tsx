@@ -764,12 +764,12 @@ const CarValuationForm = () => {
 
   return (
     <form onSubmit={formHandler}>
-      <Card className="shadow-lg">
-        <CardHeader className="bg-gradient-to-r from-blue-50 to-gray-50">
-          <CardTitle className="text-2xl font-bold text-carsecondary">
+      <Card className="shadow-lg bg-card border border-border text-card-foreground">
+        <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent border-b border-border">
+          <CardTitle className="text-2xl font-bold text-foreground">
             {isEditing ? "Edit Car Details" : "Car Valuation Form"}
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="text-muted-foreground">
             {isEditing 
               ? "Update your car details below. Your valuation will be recalculated automatically."
               : "Fill in your car details below to get an accurate valuation"
@@ -777,7 +777,7 @@ const CarValuationForm = () => {
           </CardDescription>
           {/* Auto-save message */}
           {autoSaveMessage && (
-            <div className="flex items-center gap-2 text-sm text-green-600 bg-green-50 px-3 py-1.5 rounded-md mt-2 animate-fade-in">
+            <div className="flex items-center gap-2 text-sm text-green-400 bg-green-500/10 border border-green-500/20 px-3 py-1.5 rounded-md mt-2 animate-fade-in">
               <CheckCircle2 className="h-4 w-4" />
               {autoSaveMessage}
             </div>

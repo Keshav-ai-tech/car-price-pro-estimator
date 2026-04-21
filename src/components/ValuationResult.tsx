@@ -172,24 +172,24 @@ const ValuationResult = ({
   
   return (
     <div className="space-y-6">
-      <Card className="shadow-lg border-t-4 border-carprimary">
-        <CardHeader className="bg-gradient-to-r from-blue-50 to-gray-50">
+      <Card className="shadow-lg border border-border bg-card text-card-foreground">
+        <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent border-b border-border">
           <div className="flex items-center justify-between mb-2">
-            <CardTitle className="text-2xl font-bold text-carsecondary">
+            <CardTitle className="text-2xl font-bold text-foreground">
               Car Valuation Report
             </CardTitle>
             {confidenceScore && (
               <div className="flex items-center">
-                <span className="text-sm text-gray-500 mr-2">Confidence Score:</span>
+                <span className="text-sm text-muted-foreground mr-2">Confidence Score:</span>
                 <div className="flex items-center">
                   <div className={`w-3 h-3 rounded-full mr-1 ${getConfidenceColor(confidenceScore)}`}></div>
-                  <span className="font-bold">{confidenceScore}%</span>
+                  <span className="font-bold text-foreground">{confidenceScore}%</span>
                 </div>
               </div>
             )}
           </div>
           <div className="flex items-center justify-between">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               {make} {model}, {year}
             </p>
             {onEditSection && (
@@ -206,19 +206,19 @@ const ValuationResult = ({
         <CardContent className="pt-6" ref={reportRef}>
           <div className="grid gap-6">
             {/* Valuation Result Box */}
-            <div className="text-center bg-gradient-to-br from-blue-50 to-gray-50 p-6 rounded-lg border-2 border-carprimary/20">
-              <div className="text-sm text-gray-500 mb-1">Final Calculated Price</div>
-              <div className="text-4xl font-bold text-carprimary mb-2">
+            <div className="text-center bg-gradient-to-br from-primary/10 to-primary/5 p-6 rounded-lg border-2 border-primary/30">
+              <div className="text-sm text-muted-foreground mb-1">Final Calculated Price</div>
+              <div className="text-4xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-2">
                 {formatCurrency(estimatedValue)}
               </div>
-              <div className="text-sm text-gray-500">
+              <div className="text-sm text-muted-foreground">
                 Range: {formatCurrency(valueRange.min)} - {formatCurrency(valueRange.max)}
               </div>
-              <div className="text-amber-500 font-medium mt-4 text-sm italic">
+              <div className="text-primary font-medium mt-4 text-sm italic">
                 This valuation is valid until {format(validityDate, "dd MMM yyyy")} (5 days)
               </div>
               {purchasePrice && (
-                <div className="mt-3 text-xs text-blue-600 bg-blue-100 px-3 py-1 rounded-full inline-block">
+                <div className="mt-3 text-xs text-primary bg-primary/15 px-3 py-1 rounded-full inline-block">
                   ✓ Includes purchase price-based adjustment
                 </div>
               )}
@@ -237,24 +237,24 @@ const ValuationResult = ({
             {/* Purchase Price Comparison */}
             {purchasePrice && (
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-blue-50 p-4 rounded-lg">
+                <div className="bg-muted/40 border border-border p-4 rounded-lg">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-semibold text-carprimary mb-2">Purchase Price</h3>
+                    <h3 className="text-lg font-semibold text-primary mb-2">Purchase Price</h3>
                     {onEditSection && <SectionEditButton onClick={() => onEditSection(2)} label="" />}
                   </div>
-                  <div className="text-2xl font-bold mb-2">{formatCurrency(purchasePrice)}</div>
-                  <p className="text-sm text-gray-600">Your original investment</p>
+                  <div className="text-2xl font-bold mb-2 text-foreground">{formatCurrency(purchasePrice)}</div>
+                  <p className="text-sm text-muted-foreground">Your original investment</p>
                 </div>
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <h3 className="text-lg font-semibold text-carsecondary mb-2">Value Difference</h3>
+                <div className="bg-muted/40 border border-border p-4 rounded-lg">
+                  <h3 className="text-lg font-semibold text-foreground mb-2">Value Difference</h3>
                   <div className="text-2xl font-bold mb-2">
                     {purchasePrice > estimatedValue ? (
-                      <span className="text-red-500">-{formatCurrency(purchasePrice - estimatedValue)}</span>
+                      <span className="text-red-400">-{formatCurrency(purchasePrice - estimatedValue)}</span>
                     ) : (
-                      <span className="text-green-500">+{formatCurrency(estimatedValue - purchasePrice)}</span>
+                      <span className="text-green-400">+{formatCurrency(estimatedValue - purchasePrice)}</span>
                     )}
                   </div>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-muted-foreground">
                     {purchasePrice > estimatedValue ? "Depreciation" : "Appreciation"} from purchase price
                   </p>
                 </div>
@@ -262,9 +262,9 @@ const ValuationResult = ({
             )}
             
             {/* Expert Consultancy Box */}
-            <div className="bg-yellow-50 p-5 rounded-lg border border-yellow-200">
-              <h3 className="text-lg font-semibold text-yellow-800 mb-2">Expert Consultancy</h3>
-              <p className="mb-3 text-gray-700">
+            <div className="bg-primary/10 p-5 rounded-lg border border-primary/30">
+              <h3 className="text-lg font-semibold text-primary mb-2">Expert Consultancy</h3>
+              <p className="mb-3 text-foreground/80">
                 For a more precise valuation from our automotive experts, considering all detailed aspects of your car's condition, contact us directly.
               </p>
               <div className="flex justify-center mt-2">
@@ -283,56 +283,56 @@ const ValuationResult = ({
             </div>
             
             {cityFactorDescription && (
-              <div className="bg-blue-50 p-4 rounded-lg text-sm">
+              <div className="bg-primary/10 border border-primary/20 p-4 rounded-lg text-sm">
                 <div className="flex items-center justify-between">
-                  <p className="font-medium text-blue-700">Location Impact:</p>
+                  <p className="font-medium text-primary">Location Impact:</p>
                   {onEditSection && <SectionEditButton onClick={() => onEditSection(3)} label="Location" />}
                 </div>
-                <p className="text-blue-600">{cityFactorDescription}</p>
+                <p className="text-foreground/80">{cityFactorDescription}</p>
               </div>
             )}
             
             {valuationBreakdown && (
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <h3 className="text-lg font-semibold text-carsecondary mb-2">Valuation Breakdown</h3>
-                <div className="space-y-3">
+              <div className="bg-muted/40 border border-border p-4 rounded-lg">
+                <h3 className="text-lg font-semibold text-foreground mb-2">Valuation Breakdown</h3>
+                <div className="space-y-3 text-foreground/90">
                   <div className="flex justify-between">
-                    <span>Base Value:</span>
+                    <span className="text-muted-foreground">Base Value:</span>
                     <span>{formatCurrency(valuationBreakdown.baseValue)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Age Impact:</span>
-                    <span className={valuationBreakdown.ageImpact >= 0 ? "text-green-500" : "text-red-500"}>
+                    <span className="text-muted-foreground">Age Impact:</span>
+                    <span className={valuationBreakdown.ageImpact >= 0 ? "text-green-400" : "text-red-400"}>
                       {formatCurrency(valuationBreakdown.ageImpact)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Kilometers Impact:</span>
-                    <span className={valuationBreakdown.kilometersImpact >= 0 ? "text-green-500" : "text-red-500"}>
+                    <span className="text-muted-foreground">Kilometers Impact:</span>
+                    <span className={valuationBreakdown.kilometersImpact >= 0 ? "text-green-400" : "text-red-400"}>
                       {formatCurrency(valuationBreakdown.kilometersImpact)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Condition Impact:</span>
-                    <span className={valuationBreakdown.conditionImpact >= 0 ? "text-green-500" : "text-red-500"}>
+                    <span className="text-muted-foreground">Condition Impact:</span>
+                    <span className={valuationBreakdown.conditionImpact >= 0 ? "text-green-400" : "text-red-400"}>
                       {formatCurrency(valuationBreakdown.conditionImpact)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span>History Impact:</span>
-                    <span className={valuationBreakdown.historyImpact >= 0 ? "text-green-500" : "text-red-500"}>
+                    <span className="text-muted-foreground">History Impact:</span>
+                    <span className={valuationBreakdown.historyImpact >= 0 ? "text-green-400" : "text-red-400"}>
                       {formatCurrency(valuationBreakdown.historyImpact)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Market Demand Impact:</span>
-                    <span className={valuationBreakdown.marketDemandImpact >= 0 ? "text-green-500" : "text-red-500"}>
+                    <span className="text-muted-foreground">Market Demand Impact:</span>
+                    <span className={valuationBreakdown.marketDemandImpact >= 0 ? "text-green-400" : "text-red-400"}>
                       {formatCurrency(valuationBreakdown.marketDemandImpact)}
                     </span>
                   </div>
                    <div className="flex justify-between">
-                    <span>Location Impact:</span>
-                    <span className={valuationBreakdown.locationImpact >= 0 ? "text-green-500" : "text-red-500"}>
+                    <span className="text-muted-foreground">Location Impact:</span>
+                    <span className={valuationBreakdown.locationImpact >= 0 ? "text-green-400" : "text-red-400"}>
                       {formatCurrency(valuationBreakdown.locationImpact)}
                     </span>
                   </div>
@@ -341,8 +341,8 @@ const ValuationResult = ({
             )}
             
             {comparables && comparables.length > 0 && (
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <h3 className="text-lg font-semibold text-carsecondary mb-2">Comparable Listings</h3>
+              <div className="bg-muted/40 border border-border p-4 rounded-lg">
+                <h3 className="text-lg font-semibold text-foreground mb-2">Comparable Listings</h3>
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -365,26 +365,26 @@ const ValuationResult = ({
             )}
             
             {insuranceType && (
-              <div className="bg-gray-50 p-4 rounded-lg">
+              <div className="bg-muted/40 border border-border p-4 rounded-lg">
                 <div className="flex justify-between items-center">
                   <div>
-                    <h3 className="text-sm font-medium">Current Insurance Type</h3>
-                    <p>{insuranceType}</p>
+                    <h3 className="text-sm font-medium text-foreground">Current Insurance Type</h3>
+                    <p className="text-muted-foreground">{insuranceType}</p>
                   </div>
                   {onEditSection && <SectionEditButton onClick={() => onEditSection(3)} label="" />}
                 </div>
               </div>
             )}
             
-            <div className="bg-blue-50 p-4 rounded-lg">
-              <p className="text-sm text-blue-700">
+            <div className="bg-primary/10 border border-primary/20 p-4 rounded-lg">
+              <p className="text-sm text-foreground/80">
                 This valuation is based on the information provided and current market data. Actual selling prices may vary depending on negotiations and additional factors not captured in this assessment.
               </p>
             </div>
           </div>
         </CardContent>
         
-        <CardFooter className="flex flex-col sm:flex-row gap-4 justify-between pt-6 border-t bg-gray-50/50">
+        <CardFooter className="flex flex-col sm:flex-row gap-4 justify-between pt-6 border-t border-border bg-muted/30">
           <div className="flex flex-wrap gap-3 justify-center sm:justify-start">
             <Button variant="outline" onClick={resetForm} className="min-w-[140px]">
               Start New Valuation
