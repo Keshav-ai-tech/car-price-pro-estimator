@@ -182,29 +182,24 @@ const HowItWorks = () => {
           </p>
         </div>
 
-        <CardsGrid cards={cards} />
-        {/* end cards */}
-        <div className="hidden">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {cards.map(({ n, Icon, title, body }, i) => (
             <div
               key={n}
-              className="group relative overflow-hidden surface-2 border border-white/[0.07] rounded-2xl p-8"
-              style={{ transitionDelay: `${i * 100}ms` }}
+              className="group relative overflow-hidden surface-2 border border-white/[0.07] rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 animate-fade-in"
+              style={{ animationDelay: `${i * 120}ms` }}
             >
-                {/* Shimmer top edge on hover */}
-                <span className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                {/* Ghost number */}
-                <span className="absolute top-4 right-5 font-heading text-7xl font-extrabold text-white/[0.04] select-none">
-                  {n}
-                </span>
-                <span className="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-primary/10 text-primary mb-5">
-                  <Icon className="w-6 h-6" />
-                </span>
-                <h3 className="font-heading text-xl font-extrabold mb-2">{title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed font-light">{body}</p>
-              </div>
-            );
-          })}
+              <span className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <span className="absolute top-4 right-5 font-heading text-7xl font-extrabold text-white/[0.04] select-none">
+                {n}
+              </span>
+              <span className="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-primary/10 text-primary mb-5">
+                <Icon className="w-6 h-6" />
+              </span>
+              <h3 className="font-heading text-xl font-extrabold mb-2">{title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed font-light">{body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
