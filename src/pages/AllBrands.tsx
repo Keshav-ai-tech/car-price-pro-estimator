@@ -59,94 +59,61 @@ const AllBrands = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background text-foreground">
       <Navbar />
-      
-      <main className="car-container py-16 pt-20"> {/* Add top padding for fixed header */}
-        {/* Header Section */}
+
+      <main className="car-container pt-28 pb-20">
         <div className="text-center mb-12 animate-fade-in">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            All Car Brands
+          <span className="text-xs uppercase tracking-[0.25em] gradient-orange-text font-semibold">Brand directory</span>
+          <h1 className="font-heading text-4xl md:text-5xl font-extrabold mt-3 mb-4">
+            All Car <span className="gradient-orange-text">Brands</span>
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Explore our comprehensive collection of car brands. Get accurate valuations 
-            for vehicles from all major manufacturers.
+          <p className="text-muted-foreground max-w-2xl mx-auto font-light">
+            Explore our comprehensive collection of car brands and get accurate valuations for vehicles from every major manufacturer.
           </p>
         </div>
 
-        {/* Breadcrumb */}
-        <nav className="mb-8 animate-fade-in" style={{ animationDelay: "0.1s" }}>
-          <ol className="flex items-center space-x-2 text-sm text-muted-foreground">
-            <li>
-              <Link to="/" className="hover:text-primary transition-colors">
-                Home
-              </Link>
-            </li>
-            <li>
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </li>
+        <nav className="mb-8">
+          <ol className="flex items-center gap-2 text-xs text-muted-foreground">
+            <li><Link to="/" className="hover:text-foreground transition-colors">Home</Link></li>
+            <li>›</li>
             <li className="text-foreground font-medium">All Brands</li>
           </ol>
         </nav>
 
-        {/* Brands Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
           {carMakes.map((make, index) => (
-            <Link 
-              to="/"
-              key={make.id}
-              className="block"
-            >
-              <Card 
-                className="group hover:shadow-xl transition-all duration-500 hover:-translate-y-2 cursor-pointer animate-fade-in border-border/50 hover:border-primary/30 hover:shadow-primary/10 h-full"
-                style={{ animationDelay: `${index * 0.05}s` }}
+            <Link to="/" key={make.id} className="block group">
+              <Card
+                className="h-full bg-[#161616] border border-white/[0.07] hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 animate-fade-in shadow-none"
+                style={{ animationDelay: `${index * 0.04}s` }}
               >
-                <CardContent className="p-6 text-center flex flex-col items-center justify-center h-full min-h-[160px]">
-                  {/* Brand Logo */}
-                  <div className="mb-4 group-hover:scale-110 transition-transform duration-500 ease-out">
-                    <img 
-                      src={getBrandLogo(make.id)} 
+                <CardContent className="p-5 flex flex-col items-center justify-center min-h-[150px]">
+                  <div className="mb-3 w-16 h-16 rounded-xl bg-white/95 grid place-items-center p-2 group-hover:scale-105 transition-transform">
+                    <img
+                      src={getBrandLogo(make.id)}
                       alt={`${make.name} logo`}
-                      className="w-16 h-16 object-contain mx-auto filter group-hover:brightness-110 transition-all duration-300"
+                      className="max-w-full max-h-full object-contain"
                       loading="lazy"
                     />
                   </div>
-                  
-                  {/* Brand Name */}
-                  <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors duration-300 text-center">
+                  <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors text-center">
                     {make.name}
                   </h3>
-                  
-                  {/* Hover Effect Indicator */}
-                  <div className="mt-3 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    Get car valuation
-                  </div>
                 </CardContent>
               </Card>
             </Link>
           ))}
         </div>
 
-        {/* Call to Action */}
-        <div className="text-center mt-16 animate-fade-in" style={{ animationDelay: "0.3s" }}>
-          <div className="bg-card p-8 rounded-lg border border-border/50 max-w-2xl mx-auto">
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              Ready to Value Your Car?
-            </h2>
-            <p className="text-muted-foreground mb-6">
-              Get an instant and accurate valuation for your vehicle. Our advanced 
-              algorithm considers market trends, condition, and location.
+        <div className="text-center mt-16">
+          <div className="surface-2 border border-white/[0.07] rounded-2xl p-8 max-w-2xl mx-auto">
+            <h2 className="font-heading text-2xl font-bold mb-3">Ready to value your car?</h2>
+            <p className="text-muted-foreground mb-6 font-light">
+              Get an instant valuation built on real-time market trends, condition, and location data.
             </p>
-            <Link 
-              to="/" 
-              className="inline-flex items-center px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-medium"
-            >
-              Get Car Valuation
-              <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
+            <Link to="/" className="btn-gradient rounded-full px-6 py-3 font-semibold inline-flex items-center gap-2">
+              Get Car Valuation →
             </Link>
           </div>
         </div>
