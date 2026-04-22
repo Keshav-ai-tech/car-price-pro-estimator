@@ -558,8 +558,8 @@ const ValuationResult = ({
           <Button 
             variant="default" 
             size="lg"
-            className="bg-gradient-to-r from-carprimary to-blue-700 hover:from-blue-700 hover:to-carprimary text-white font-semibold px-6 py-3 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 min-w-[140px]" 
-            onClick={() => window.print()}
+            className="bg-gradient-to-r from-primary to-accent hover:opacity-90 text-primary-foreground font-semibold px-6 py-3 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 min-w-[140px]" 
+            onClick={handlePrintReport}
           >
             Print Report
           </Button>
