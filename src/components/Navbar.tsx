@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
+import { useTheme } from "@/hooks/useTheme";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -9,10 +10,43 @@ const navLinks = [
   { to: "/contact", label: "Contact" },
 ];
 
+const ThemeToggle: React.FC<{ className?: string }> = ({ className = "" }) => {
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
+  return (
+    <button
+      onClick={toggleTheme}
+      aria-label="Toggle theme"
+      className={`theme-toggle inline-flex items-center gap-2 rounded-full text-xs font-semibold ${className}`}
+      style={{
+        padding: "8px 14px",
+        background: isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.05)",
+        border: isDark ? "0.5px solid rgba(255,255,255,0.12)" : "0.5px solid rgba(0,0,0,0.12)",
+        color: "hsl(var(--foreground))",
+        transition: "background 0.3s ease, border-color 0.3s ease, color 0.3s ease",
+      }}
+    >
+      {isDark ? (
+        <>
+          <Sun className="w-4 h-4" fill="currentColor" />
+          <span>Light</span>
+        </>
+      ) : (
+        <>
+          <Moon className="w-4 h-4" fill="currentColor" />
+          <span>Dark</span>
+        </>
+      )}
+    </button>
+  );
+};
+
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -29,14 +63,19 @@ const Navbar = () => {
     setOpen(false);
   };
 
+  const navBg = isDark
+    ? scrolled ? "rgba(8,8,8,0.85)" : "rgba(8,8,8,0.6)"
+    : scrolled ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.75)";
+  const navBorder = isDark ? "0.5px solid rgba(255,255,255,0.07)" : "0.5px solid rgba(0,0,0,0.08)";
+
   return (
     <nav
       className="fixed top-0 inset-x-0 z-50 transition-colors duration-300"
       style={{
-        background: scrolled ? "rgba(8,8,8,0.85)" : "rgba(8,8,8,0.6)",
+        background: navBg,
         backdropFilter: "blur(20px)",
         WebkitBackdropFilter: "blur(20px)",
-        borderBottom: "0.5px solid rgba(255,255,255,0.07)",
+        borderBottom: navBorder,
       }}
     >
       <div className="car-container">
@@ -67,7 +106,8 @@ const Navbar = () => {
             ))}
           </div>
 
-          <div className="hidden md:block">
+          <div className="hidden md:flex items-center gap-3">
+            <ThemeToggle />
             <button
               onClick={scrollToValuation}
               className="btn-gradient rounded-full px-5 py-2.5 text-sm font-semibold"
@@ -76,13 +116,16 @@ const Navbar = () => {
             </button>
           </div>
 
-          <button
-            className="md:hidden p-2 text-foreground"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
-          >
-            {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          <div className="md:hidden flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              className="p-2 text-foreground"
+              onClick={() => setOpen((v) => !v)}
+              aria-label="Toggle menu"
+            >
+              {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -90,14 +133,17 @@ const Navbar = () => {
         className={`md:hidden overflow-hidden transition-[max-height,opacity] duration-300 ${
           open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
-        style={{ background: "rgba(8,8,8,0.95)", borderTop: "0.5px solid rgba(255,255,255,0.07)" }}
+        style={{
+          background: isDark ? "rgba(8,8,8,0.95)" : "rgba(255,255,255,0.97)",
+          borderTop: navBorder,
+        }}
       >
         <div className="px-4 py-4 space-y-1">
           {navLinks.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="block px-3 py-3 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-white/5"
+              className="block px-3 py-3 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-foreground/5"
             >
               {l.label}
             </Link>
@@ -115,3 +161,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
