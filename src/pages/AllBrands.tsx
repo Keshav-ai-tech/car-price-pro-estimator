@@ -110,7 +110,7 @@ const AllBrands = () => {
         </div>
 
         <div className="text-center mt-16">
-          <div className="surface-2 border border-white/[0.07] rounded-2xl p-8 max-w-2xl mx-auto">
+          <div className="surface-2 border border-border/10 rounded-2xl p-8 max-w-2xl mx-auto shadow-sm">
             <h2 className="font-heading text-2xl font-bold mb-3">Ready to value your car?</h2>
             <p className="text-muted-foreground mb-6 font-light">
               Get an instant valuation built on real-time market trends, condition, and location data.
