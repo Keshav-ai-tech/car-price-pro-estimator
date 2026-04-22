@@ -83,13 +83,13 @@ const AllBrands = () => {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
           {carMakes.map((make, index) => (
-            <Link to="/" key={make.id} className="block group">
+            <Link to="/" key={make.id} className="block group" aria-label={`Value your ${make.name}`}>
               <Card
-                className="h-full bg-[#161616] border border-white/[0.07] hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 animate-fade-in shadow-none"
+                className="h-full surface-2 border border-border/10 hover:border-primary/40 hover:shadow-[0_10px_30px_-12px_rgba(255,87,34,0.35)] transition-all duration-300 hover:-translate-y-1 animate-fade-in"
                 style={{ animationDelay: `${index * 0.04}s` }}
               >
-                <CardContent className="p-5 flex flex-col items-center justify-center min-h-[150px]">
-                  <div className="mb-3 w-16 h-16 rounded-xl bg-white/95 grid place-items-center p-2 group-hover:scale-105 transition-transform">
+                <CardContent className="p-5 flex flex-col items-center justify-center min-h-[160px] gap-3">
+                  <div className="w-16 h-16 rounded-2xl bg-white grid place-items-center p-2.5 ring-1 ring-black/5 shadow-sm group-hover:scale-110 group-hover:rotate-[-2deg] transition-transform duration-300">
                     <img
                       src={getBrandLogo(make.id)}
                       alt={`${make.name} logo`}
@@ -100,6 +100,9 @@ const AllBrands = () => {
                   <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors text-center">
                     {make.name}
                   </h3>
+                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">
+                    Get valuation →
+                  </span>
                 </CardContent>
               </Card>
             </Link>
