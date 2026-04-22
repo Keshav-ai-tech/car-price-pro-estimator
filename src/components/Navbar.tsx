@@ -77,6 +77,7 @@ const Navbar = () => {
         backdropFilter: "blur(20px)",
         WebkitBackdropFilter: "blur(20px)",
         borderBottom: navBorder,
+        boxShadow: navShadow,
       }}
     >
       <div className="car-container">
