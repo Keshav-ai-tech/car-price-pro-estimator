@@ -1313,11 +1313,11 @@ const CarValuationForm = () => {
                   </div>
                 </div>
                 
-                <div className="flex items-center space-x-3 p-4 rounded-md bg-yellow-50">
-                  <AlertCircle className="h-5 w-5 text-yellow-600" />
+                <div className="flex items-center space-x-3 p-4 rounded-md bg-yellow-500/10 border border-yellow-500/30">
+                  <AlertCircle className="h-5 w-5 text-yellow-400 shrink-0" />
                   <div>
                     <Label htmlFor="challanPending">
-                      <span className="font-medium">Does your vehicle have any pending challans or fines?</span>
+                      <span className="font-medium text-foreground">Does your vehicle have any pending challans or fines?</span>
                     </Label>
                     <div className="flex items-center mt-2">
                       <Switch
@@ -1325,7 +1325,7 @@ const CarValuationForm = () => {
                         checked={challanPending}
                         onCheckedChange={setChallanPending}
                       />
-                      <span className="ml-2 text-sm text-gray-600">
+                      <span className="ml-2 text-sm text-muted-foreground">
                         {challanPending ? "Yes, there are pending challans" : "No pending challans"}
                       </span>
                     </div>
