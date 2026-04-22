@@ -64,9 +64,10 @@ const Navbar = () => {
   };
 
   const navBg = isDark
-    ? scrolled ? "rgba(8,8,8,0.85)" : "rgba(8,8,8,0.6)"
-    : scrolled ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.75)";
-  const navBorder = isDark ? "0.5px solid rgba(255,255,255,0.07)" : "0.5px solid rgba(0,0,0,0.08)";
+    ? scrolled ? "rgba(8,8,8,0.92)" : "rgba(8,8,8,0.7)"
+    : scrolled ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.85)";
+  const navBorder = isDark ? "0.5px solid rgba(255,255,255,0.08)" : "0.5px solid rgba(0,0,0,0.08)";
+  const navShadow = !isDark && scrolled ? "0 1px 12px rgba(0,0,0,0.06)" : "none";
 
   return (
     <nav
