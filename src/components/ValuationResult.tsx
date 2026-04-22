@@ -289,6 +289,33 @@ const ValuationResult = ({
       cleanup();
     }
   };
+
+  const handlePrintReport = () => {
+    const { wrapper, cleanup } = buildPrintableClone();
+    try {
+      const printWindow = window.open("", "_blank", "width=900,height=1000");
+      if (!printWindow) {
+        toast({ variant: "destructive", title: "Popup blocked", description: "Please allow popups to print the report." });
+        cleanup();
+        return;
+      }
+      printWindow.document.write(`<!DOCTYPE html><html><head><title>${make} ${model} - Valuation Report</title>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+        <style>body{margin:0;padding:24px;background:#fff;font-family:'Outfit',sans-serif;color:#0f172a;}@media print{body{padding:0;}}</style>
+        </head><body>${wrapper.innerHTML}</body></html>`);
+      printWindow.document.close();
+      printWindow.focus();
+      setTimeout(() => {
+        printWindow.print();
+        printWindow.close();
+        cleanup();
+      }, 600);
+    } catch (error) {
+      console.error("Print error:", error);
+      toast({ variant: "destructive", title: "Print failed", description: "There was an error printing your report. Please try again." });
+      cleanup();
+    }
+  };
   
   return (
     <div className="space-y-6">
@@ -531,8 +558,8 @@ const ValuationResult = ({
           <Button 
             variant="default" 
             size="lg"
-            className="bg-gradient-to-r from-carprimary to-blue-700 hover:from-blue-700 hover:to-carprimary text-white font-semibold px-6 py-3 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 min-w-[140px]" 
-            onClick={() => window.print()}
+            className="bg-gradient-to-r from-primary to-accent hover:opacity-90 text-primary-foreground font-semibold px-6 py-3 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 min-w-[140px]" 
+            onClick={handlePrintReport}
           >
             Print Report
           </Button>
