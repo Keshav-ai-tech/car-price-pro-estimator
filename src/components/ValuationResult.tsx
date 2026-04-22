@@ -293,23 +293,53 @@ const ValuationResult = ({
   const handlePrintReport = () => {
     const { wrapper, cleanup } = buildPrintableClone();
     try {
-      const printWindow = window.open("", "_blank", "width=900,height=1000");
-      if (!printWindow) {
-        toast({ variant: "destructive", title: "Popup blocked", description: "Please allow popups to print the report." });
+      const iframe = document.createElement("iframe");
+      iframe.style.position = "fixed";
+      iframe.style.right = "0";
+      iframe.style.bottom = "0";
+      iframe.style.width = "0";
+      iframe.style.height = "0";
+      iframe.style.border = "0";
+      document.body.appendChild(iframe);
+
+      const doc = iframe.contentWindow?.document;
+      if (!doc) {
+        toast({ variant: "destructive", title: "Print failed", description: "Could not initialize print view." });
+        document.body.removeChild(iframe);
         cleanup();
         return;
       }
-      printWindow.document.write(`<!DOCTYPE html><html><head><title>${make} ${model} - Valuation Report</title>
+
+      doc.open();
+      doc.write(`<!DOCTYPE html><html><head><title>${make} ${model} - Valuation Report</title>
         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-        <style>body{margin:0;padding:24px;background:#fff;font-family:'Outfit',sans-serif;color:#0f172a;}@media print{body{padding:0;}}</style>
+        <style>
+          body{margin:0;padding:24px;background:#fff;font-family:'Outfit',sans-serif;color:#0f172a;}
+          @media print{body{padding:0;}}
+        </style>
         </head><body>${wrapper.innerHTML}</body></html>`);
-      printWindow.document.close();
-      printWindow.focus();
-      setTimeout(() => {
-        printWindow.print();
-        printWindow.close();
+      doc.close();
+
+      const cleanupAll = () => {
+        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
         cleanup();
-      }, 600);
+      };
+
+      const triggerPrint = () => {
+        try {
+          iframe.contentWindow?.focus();
+          iframe.contentWindow?.print();
+        } catch (e) {
+          console.error("Print invocation error:", e);
+        }
+        const win = iframe.contentWindow;
+        if (win) {
+          win.onafterprint = () => setTimeout(cleanupAll, 100);
+        }
+        setTimeout(cleanupAll, 60000);
+      };
+
+      setTimeout(triggerPrint, 700);
     } catch (error) {
       console.error("Print error:", error);
       toast({ variant: "destructive", title: "Print failed", description: "There was an error printing your report. Please try again." });
