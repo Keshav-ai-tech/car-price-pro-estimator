@@ -71,14 +71,13 @@ const Navbar = () => {
 
   return (
     <nav
-      className="fixed top-0 inset-x-0 z-50"
+      className="fixed top-0 inset-x-0 z-50 transition-colors duration-300"
       style={{
         background: navBg,
         backdropFilter: "blur(20px)",
         WebkitBackdropFilter: "blur(20px)",
         borderBottom: navBorder,
         boxShadow: navShadow,
-        transition: "background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease",
       }}
     >
       <div className="car-container">
