@@ -4,9 +4,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { carMakes } from "@/utils/carData";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArrowRight } from "lucide-react";
 
-// Import car brand logos
 import marutiLogo from "@/assets/logos/maruti-logo.png";
 import hyundaiLogo from "@/assets/logos/hyundai-logo.png";
 import tataLogo from "@/assets/logos/tata-logo.png";
@@ -28,97 +27,105 @@ import citroenLogo from "@/assets/logos/citroen-logo.png";
 import bydLogo from "@/assets/logos/byd-logo.png";
 import volvoLogo from "@/assets/logos/volvo-logo.png";
 
+const logoMap: Record<string, string> = {
+  maruti: marutiLogo, hyundai: hyundaiLogo, tata: tataLogo, mahindra: mahindraLogo,
+  kia: kiaLogo, honda: hondaLogo, toyota: toyotaLogo, mercedes: mercedesLogo,
+  bmw: bmwLogo, audi: audiLogo, volkswagen: volkswagenLogo, skoda: skodaLogo,
+  renault: renaultLogo, nissan: nissanLogo, mg: mgLogo, jeep: jeepLogo,
+  ford: fordLogo, citroen: citroenLogo, byd: bydLogo, volvo: volvoLogo,
+};
+
 const AllBrands = () => {
   useScrollToTop();
-
-  // Brand logos mapping with actual logo images
-  const getBrandLogo = (makeId: string): string => {
-    const logoMap: { [key: string]: string } = {
-      maruti: marutiLogo,
-      hyundai: hyundaiLogo,
-      tata: tataLogo,
-      mahindra: mahindraLogo,
-      kia: kiaLogo,
-      honda: hondaLogo,
-      toyota: toyotaLogo,
-      mercedes: mercedesLogo,
-      bmw: bmwLogo,
-      audi: audiLogo,
-      volkswagen: volkswagenLogo,
-      skoda: skodaLogo,
-      renault: renaultLogo,
-      nissan: nissanLogo,
-      mg: mgLogo,
-      jeep: jeepLogo,
-      ford: fordLogo,
-      citroen: citroenLogo,
-      byd: bydLogo,
-      volvo: volvoLogo,
-    };
-    return logoMap[makeId] || marutiLogo; // fallback to Maruti logo
-  };
-
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen flex flex-col" style={{ background: "#ffffff", color: "#0a0a0a" }}>
       <Navbar />
 
-      <main className="car-container pt-28 pb-20">
-        <div className="text-center mb-12 animate-fade-in">
-          <span className="text-xs uppercase tracking-[0.25em] gradient-orange-text font-semibold">Brand directory</span>
-          <h1 className="font-heading text-4xl md:text-5xl font-extrabold mt-3 mb-4">
-            All Car <span className="gradient-orange-text">Brands</span>
+      <main className="flex-grow car-container" style={{ paddingTop: 130, paddingBottom: 100 }}>
+        {/* Hero */}
+        <div style={{ marginBottom: 48 }}>
+          <span className="label-pill mb-4">Brand Directory</span>
+          <h1 className="serif-display mt-5" style={{ fontSize: "clamp(44px, 6vw, 72px)", letterSpacing: "-2px", lineHeight: 1.05, color: "#0a0a0a" }}>
+            Cars We Value
           </h1>
-          <p className="text-muted-foreground max-w-2xl mx-auto font-light">
-            Explore our comprehensive collection of car brands and get accurate valuations for vehicles from every major manufacturer.
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 17, color: "#666", fontWeight: 300, marginTop: 18, maxWidth: 560 }}>
+            Instant valuations for all major Indian and international car brands.
           </p>
         </div>
 
-        <nav className="mb-8">
-          <ol className="flex items-center gap-2 text-xs text-muted-foreground">
-            <li><Link to="/" className="hover:text-foreground transition-colors">Home</Link></li>
-            <li>›</li>
-            <li className="text-foreground font-medium">All Brands</li>
-          </ol>
-        </nav>
+        {/* Filter pills row (visual only) */}
+        <div className="flex flex-wrap gap-3 mb-12" style={{ borderBottom: "1px solid #e8e4de", paddingBottom: 24 }}>
+          {["All Brands", "Hatchback", "Sedan", "SUV", "Petrol", "Diesel"].map((p, i) => (
+            <span
+              key={p}
+              style={{
+                padding: "8px 22px",
+                borderRadius: 50,
+                fontFamily: "'DM Sans', sans-serif",
+                fontSize: 14,
+                background: i === 0 ? "rgba(255,87,34,0.04)" : "#ffffff",
+                border: i === 0 ? "1px solid #FF5722" : "1px solid #e8e4de",
+                color: i === 0 ? "#FF5722" : "#444",
+                cursor: "default",
+              }}
+            >
+              {p}
+            </span>
+          ))}
+        </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-          {carMakes.map((make, index) => (
-            <Link to="/" key={make.id} className="block group" aria-label={`Value your ${make.name}`}>
-              <Card
-                className="h-full surface-2 border border-border/10 hover:border-primary/40 hover:shadow-[0_10px_30px_-12px_rgba(255,87,34,0.35)] transition-all duration-300 hover:-translate-y-1 animate-fade-in"
-                style={{ animationDelay: `${index * 0.04}s` }}
+        {/* Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-7">
+          {carMakes.map((make) => (
+            <Link to="/" key={make.id} className="group block text-center" aria-label={`Value your ${make.name}`}>
+              <div
+                className="overflow-hidden mx-auto flex items-center justify-center"
+                style={{
+                  borderRadius: 8,
+                  aspectRatio: "3/4",
+                  background: "#f8f6f2",
+                  transition: "background 0.3s ease",
+                }}
               >
-                <CardContent className="p-5 flex flex-col items-center justify-center min-h-[160px] gap-3">
-                  <div className="w-16 h-16 rounded-2xl bg-white grid place-items-center p-2.5 ring-1 ring-black/5 shadow-sm group-hover:scale-110 group-hover:rotate-[-2deg] transition-transform duration-300">
-                    <img
-                      src={getBrandLogo(make.id)}
-                      alt={`${make.name} logo`}
-                      className="max-w-full max-h-full object-contain"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors text-center">
-                    {make.name}
-                  </h3>
-                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">
-                    Get valuation →
-                  </span>
-                </CardContent>
-              </Card>
+                <img
+                  src={logoMap[make.id] || marutiLogo}
+                  alt={`${make.name} logo`}
+                  className="object-contain transition-transform duration-500 group-hover:scale-110"
+                  style={{ maxWidth: "55%", maxHeight: "55%" }}
+                  loading="lazy"
+                />
+              </div>
+              <h3
+                className="serif-display mt-5 transition-colors"
+                style={{ fontSize: 18, color: "#0a0a0a" }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#FF5722")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "#0a0a0a")}
+              >
+                {make.name}
+              </h3>
+              <div className="flex justify-center gap-2 mt-2">
+                <span style={{ padding: "3px 10px", borderRadius: 50, border: "1px solid #e8e4de", fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: "#666" }}>
+                  Brand
+                </span>
+              </div>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#FF5722", fontWeight: 500, marginTop: 6 }}>
+                Value Now →
+              </p>
             </Link>
           ))}
         </div>
 
-        <div className="text-center mt-16">
-          <div className="surface-2 border border-border/10 rounded-2xl p-8 max-w-2xl mx-auto shadow-sm">
-            <h2 className="font-heading text-2xl font-bold mb-3">Ready to value your car?</h2>
-            <p className="text-muted-foreground mb-6 font-light">
-              Get an instant valuation built on real-time market trends, condition, and location data.
-            </p>
-            <Link to="/" className="btn-gradient rounded-full px-6 py-3 font-semibold inline-flex items-center gap-2">
-              Get Car Valuation →
-            </Link>
-          </div>
+        {/* CTA */}
+        <div className="text-center" style={{ marginTop: 100, paddingTop: 60, borderTop: "1px solid #e8e4de" }}>
+          <h2 className="serif-display" style={{ fontSize: "clamp(28px, 4vw, 40px)", color: "#0a0a0a", lineHeight: 1.15 }}>
+            Ready to value your car?
+          </h2>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 16, color: "#666", fontWeight: 300, marginTop: 14, maxWidth: 480, marginLeft: "auto", marginRight: "auto" }}>
+            Get an instant valuation built on real-time market trends, condition, and location data.
+          </p>
+          <Link to="/" className="btn-gradient mt-8" style={{ padding: "14px 32px" }}>
+            Get Car Valuation <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </main>
 

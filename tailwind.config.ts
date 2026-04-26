@@ -20,8 +20,10 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				'heading': ['Syne', 'sans-serif'],
-				'body': ['Outfit', 'system-ui', 'sans-serif'],
+				'heading': ['"DM Serif Display"', 'Georgia', 'serif'],
+				'serif': ['"DM Serif Display"', 'Georgia', 'serif'],
+				'body': ['"DM Sans"', 'system-ui', 'sans-serif'],
+				'sans': ['"DM Sans"', 'system-ui', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
@@ -67,12 +69,13 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				// Premium Automotive Brand Colors
-				'midnight-blue': '#0A1931',
-				'racing-red': '#D72638',
-				'gunmetal-gray': '#2E2E2E',
-				'ice-silver': '#F5F5F5',
-				'lime-green': '#31C48D',
+				// Editorial warm palette
+				'warm': 'hsl(var(--warm))',
+				'warm-2': 'hsl(var(--warm-2))',
+				'dark-warm': 'hsl(var(--dark-warm))',
+				'ink': '#0a0a0a',
+				'orange-brand': '#FF5722',
+				'gold-brand': '#FFA726',
 				success: {
 					DEFAULT: 'hsl(var(--success))',
 					foreground: 'hsl(var(--success-foreground))'

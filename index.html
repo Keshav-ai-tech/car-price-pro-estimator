@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,16 +19,6 @@
   </head>
 
   <body>
-    <script>
-      (function(){
-        try {
-          var t = localStorage.getItem('theme') || 'dark';
-          var html = document.documentElement;
-          html.classList.remove('light','dark');
-          html.classList.add(t);
-        } catch(e){}
-      })();
-    </script>
     <div id="root"></div>
     <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>

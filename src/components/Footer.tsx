@@ -1,54 +1,34 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Facebook, Instagram, Twitter, MessageCircle } from "lucide-react";
-
-const social = [
-  { href: "#", label: "Facebook", Icon: Facebook },
-  { href: "https://wa.me/919888246148", label: "WhatsApp", Icon: MessageCircle },
-  { href: "https://www.instagram.com/indiamotors555?igsh=dGRob3Zvc2U4ZGJh", label: "Instagram", Icon: Instagram },
-  { href: "#", label: "Twitter", Icon: Twitter },
-];
 
 const Footer = () => {
   return (
-    <footer className="surface-1 text-foreground pt-16 pb-8 border-t border-white/[0.07]">
+    <footer style={{ background: "#ffffff", borderTop: "1px solid #e8e4de" }} className="pt-16 pb-8">
       <div className="car-container">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-          {/* Company info — wider */}
-          <div className="col-span-2 space-y-5">
-            <Link to="/" className="flex items-center gap-2.5 font-heading">
-              <span className="w-9 h-9 rounded-lg gradient-orange flex items-center justify-center shadow-[0_4px_14px_-2px_rgba(255,87,34,0.5)]">
-                <span className="text-white font-extrabold">C</span>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-10">
+          {/* Brand */}
+          <div className="col-span-2 space-y-4">
+            <Link to="/" className="flex items-end gap-0">
+              <span className="serif-display" style={{ fontSize: 28, color: "#0a0a0a", letterSpacing: "-0.04em", lineHeight: 1 }}>
+                CarPrice
               </span>
-              <span className="text-2xl font-extrabold tracking-tight">
-                <span className="text-foreground">Car</span>
-                <span className="gradient-orange-text">PricePro</span>
+              <span className="serif-display" style={{ fontSize: 28, color: "#FF5722", letterSpacing: "-0.04em", lineHeight: 1 }}>
+                Pro
               </span>
+              <sup style={{ fontSize: 10, color: "#999", marginLeft: 2, marginBottom: 8 }}>®</sup>
             </Link>
-            <p className="text-muted-foreground text-sm leading-relaxed max-w-md font-light">
-              India's most trusted car valuation platform. Get professional, accurate
-              estimates backed by real market data and AI-powered analysis.
+            <p style={{ color: "#666", fontSize: 14, maxWidth: 360, lineHeight: 1.6 }}>
+              India's most trusted car valuation platform. Built for honest pricing.
             </p>
-            <div className="flex gap-3">
-              {social.map(({ href, label, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="w-10 h-10 grid place-items-center rounded-lg surface-2 border border-white/[0.07] text-muted-foreground hover:text-white hover:border-primary/40 hover:bg-primary/10 transition-all"
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
+            <p style={{ color: "#999", fontSize: 13, marginTop: 8 }}>
+              South City, Ludhiana, Punjab, India
+            </p>
           </div>
 
-          {/* Quick Links */}
+          {/* Navigate */}
           <div>
-            <h4 className="font-heading text-sm uppercase tracking-widest text-foreground mb-5">Quick Links</h4>
-            <ul className="space-y-3 text-sm">
+            <p className="eyebrow" style={{ marginBottom: 18 }}>Navigate</p>
+            <ul className="space-y-3">
               {[
                 { to: "/", l: "Home" },
                 { to: "/brands", l: "All Brands" },
@@ -56,7 +36,12 @@ const Footer = () => {
                 { to: "/contact", l: "Contact" },
               ].map((i) => (
                 <li key={i.to}>
-                  <Link to={i.to} className="text-muted-foreground hover:text-foreground transition-colors">
+                  <Link
+                    to={i.to}
+                    style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#666" }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "#FF5722")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "#666")}
+                  >
                     {i.l}
                   </Link>
                 </li>
@@ -64,20 +49,25 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Popular Brands */}
+          {/* Top Brands */}
           <div>
-            <h4 className="font-heading text-sm uppercase tracking-widest text-foreground mb-5">Popular Brands</h4>
-            <ul className="space-y-3 text-sm">
+            <p className="eyebrow" style={{ marginBottom: 18 }}>Top Brands</p>
+            <ul className="space-y-3">
               {["Maruti Suzuki", "Hyundai", "Tata Motors", "Honda", "Toyota"].map((b) => (
                 <li key={b}>
-                  <Link to="/brands" className="text-muted-foreground hover:text-foreground transition-colors">
+                  <Link
+                    to="/brands"
+                    style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#666" }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "#FF5722")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "#666")}
+                  >
                     {b}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to="/brands" className="gradient-orange-text font-semibold inline-flex items-center gap-1">
-                  View All Brands →
+                <Link to="/brands" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#FF5722", fontWeight: 500 }}>
+                  View All →
                 </Link>
               </li>
             </ul>
@@ -85,28 +75,33 @@ const Footer = () => {
 
           {/* Contact */}
           <div className="col-span-2 md:col-span-1">
-            <h4 className="font-heading text-sm uppercase tracking-widest text-foreground mb-5">Contact</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
-              <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                <span>South City, Ludhiana, Punjab</span>
+            <p className="eyebrow" style={{ marginBottom: 18 }}>Get In Touch</p>
+            <ul className="space-y-3" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#666" }}>
+              <li>South City, Ludhiana, Punjab</li>
+              <li>
+                <a href="tel:+919888246148" className="hover:text-orange-brand transition-colors" style={{ color: "#666" }}>
+                  +91 98882 46148
+                </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-primary flex-shrink-0" />
-                <a href="tel:+919888246148" className="hover:text-foreground transition-colors">+91 98882 46148</a>
+              <li className="break-all">
+                <a href="mailto:info.carpricepro555@gmail.com" style={{ color: "#666" }}>
+                  info.carpricepro555@gmail.com
+                </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-primary flex-shrink-0" />
-                <a href="mailto:info.carpricepro555@gmail.com" className="hover:text-foreground transition-colors break-all">info.carpricepro555@gmail.com</a>
-              </li>
+              <li>Mon–Sat, 9 AM – 7 PM</li>
             </ul>
           </div>
         </div>
 
-        <div className="pt-6 border-t border-white/[0.07] flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} CarPricePro. All rights reserved.</p>
-          <p>
-            Created by <span className="gradient-orange-text font-semibold">Keshav Sharma</span>
+        <div
+          style={{ borderTop: "1px solid #e8e4de", paddingTop: 24 }}
+          className="flex flex-col md:flex-row justify-between items-center gap-3"
+        >
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#999" }}>
+            © {new Date().getFullYear()} CarPricePro. All rights reserved.
+          </p>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#999" }}>
+            Created by Keshav Sharma · Made in India 🇮🇳
           </p>
         </div>
       </div>
