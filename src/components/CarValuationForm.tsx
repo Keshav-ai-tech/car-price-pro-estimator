@@ -764,26 +764,31 @@ const CarValuationForm = () => {
 
   return (
     <form onSubmit={formHandler}>
-      <Card className="shadow-lg bg-card border border-border text-card-foreground">
-        <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent border-b border-border">
-          <CardTitle className="text-2xl font-bold text-foreground">
-            {isEditing ? "Edit Car Details" : "Car Valuation Form"}
+      <Card
+        style={{
+          background: "#ffffff",
+          border: "1px solid #e8e4de",
+          borderRadius: 12,
+          boxShadow: "none",
+        }}
+      >
+        <CardHeader style={{ borderBottom: "1px solid #e8e4de", padding: "32px 40px" }}>
+          <CardTitle className="serif-display" style={{ fontSize: 28, color: "#0a0a0a", letterSpacing: "-0.02em", fontWeight: 400 }}>
+            {isEditing ? "Edit Car Details" : "Tell us about your car"}
           </CardTitle>
-          <CardDescription className="text-muted-foreground">
-            {isEditing 
+          <CardDescription style={{ fontFamily: "'DM Sans', sans-serif", color: "#666", fontSize: 15, marginTop: 6 }}>
+            {isEditing
               ? "Update your car details below. Your valuation will be recalculated automatically."
-              : "Fill in your car details below to get an accurate valuation"
-            }
+              : "Three quick steps. Get an instant report with market comparisons."}
           </CardDescription>
-          {/* Auto-save message */}
           {autoSaveMessage && (
-            <div className="flex items-center gap-2 text-sm text-green-400 bg-green-500/10 border border-green-500/20 px-3 py-1.5 rounded-md mt-2 animate-fade-in">
+            <div className="flex items-center gap-2 text-sm mt-3" style={{ color: "#FF5722" }}>
               <CheckCircle2 className="h-4 w-4" />
               {autoSaveMessage}
             </div>
           )}
         </CardHeader>
-        <CardContent className="pt-6">
+        <CardContent style={{ padding: "32px 40px" }}>
           {/* Progress Indicator */}
           <div className="mb-6">
             <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">

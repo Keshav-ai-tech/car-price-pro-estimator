@@ -1,218 +1,129 @@
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
-import { MapPin, Phone, Mail, Loader2 } from "lucide-react";
+import expertPortrait from "@/assets/redesign/expert-portrait.jpg";
+import { Loader2 } from "lucide-react";
 
 const ContactUs = () => {
   useScrollToTop();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
-  
+  const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData((p) => ({ ...p, [name]: value }));
   };
-  
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Basic validation
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      toast({
-        title: "Missing information",
-        description: "Please fill in all required fields (Name, Email, and Message)",
-        variant: "destructive"
-      });
+      toast({ title: "Missing information", description: "Please fill all required fields.", variant: "destructive" });
       return;
     }
-
-    // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
-      toast({
-        title: "Invalid email",
-        description: "Please enter a valid email address",
-        variant: "destructive"
-      });
+      toast({ title: "Invalid email", description: "Please enter a valid email.", variant: "destructive" });
       return;
     }
-
-    // Phone validation (if provided)
-    if (formData.phone && formData.phone.trim()) {
-      const phoneRegex = /^[\+]?[0-9\s\-\(\)]+$/;
-      if (!phoneRegex.test(formData.phone)) {
-        toast({
-          title: "Invalid phone number",
-          description: "Please enter a valid phone number",
-          variant: "destructive"
-        });
-        return;
-      }
-    }
-
     setIsSubmitting(true);
-
     try {
-      console.log('Submitting form data:', formData);
-
-      // Send JSON data to match Google Apps Script expectations
-      const response = await fetch('https://script.google.com/macros/s/AKfycbwI_LqStuc9h-xWGxYg39w0_9HNVhCxqE1UEQyfY8dT6hGJiAVw6jEgWKpF66y9bj-3iA/exec', {
-        method: 'POST',
-        mode: 'no-cors', // Required for Google Apps Script
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+      await fetch("https://script.google.com/macros/s/AKfycbwI_LqStuc9h-xWGxYg39w0_9HNVhCxqE1UEQyfY8dT6hGJiAVw6jEgWKpF66y9bj-3iA/exec", {
+        method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(formData),
       });
-
-      // With no-cors mode, we can't read the response content
-      // If no error is thrown, assume success
-      console.log('Form submitted successfully (no-cors mode)');
-      
-      toast({
-        title: "Message sent successfully!",
-        description: "Thank you for contacting us. We'll get back to you as soon as possible.",
-      });
-
-      // Reset form
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        message: "",
-      });
-    } catch (error) {
-      console.error('Form submission error:', error);
-      
-      // More detailed error handling
-      let errorMessage = "There was an error sending your message. Please try again later.";
-      if (error instanceof TypeError && error.message.includes('Failed to fetch')) {
-        errorMessage = "Network error. Please check your internet connection and try again.";
-      } else if (error instanceof Error) {
-        errorMessage = `Error: ${error.message}`;
-      }
-      
-      toast({
-        title: "Failed to send message",
-        description: errorMessage,
-        variant: "destructive"
-      });
+      toast({ title: "Message sent!", description: "We'll get back to you shortly." });
+      setFormData({ name: "", email: "", phone: "", message: "" });
+    } catch {
+      toast({ title: "Failed to send", description: "Please try again later.", variant: "destructive" });
     } finally {
       setIsSubmitting(false);
     }
   };
-  
+
+  const inputStyle: React.CSSProperties = {
+    width: "100%", background: "transparent", border: "none", borderBottom: "1.5px solid #e8e4de",
+    borderRadius: 0, padding: "12px 0", fontFamily: "'DM Sans', sans-serif", fontSize: 15, color: "#0a0a0a", outline: "none",
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="min-h-screen flex flex-col" style={{ background: "#ffffff", color: "#0a0a0a" }}>
       <Navbar />
-      <main className="flex-grow pt-28 pb-20">
-        <div className="car-container max-w-6xl">
-          <span className="text-xs uppercase tracking-[0.25em] gradient-orange-text font-semibold">Get in touch</span>
-          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold mt-3 mb-10">
-            Contact <span className="gradient-orange-text">Us</span>
+      <main className="flex-grow" style={{ paddingTop: 130, paddingBottom: 100 }}>
+        <div className="car-container">
+          <h1 className="serif-display" style={{ fontSize: "clamp(44px, 6vw, 72px)", letterSpacing: "-2px", lineHeight: 1.05, color: "#0a0a0a" }}>
+            Contact <span className="gradient-orange-text">CarPricePro</span>
           </h1>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 17, color: "#666", fontWeight: 300, marginTop: 18, maxWidth: 540 }}>
+            Questions, feedback, or partnership inquiries — we'd love to hear from you.
+          </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2">
-              <div className="surface-2 border border-white/[0.07] rounded-2xl p-6 sm:p-8">
-                <h2 className="font-heading text-2xl font-bold mb-6">Send a message</h2>
+          <div className="grid lg:grid-cols-2 gap-16 mt-16">
+            {/* Left — info */}
+            <div>
+              <div className="overflow-hidden" style={{ borderRadius: 8, aspectRatio: "3/4", maxWidth: 360 }}>
+                <img src={expertPortrait} alt="Keshav Sharma" className="w-full h-full object-cover" />
+              </div>
+              <div className="serif-display" style={{ fontSize: 22, color: "#0a0a0a", marginTop: 20 }}>Keshav Sharma</div>
+              <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#999", marginTop: 4 }}>Founder & Lead Analyst</div>
+              <a href="tel:+919888246148" className="btn-dark mt-5" style={{ padding: "12px 24px", fontSize: 14 }}>
+                Contact Keshav
+              </a>
 
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-foreground/90 mb-1.5">
-                      Your Name <span className="text-primary">*</span>
-                    </label>
-                    <Input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="John Doe" required disabled={isSubmitting} className="bg-input border-white/10 text-foreground placeholder:text-muted-foreground/60" />
+              <div style={{ borderTop: "1px solid #e8e4de", marginTop: 36, paddingTop: 28 }} className="space-y-4">
+                {[
+                  { l: "📍", t: "South City, Ludhiana, Punjab, India" },
+                  { l: "📞", t: "+91 98882 46148" },
+                  { l: "✉", t: "info.carpricepro555@gmail.com" },
+                  { l: "🕐", t: "Mon–Sat, 9:00 AM – 7:00 PM" },
+                ].map((row) => (
+                  <div key={row.t} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, color: "#666" }}>
+                    <span style={{ marginRight: 12 }}>{row.l}</span>{row.t}
                   </div>
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-foreground/90 mb-1.5">
-                      Email Address <span className="text-primary">*</span>
-                    </label>
-                    <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="john@example.com" required disabled={isSubmitting} className="bg-input border-white/10 text-foreground placeholder:text-muted-foreground/60" />
-                  </div>
-                  <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-foreground/90 mb-1.5">
-                      Phone Number
-                    </label>
-                    <Input id="phone" name="phone" value={formData.phone} onChange={handleChange} placeholder="+91 98765 43210" disabled={isSubmitting} className="bg-input border-white/10 text-foreground placeholder:text-muted-foreground/60" />
-                  </div>
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-foreground/90 mb-1.5">
-                      Your Message <span className="text-primary">*</span>
-                    </label>
-                    <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="How can we help you?" rows={5} required disabled={isSubmitting} className="bg-input border-white/10 text-foreground placeholder:text-muted-foreground/60" />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="btn-gradient rounded-full px-7 py-3 font-semibold inline-flex items-center gap-2 disabled:opacity-60"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" /> Sending...
-                      </>
-                    ) : (
-                      "Submit Message"
-                    )}
-                  </button>
-                </form>
+                ))}
               </div>
             </div>
 
-            <div className="space-y-6">
-              <div className="surface-2 border border-white/[0.07] rounded-2xl p-6">
-                <h3 className="font-heading text-lg font-bold mb-5">Contact Information</h3>
-                <div className="space-y-4 text-sm">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold">Address</p>
-                      <p className="text-muted-foreground">South City, Ludhiana</p>
-                      <p className="text-muted-foreground">Punjab, India</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Phone className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold">Phone</p>
-                      <a href="tel:+919888246148" className="text-muted-foreground hover:text-foreground transition-colors">
-                        +91 98882 46148
-                      </a>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Mail className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold">Email</p>
-                      <p className="text-muted-foreground break-all">info.carpricepro555@gmail.com</p>
-                    </div>
-                  </div>
+            {/* Right — form */}
+            <form onSubmit={handleSubmit}>
+              <p className="eyebrow" style={{ marginBottom: 28 }}>Send a Message</p>
+              <div className="space-y-7">
+                <div>
+                  <label className="editorial-label">Your Name</label>
+                  <input name="name" value={formData.name} onChange={handleChange} placeholder="John Doe" required disabled={isSubmitting} style={inputStyle} />
                 </div>
-              </div>
-
-              <div className="surface-2 border border-white/[0.07] rounded-2xl p-6">
-                <h3 className="font-heading text-lg font-bold mb-4">Business Hours</h3>
-                <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Monday – Sunday</span>
-                  <span className="text-foreground font-medium">10:00 AM – 6:00 PM</span>
+                <div>
+                  <label className="editorial-label">Email Address</label>
+                  <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="john@example.com" required disabled={isSubmitting} style={inputStyle} />
                 </div>
+                <div>
+                  <label className="editorial-label">Your Phone</label>
+                  <input name="phone" value={formData.phone} onChange={handleChange} placeholder="+91 98765 43210" disabled={isSubmitting} style={inputStyle} />
+                </div>
+                <div>
+                  <label className="editorial-label">Your Message</label>
+                  <textarea name="message" value={formData.message} onChange={handleChange} placeholder="How can we help?" rows={4} required disabled={isSubmitting} style={{ ...inputStyle, resize: "vertical" }} />
+                </div>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#999" }}>
+                  Your information stays private. We'll only use it to respond to your inquiry.
+                </p>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full inline-flex items-center justify-center gap-2"
+                  style={{
+                    background: "#0a0a0a", color: "#fff", borderRadius: 8, padding: 16,
+                    fontFamily: "'DM Sans', sans-serif", fontSize: 15, fontWeight: 500,
+                    transition: "background 0.3s ease",
+                  }}
+                  onMouseEnter={(e) => !isSubmitting && (e.currentTarget.style.background = "linear-gradient(135deg, #FF5722, #FFA726)")}
+                  onMouseLeave={(e) => (e.currentTarget.style.background = "#0a0a0a")}
+                >
+                  {isSubmitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</> : "Send Message →"}
+                </button>
               </div>
-            </div>
+            </form>
           </div>
         </div>
       </main>
