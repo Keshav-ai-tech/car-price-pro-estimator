@@ -26,7 +26,7 @@ const AboutUs = () => {
         <section style={{ padding: "60px 0" }}>
           <div className="car-container">
             <div className="overflow-hidden" style={{ borderRadius: 12, aspectRatio: "21/9" }}>
-              <img src={aboutHero} alt="CarPricePro showroom" className="w-full h-full object-cover" />
+              <img src={aboutHero} alt="CarPricePro showroom" className="w-full h-full object-cover" loading="lazy" decoding="async" />
             </div>
           </div>
         </section>
