@@ -133,6 +133,8 @@ const Hero = () => {
             style={{ filter: "saturate(1.05)" }}
             width={896}
             height={1344}
+            fetchPriority="high"
+            decoding="async"
           />
           {/* warm overlay */}
           <div
