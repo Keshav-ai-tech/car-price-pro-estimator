@@ -602,14 +602,14 @@ const BlogSection = () => {
           <h2 className="serif-display" style={{ fontSize: "clamp(36px, 5vw, 56px)", color: "#0a0a0a", lineHeight: 1.1 }}>
             From Our Journal
           </h2>
-          <a href="#" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#FF5722", fontWeight: 500, display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <Link to="/articles" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#FF5722", fontWeight: 500, display: "inline-flex", alignItems: "center", gap: 6 }}>
             Read All Articles <ArrowUpRight className="w-4 h-4" />
-          </a>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {articles.map((a) => (
-            <a key={a.title} href="#" className="group block">
+          {articles.map((a, idx) => (
+            <Link key={a.title} to={`/articles#${idx}`} className="group block">
               <div className="overflow-hidden" style={{ aspectRatio: "4/5", background: "#f8f6f2" }}>
                 <img src={a.img} alt={a.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
               </div>
@@ -622,7 +622,7 @@ const BlogSection = () => {
               >
                 {a.title}
               </h3>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
