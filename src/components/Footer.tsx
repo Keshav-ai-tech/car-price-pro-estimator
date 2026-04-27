@@ -1,46 +1,179 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { ArrowUpRight, Mail, Phone, MapPin, Instagram, Facebook, Twitter, Linkedin, ArrowRight } from "lucide-react";
 
 const Footer = () => {
+  const year = new Date().getFullYear();
+
+  const linkStyle: React.CSSProperties = {
+    fontFamily: "'DM Sans', sans-serif",
+    fontSize: 14,
+    color: "#666",
+    transition: "color 0.2s ease",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 6,
+  };
+
+  const handleHover = (e: React.MouseEvent<HTMLElement>, on: boolean) => {
+    (e.currentTarget as HTMLElement).style.color = on ? "#FF5722" : "#666";
+  };
+
   return (
-    <footer style={{ background: "#ffffff", borderTop: "1px solid #e8e4de" }} className="pt-16 pb-8">
-      <div className="car-container">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-10">
+    <footer style={{ background: "#0f0f0d", color: "#fff" }} className="relative overflow-hidden">
+      {/* Top accent line */}
+      <div
+        style={{
+          height: 1,
+          background: "linear-gradient(90deg, transparent, rgba(255,87,34,0.5), transparent)",
+        }}
+      />
+
+      {/* Big editorial CTA */}
+      <section style={{ padding: "80px 0 60px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+        <div className="car-container grid lg:grid-cols-[1.3fr_1fr] gap-10 items-end">
+          <h2
+            className="serif-display"
+            style={{
+              fontSize: "clamp(40px, 5.5vw, 72px)",
+              lineHeight: 1.05,
+              letterSpacing: "-1.5px",
+              color: "#fff",
+            }}
+          >
+            Know your car's<br />
+            <span
+              style={{
+                background: "linear-gradient(135deg, #FF5722, #FFA726)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                fontStyle: "italic",
+              }}
+            >
+              true value.
+            </span>
+          </h2>
+          <div className="flex flex-col items-start lg:items-end gap-5">
+            <p
+              style={{
+                fontFamily: "'DM Sans', sans-serif",
+                fontSize: 16,
+                color: "#aaa",
+                fontWeight: 300,
+                lineHeight: 1.7,
+                maxWidth: 360,
+              }}
+            >
+              Free, instant, and built specifically for the Indian market.
+            </p>
+            <Link
+              to="/"
+              onClick={() => {
+                setTimeout(() => {
+                  const el = document.getElementById("valuation-form");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                }, 100);
+              }}
+              className="btn-gradient"
+              style={{ padding: "14px 30px", fontSize: 14 }}
+            >
+              Get Free Valuation <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Main grid */}
+      <section style={{ padding: "70px 0 50px" }}>
+        <div className="car-container grid grid-cols-2 md:grid-cols-12 gap-10">
           {/* Brand */}
-          <div className="col-span-2 space-y-4">
+          <div className="col-span-2 md:col-span-4 space-y-5">
             <Link to="/" className="flex items-end gap-0">
-              <span className="serif-display" style={{ fontSize: 28, color: "#0a0a0a", letterSpacing: "-0.04em", lineHeight: 1 }}>
+              <span
+                className="serif-display"
+                style={{ fontSize: 32, color: "#fff", letterSpacing: "-0.04em", lineHeight: 1 }}
+              >
                 CarPrice
               </span>
-              <span className="serif-display" style={{ fontSize: 28, color: "#FF5722", letterSpacing: "-0.04em", lineHeight: 1 }}>
+              <span
+                className="serif-display"
+                style={{ fontSize: 32, color: "#FF5722", letterSpacing: "-0.04em", lineHeight: 1 }}
+              >
                 Pro
               </span>
-              <sup style={{ fontSize: 10, color: "#999", marginLeft: 2, marginBottom: 8 }}>®</sup>
+              <sup style={{ fontSize: 11, color: "#888", marginLeft: 3, marginBottom: 8 }}>®</sup>
             </Link>
-            <p style={{ color: "#666", fontSize: 14, maxWidth: 360, lineHeight: 1.6 }}>
-              India's most trusted car valuation platform. Built for honest pricing.
+            <p
+              style={{
+                fontFamily: "'DM Sans', sans-serif",
+                fontSize: 14,
+                color: "#888",
+                lineHeight: 1.7,
+                maxWidth: 320,
+              }}
+            >
+              India's most trusted car valuation platform. Built for honest pricing, backed by real market data.
             </p>
-            <p style={{ color: "#999", fontSize: 13, marginTop: 8 }}>
-              South City, Ludhiana, Punjab, India
-            </p>
+
+            {/* Social */}
+            <div className="flex items-center gap-3 pt-2">
+              {[
+                { Icon: Instagram, href: "#", label: "Instagram" },
+                { Icon: Facebook, href: "#", label: "Facebook" },
+                { Icon: Twitter, href: "#", label: "Twitter" },
+                { Icon: Linkedin, href: "#", label: "LinkedIn" },
+              ].map(({ Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="grid place-items-center transition-all"
+                  style={{
+                    width: 38,
+                    height: 38,
+                    borderRadius: "50%",
+                    border: "1px solid rgba(255,255,255,0.12)",
+                    color: "#aaa",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = "#FF5722";
+                    e.currentTarget.style.borderColor = "#FF5722";
+                    e.currentTarget.style.color = "#fff";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "transparent";
+                    e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)";
+                    e.currentTarget.style.color = "#aaa";
+                  }}
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Navigate */}
-          <div>
-            <p className="eyebrow" style={{ marginBottom: 18 }}>Navigate</p>
+          <div className="md:col-span-2">
+            <p
+              className="eyebrow"
+              style={{ marginBottom: 22, color: "#fff", opacity: 0.6 }}
+            >
+              Navigate
+            </p>
             <ul className="space-y-3">
               {[
                 { to: "/", l: "Home" },
                 { to: "/brands", l: "All Brands" },
+                { to: "/articles", l: "Articles" },
                 { to: "/about", l: "About Us" },
                 { to: "/contact", l: "Contact" },
               ].map((i) => (
                 <li key={i.to}>
                   <Link
                     to={i.to}
-                    style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#666" }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = "#FF5722")}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = "#666")}
+                    style={linkStyle}
+                    onMouseEnter={(e) => handleHover(e, true)}
+                    onMouseLeave={(e) => handleHover(e, false)}
                   >
                     {i.l}
                   </Link>
@@ -50,61 +183,96 @@ const Footer = () => {
           </div>
 
           {/* Top Brands */}
-          <div>
-            <p className="eyebrow" style={{ marginBottom: 18 }}>Top Brands</p>
+          <div className="md:col-span-2">
+            <p className="eyebrow" style={{ marginBottom: 22, color: "#fff", opacity: 0.6 }}>
+              Top Brands
+            </p>
             <ul className="space-y-3">
               {["Maruti Suzuki", "Hyundai", "Tata Motors", "Honda", "Toyota"].map((b) => (
                 <li key={b}>
                   <Link
                     to="/brands"
-                    style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#666" }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = "#FF5722")}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = "#666")}
+                    style={linkStyle}
+                    onMouseEnter={(e) => handleHover(e, true)}
+                    onMouseLeave={(e) => handleHover(e, false)}
                   >
                     {b}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to="/brands" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#FF5722", fontWeight: 500 }}>
-                  View All →
+                <Link
+                  to="/brands"
+                  style={{ ...linkStyle, color: "#FF5722", fontWeight: 500 }}
+                >
+                  View All <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </li>
             </ul>
           </div>
 
           {/* Contact */}
-          <div className="col-span-2 md:col-span-1">
-            <p className="eyebrow" style={{ marginBottom: 18 }}>Get In Touch</p>
-            <ul className="space-y-3" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#666" }}>
-              <li>South City, Ludhiana, Punjab</li>
-              <li>
-                <a href="tel:+919888246148" className="hover:text-orange-brand transition-colors" style={{ color: "#666" }}>
+          <div className="col-span-2 md:col-span-4">
+            <p className="eyebrow" style={{ marginBottom: 22, color: "#fff", opacity: 0.6 }}>
+              Get In Touch
+            </p>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#aaa", lineHeight: 1.6 }}>
+                <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "#FF5722" }} />
+                <span>South City, Ludhiana, Punjab, India</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="w-4 h-4 flex-shrink-0" style={{ color: "#FF5722" }} />
+                <a
+                  href="tel:+919888246148"
+                  style={{ ...linkStyle, color: "#aaa" }}
+                  onMouseEnter={(e) => handleHover(e, true)}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#aaa")}
+                >
                   +91 98882 46148
                 </a>
               </li>
-              <li className="break-all">
-                <a href="mailto:info.carpricepro555@gmail.com" style={{ color: "#666" }}>
+              <li className="flex items-center gap-3">
+                <Mail className="w-4 h-4 flex-shrink-0" style={{ color: "#FF5722" }} />
+                <a
+                  href="mailto:info.carpricepro555@gmail.com"
+                  style={{ ...linkStyle, color: "#aaa" }}
+                  className="break-all"
+                  onMouseEnter={(e) => handleHover(e, true)}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#aaa")}
+                >
                   info.carpricepro555@gmail.com
                 </a>
               </li>
-              <li>Mon–Sat, 9 AM – 7 PM</li>
+              <li
+                style={{
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: 13,
+                  color: "#666",
+                  paddingTop: 4,
+                }}
+              >
+                Mon – Sat · 9 AM to 7 PM IST
+              </li>
             </ul>
           </div>
         </div>
+      </section>
 
+      {/* Bottom strip */}
+      <section style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
         <div
-          style={{ borderTop: "1px solid #e8e4de", paddingTop: 24 }}
-          className="flex flex-col md:flex-row justify-between items-center gap-3"
+          className="car-container py-6 flex flex-col md:flex-row justify-between items-center gap-3"
         >
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#999" }}>
-            © {new Date().getFullYear()} CarPricePro. All rights reserved.
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#666" }}>
+            © {year} CarPricePro. All rights reserved.
           </p>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#999" }}>
-            Created by Keshav Sharma · Made in India 🇮🇳
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#666" }}>
+            Created by{" "}
+            <span style={{ color: "#fff", fontWeight: 500 }}>Keshav Sharma</span> · Made in India 🇮🇳
           </p>
         </div>
-      </div>
+      </section>
     </footer>
   );
 };
