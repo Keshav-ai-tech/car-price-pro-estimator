@@ -118,14 +118,16 @@ const Footer = () => {
             {/* Social */}
             <div className="flex items-center gap-3 pt-2">
               {[
-                { Icon: Instagram, href: "#", label: "Instagram" },
-                { Icon: Facebook, href: "#", label: "Facebook" },
-                { Icon: Twitter, href: "#", label: "Twitter" },
-                { Icon: Linkedin, href: "#", label: "LinkedIn" },
+                { Icon: Instagram, href: "https://www.instagram.com/keshav_motor/", label: "Instagram" },
+                { Icon: Facebook, href: "https://facebook.com", label: "Facebook" },
+                { Icon: Twitter, href: "https://x.com", label: "Twitter" },
+                { Icon: Linkedin, href: "https://in.linkedin.com/", label: "LinkedIn" },
               ].map(({ Icon, href, label }) => (
                 <a
                   key={label}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   className="grid place-items-center transition-all"
                   style={{
