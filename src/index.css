@@ -254,6 +254,78 @@
   margin-bottom: 8px;
 }
 
+/* Editorial Tabs (form steps) */
+.editorial-form [role="tablist"],
+.editorial-tabs [role="tablist"] {
+  background: transparent !important;
+  border-bottom: 1px solid #e8e4de;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  gap: 0;
+}
+.editorial-form [role="tab"],
+.editorial-tabs [role="tab"] {
+  background: transparent !important;
+  color: #999 !important;
+  border-radius: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  padding: 14px 8px !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  box-shadow: none !important;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.editorial-form [role="tab"][data-state="active"],
+.editorial-tabs [role="tab"][data-state="active"] {
+  color: #0a0a0a !important;
+  border-bottom-color: #FF5722 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.editorial-form [role="tab"]:not([data-state="active"]):hover,
+.editorial-tabs [role="tab"]:not([data-state="active"]):hover {
+  color: #0a0a0a !important;
+}
+
+/* Editorial Labels */
+.editorial-form label {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  color: #999999 !important;
+  margin-bottom: 4px !important;
+}
+
+/* Editorial Switch — warm */
+.editorial-form [role="switch"] {
+  background: #e8e4de !important;
+  border: none !important;
+}
+.editorial-form [role="switch"][data-state="checked"] {
+  background: #FF5722 !important;
+}
+
+/* Editorial Select dropdown content (popover) */
+[data-radix-popper-content-wrapper] [role="listbox"] {
+  font-family: 'DM Sans', sans-serif;
+}
+.editorial-form [data-radix-select-trigger][aria-invalid="true"],
+.editorial-form input[aria-invalid="true"],
+.editorial-form textarea[aria-invalid="true"] {
+  border-bottom-color: hsl(var(--destructive)) !important;
+}
+
+/* Editorial progress bar fill — orange */
+.editorial-form [role="progressbar"] > div {
+  background: linear-gradient(135deg, #FF5722, #FFA726) !important;
+}
+
 /* shadcn primitive overrides for editorial form */
 .editorial-form [data-radix-select-trigger] {
   background: transparent !important;

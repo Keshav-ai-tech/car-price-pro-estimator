@@ -133,6 +133,8 @@ const Hero = () => {
             style={{ filter: "saturate(1.05)" }}
             width={896}
             height={1344}
+            fetchPriority="high"
+            decoding="async"
           />
           {/* warm overlay */}
           <div
@@ -155,6 +157,8 @@ const Hero = () => {
             src={heroCar}
             alt="Premium SUV at golden hour in Mumbai"
             className="absolute inset-0 w-full h-full object-cover"
+            decoding="async"
+            loading="eager"
           />
           <div
             className="absolute inset-x-0 bottom-0 h-2/3 pointer-events-none"

@@ -63,7 +63,7 @@ const ContactUs = () => {
             {/* Left — info */}
             <div>
               <div className="overflow-hidden" style={{ borderRadius: 8, aspectRatio: "3/4", maxWidth: 360 }}>
-                <img src={expertPortrait} alt="Keshav Sharma" className="w-full h-full object-cover" />
+                <img src={expertPortrait} alt="Keshav Sharma" className="w-full h-full object-cover" loading="lazy" decoding="async" />
               </div>
               <div className="serif-display" style={{ fontSize: 22, color: "#0a0a0a", marginTop: 20 }}>Keshav Sharma</div>
               <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#999", marginTop: 4 }}>Founder & Lead Analyst</div>
