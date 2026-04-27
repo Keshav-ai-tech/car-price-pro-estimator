@@ -4,9 +4,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import aboutHero from "@/assets/redesign/about-hero.jpg";
-import expertPortrait from "@/assets/redesign/expert-portrait.jpg";
-import avatar1 from "@/assets/redesign/avatar-1.jpg";
-import avatar2 from "@/assets/redesign/avatar-2.jpg";
 import { ArrowRight } from "lucide-react";
 
 const AboutUs = () => {
@@ -50,32 +47,6 @@ const AboutUs = () => {
               <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 16, color: "#666", fontWeight: 300, lineHeight: 1.85 }}>
                 Our mission is to empower car buyers and sellers with precise, data-driven valuations that reflect the true market value of their vehicles, eliminating the guesswork from the process.
               </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Team */}
-        <section style={{ background: "#f8f6f2", padding: "100px 0" }}>
-          <div className="car-container">
-            <div className="text-center mb-14">
-              <h2 className="serif-display" style={{ fontSize: "clamp(32px, 4vw, 48px)", color: "#0a0a0a", lineHeight: 1.1 }}>
-                The Team
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-              {[
-                { img: expertPortrait, name: "Keshav Sharma", role: "Founder & Lead Analyst" },
-                { img: avatar1, name: "Arjun Patel", role: "Head of Data Science" },
-                { img: avatar2, name: "Priya Mehta", role: "Customer Experience" },
-              ].map((m) => (
-                <div key={m.name} className="text-center">
-                  <div className="overflow-hidden mx-auto" style={{ borderRadius: 8, aspectRatio: "3/4", maxWidth: 320 }}>
-                    <img src={m.img} alt={m.name} className="w-full h-full object-cover" loading="lazy" />
-                  </div>
-                  <div className="serif-display" style={{ fontSize: 20, color: "#0a0a0a", marginTop: 18 }}>{m.name}</div>
-                  <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#999", marginTop: 4 }}>{m.role}</div>
-                </div>
-              ))}
             </div>
           </div>
         </section>
