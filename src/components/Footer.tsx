@@ -225,14 +225,24 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 flex-shrink-0" style={{ color: "#FF5722" }} />
-                <a
-                  href="tel:+919888246148"
-                  style={{ ...linkStyle, color: "#aaa" }}
-                  onMouseEnter={(e) => handleHover(e, true)}
-                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#aaa")}
-                >
-                  +91 98882 46148
-                </a>
+                <div className="flex flex-col">
+                  <a
+                    href="tel:+919888246148"
+                    style={{ ...linkStyle, color: "#aaa" }}
+                    onMouseEnter={(e) => handleHover(e, true)}
+                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#aaa")}
+                  >
+                    +91 98882 46148
+                  </a>
+                  <a
+                    href="tel:+919888124226"
+                    style={{ ...linkStyle, color: "#aaa" }}
+                    onMouseEnter={(e) => handleHover(e, true)}
+                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#aaa")}
+                  >
+                    +91 98881 24226
+                  </a>
+                </div>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 flex-shrink-0" style={{ color: "#FF5722" }} />

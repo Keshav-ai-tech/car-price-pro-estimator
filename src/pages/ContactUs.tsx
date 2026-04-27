@@ -74,7 +74,7 @@ const ContactUs = () => {
               <div style={{ borderTop: "1px solid #e8e4de", marginTop: 36, paddingTop: 28 }} className="space-y-4">
                 {[
                   { l: "📍", t: "South City, Ludhiana, Punjab, India" },
-                  { l: "📞", t: "+91 98882 46148" },
+                  { l: "📞", t: "+91 98882 46148 · +91 98881 24226" },
                   { l: "✉", t: "info.carpricepro555@gmail.com" },
                   { l: "🕐", t: "Mon–Sat, 9:00 AM – 7:00 PM" },
                 ].map((row) => (
