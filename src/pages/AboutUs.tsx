@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
-import aboutHero from "@/assets/redesign/about-hero.jpg";
+import aboutHero from "@/assets/redesign/about-hero.webp";
 import { ArrowRight } from "lucide-react";
 
 const AboutUs = () => {
