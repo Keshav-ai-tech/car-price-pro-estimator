@@ -6,12 +6,12 @@ import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { useReveal } from "@/hooks/useReveal";
 import { ArrowUpRight, Search, ArrowRight } from "lucide-react";
 
-import blog1 from "@/assets/redesign/blog-1.jpg";
-import blog2 from "@/assets/redesign/blog-2.jpg";
-import blog3 from "@/assets/redesign/blog-3.jpg";
-import blog4 from "@/assets/redesign/blog-4.jpg";
-import blog5 from "@/assets/redesign/blog-5.jpg";
-import blog6 from "@/assets/redesign/blog-6.jpg";
+import blog1 from "@/assets/redesign/blog-1.webp";
+import blog2 from "@/assets/redesign/blog-2.webp";
+import blog3 from "@/assets/redesign/blog-3.webp";
+import blog4 from "@/assets/redesign/blog-4.webp";
+import blog5 from "@/assets/redesign/blog-5.webp";
+import blog6 from "@/assets/redesign/blog-6.webp";
 
 type Article = {
   id: string;

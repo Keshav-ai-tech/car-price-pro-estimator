@@ -19,21 +19,21 @@ import {
   Check,
 } from "lucide-react";
 
-import heroCar from "@/assets/redesign/hero-car-portrait.jpg";
-import carSwift from "@/assets/redesign/car-swift.jpg";
-import carCreta from "@/assets/redesign/car-creta.jpg";
-import carNexon from "@/assets/redesign/car-nexon.jpg";
-import carCity from "@/assets/redesign/car-city.jpg";
-import carInnova from "@/assets/redesign/car-innova.jpg";
-import carScorpio from "@/assets/redesign/car-scorpio.jpg";
-import expertPortrait from "@/assets/redesign/expert-portrait.jpg";
-import blog1 from "@/assets/redesign/blog-1.jpg";
-import blog2 from "@/assets/redesign/blog-2.jpg";
-import avatar1 from "@/assets/redesign/avatar-1.jpg";
-import avatar2 from "@/assets/redesign/avatar-2.jpg";
-import avatar3 from "@/assets/redesign/avatar-3.jpg";
-import avatar4 from "@/assets/redesign/avatar-4.jpg";
-import avatar5 from "@/assets/redesign/avatar-5.jpg";
+import heroCar from "@/assets/redesign/hero-car-portrait.webp";
+import carSwift from "@/assets/redesign/car-swift.webp";
+import carCreta from "@/assets/redesign/car-creta.webp";
+import carNexon from "@/assets/redesign/car-nexon.webp";
+import carCity from "@/assets/redesign/car-city.webp";
+import carInnova from "@/assets/redesign/car-innova.webp";
+import carScorpio from "@/assets/redesign/car-scorpio.webp";
+import expertPortrait from "@/assets/redesign/expert-portrait.webp";
+import blog1 from "@/assets/redesign/blog-1.webp";
+import blog2 from "@/assets/redesign/blog-2.webp";
+import avatar1 from "@/assets/redesign/avatar-1.webp";
+import avatar2 from "@/assets/redesign/avatar-2.webp";
+import avatar3 from "@/assets/redesign/avatar-3.webp";
+import avatar4 from "@/assets/redesign/avatar-4.webp";
+import avatar5 from "@/assets/redesign/avatar-5.webp";
 
 const scrollToValuation = () => {
   const el = document.getElementById("valuation-form");

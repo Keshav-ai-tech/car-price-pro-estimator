@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useToast } from "@/hooks/use-toast";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
-import expertPortrait from "@/assets/redesign/expert-portrait.jpg";
+import expertPortrait from "@/assets/redesign/expert-portrait.webp";
 import { Loader2 } from "lucide-react";
 
 const ContactUs = () => {
