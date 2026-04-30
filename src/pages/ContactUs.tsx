@@ -5,6 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import expertPortrait from "@/assets/redesign/expert-portrait.webp";
 import { Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 const ContactUs = () => {
   useScrollToTop();
@@ -30,12 +31,18 @@ const ContactUs = () => {
     }
     setIsSubmitting(true);
     try {
-      await fetch("https://script.google.com/macros/s/AKfycbwI_LqStuc9h-xWGxYg39w0_9HNVhCxqE1UEQyfY8dT6hGJiAVw6jEgWKpF66y9bj-3iA/exec", {
-        method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(formData),
+      const { error } = await supabase.from("contact_messages").insert({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim() || null,
+        message: formData.message.trim(),
+        status: "new",
       });
+      if (error) throw error;
       toast({ title: "Message sent!", description: "We'll get back to you shortly." });
       setFormData({ name: "", email: "", phone: "", message: "" });
-    } catch {
+    } catch (err) {
+      console.error("Contact submit error:", err);
       toast({ title: "Failed to send", description: "Please try again later.", variant: "destructive" });
     } finally {
       setIsSubmitting(false);
