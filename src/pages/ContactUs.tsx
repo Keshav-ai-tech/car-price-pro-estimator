@@ -20,13 +20,19 @@ const ContactUs = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim() || !formData.message.trim()) {
       toast({ title: "Missing information", description: "Please fill all required fields.", variant: "destructive" });
       return;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
       toast({ title: "Invalid email", description: "Please enter a valid email.", variant: "destructive" });
+      return;
+    }
+    const phoneRegex = /^[6-9]\d{9}$/;
+    const phoneDigits = formData.phone.replace(/\D/g, "").slice(-10);
+    if (!phoneRegex.test(phoneDigits)) {
+      toast({ title: "Invalid phone", description: "Please enter a valid 10-digit mobile number.", variant: "destructive" });
       return;
     }
     setIsSubmitting(true);
@@ -106,7 +112,7 @@ const ContactUs = () => {
                 </div>
                 <div>
                   <label className="editorial-label">Your Phone</label>
-                  <input name="phone" value={formData.phone} onChange={handleChange} placeholder="+91 98765 43210" disabled={isSubmitting} style={inputStyle} />
+                  <input name="phone" value={formData.phone} onChange={handleChange} placeholder="+91 98765 43210" required disabled={isSubmitting} style={inputStyle} />
                 </div>
                 <div>
                   <label className="editorial-label">Your Message</label>
