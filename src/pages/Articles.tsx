@@ -1,10 +1,12 @@
 import React, { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { useReveal } from "@/hooks/useReveal";
 import { ArrowUpRight, Search, ArrowRight } from "lucide-react";
+import { sanityClient, urlFor, ARTICLES_LIST_QUERY, type ArticleListItem } from "@/lib/sanity";
 
 import blog1 from "@/assets/redesign/blog-1.webp";
 import blog2 from "@/assets/redesign/blog-2.webp";
@@ -15,17 +17,20 @@ import blog6 from "@/assets/redesign/blog-6.webp";
 
 type Article = {
   id: string;
+  slug: string;
   title: string;
   excerpt: string;
   date: string;
   readTime: string;
   category: string;
   img: string;
+  external?: boolean;
 };
 
-const ARTICLES: Article[] = [
+const STATIC_ARTICLES: Article[] = [
   {
     id: "best-price-selling-used-car",
+    slug: "best-price-selling-used-car",
     title: "How to Get the Best Price When Selling Your Used Car",
     excerpt:
       "From documentation to first impressions — a practical playbook to maximise your resale price in the Indian market.",
@@ -36,6 +41,7 @@ const ARTICLES: Article[] = [
   },
   {
     id: "what-affects-resale-value",
+    slug: "what-affects-resale-value",
     title: "What Affects Your Car's Resale Value in India?",
     excerpt:
       "Brand, segment, fuel type, ownership history — we break down the seven factors buyers actually care about.",
@@ -46,6 +52,7 @@ const ARTICLES: Article[] = [
   },
   {
     id: "pre-purchase-inspection",
+    slug: "pre-purchase-inspection",
     title: "The Complete Pre-Purchase Inspection Checklist",
     excerpt:
       "Engine, body, electronics, paperwork — the 24-point inspection every buyer should perform before paying a rupee.",
@@ -56,6 +63,7 @@ const ARTICLES: Article[] = [
   },
   {
     id: "rc-transfer-guide",
+    slug: "rc-transfer-guide",
     title: "RC Transfer in India: A Step-by-Step Guide",
     excerpt:
       "Forms, fees, timelines and common pitfalls when transferring ownership of a used vehicle across states.",
@@ -66,6 +74,7 @@ const ARTICLES: Article[] = [
   },
   {
     id: "car-loan-vs-cash",
+    slug: "car-loan-vs-cash",
     title: "Car Loan or Cash? The Smart Buyer's Calculation",
     excerpt:
       "EMI math, opportunity cost and the small print of dealer financing — what actually saves you money.",
@@ -76,6 +85,7 @@ const ARTICLES: Article[] = [
   },
   {
     id: "first-car-family-guide",
+    slug: "first-car-family-guide",
     title: "Buying Your First Family Car: What to Prioritise",
     excerpt:
       "Safety ratings, boot space, real-world mileage and after-sales — a practical framework for first-time buyers.",
@@ -88,14 +98,41 @@ const ARTICLES: Article[] = [
 
 const CATEGORIES = ["All", "Buying Guide", "Selling Guide", "Valuation", "Finance", "Documentation"];
 
+const formatMonthYear = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-IN", { year: "numeric", month: "long" });
+
 const Articles = () => {
   useScrollToTop();
   const head = useReveal<HTMLDivElement>();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState("All");
 
+  const { data: cmsArticles = [] } = useQuery({
+    queryKey: ["articles-list"],
+    queryFn: () => sanityClient.fetch<ArticleListItem[]>(ARTICLES_LIST_QUERY),
+  });
+
+  // Merge: CMS articles first (newest), then static fallback (de-dup by slug).
+  const merged: Article[] = useMemo(() => {
+    const fromCms: Article[] = cmsArticles.map((a) => ({
+      id: a._id,
+      slug: a.slug.current,
+      title: a.title,
+      excerpt: a.excerpt,
+      date: formatMonthYear(a.publishedAt),
+      readTime: a.readTime || "5 min read",
+      category: a.category,
+      img: a.mainImage
+        ? urlFor(a.mainImage).width(1000).height(1000).fit("crop").auto("format").url()
+        : blog1,
+    }));
+    const cmsSlugs = new Set(fromCms.map((a) => a.slug));
+    const staticOnly = STATIC_ARTICLES.filter((a) => !cmsSlugs.has(a.slug));
+    return [...fromCms, ...staticOnly];
+  }, [cmsArticles]);
+
   const filtered = useMemo(() => {
-    return ARTICLES.filter((a) => {
+    return merged.filter((a) => {
       const matchCat = active === "All" || a.category === active;
       const q = query.trim().toLowerCase();
       const matchQ =
@@ -105,7 +142,7 @@ const Articles = () => {
         a.category.toLowerCase().includes(q);
       return matchCat && matchQ;
     });
-  }, [query, active]);
+  }, [query, active, merged]);
 
   const featured = filtered[0];
   const rest = filtered.slice(1);
@@ -148,7 +185,7 @@ const Articles = () => {
             do this every day.
           </p>
 
-          {/* Search + categories */}
+          {/* Search */}
           <div className="mt-10 max-w-xl mx-auto">
             <div
               className="flex items-center gap-3"
@@ -201,7 +238,7 @@ const Articles = () => {
           <section style={{ padding: "80px 0 40px" }}>
             <div className="car-container">
               <Link
-                to={`#${featured.id}`}
+                to={`/articles/${featured.slug}`}
                 className="group grid lg:grid-cols-[1.2fr_1fr] gap-12 items-center"
               >
                 <div className="overflow-hidden" style={{ borderRadius: 12, aspectRatio: "4/3", background: "#f8f6f2" }}>
@@ -267,7 +304,7 @@ const Articles = () => {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
                 {rest.map((a) => (
-                  <Link key={a.id} to={`#${a.id}`} className="group block">
+                  <Link key={a.id} to={`/articles/${a.slug}`} className="group block">
                     <div
                       className="overflow-hidden"
                       style={{ aspectRatio: "4/5", background: "#f8f6f2", borderRadius: 8 }}
