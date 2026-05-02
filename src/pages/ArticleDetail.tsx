@@ -163,7 +163,7 @@ const ArticleDetail = () => {
                 )}
               </div>
 
-              {article.mainImage && (
+              {article.mainImage && (article.mainImage as { asset?: unknown }).asset && (
                 <div
                   className="mt-10 overflow-hidden"
                   style={{ borderRadius: 12, aspectRatio: "16/9", background: "#f8f6f2" }}
