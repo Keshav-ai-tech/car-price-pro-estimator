@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { sanityClient, urlFor, ARTICLE_BY_SLUG_QUERY, type ArticleFull } from "@/lib/sanity";
+import { getArticleFallbackImage } from "@/lib/articleFallbacks";
 import { ArrowLeft } from "lucide-react";
 
 const formatDate = (iso?: string) =>
@@ -163,18 +164,24 @@ const ArticleDetail = () => {
                 )}
               </div>
 
-              {article.mainImage && (article.mainImage as { asset?: unknown }).asset && (
-                <div
-                  className="mt-10 overflow-hidden"
-                  style={{ borderRadius: 12, aspectRatio: "16/9", background: "#f8f6f2" }}
-                >
-                  <img
-                    src={urlFor(article.mainImage).width(1400).auto("format").url()}
-                    alt={article.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              )}
+              {(() => {
+                const heroSrc =
+                  article.mainImage && (article.mainImage as { asset?: unknown }).asset
+                    ? urlFor(article.mainImage).width(1400).auto("format").url()
+                    : getArticleFallbackImage(article.slug?.current);
+                return (
+                  <div
+                    className="mt-10 overflow-hidden"
+                    style={{ borderRadius: 12, aspectRatio: "16/9", background: "#f8f6f2" }}
+                  >
+                    <img
+                      src={heroSrc}
+                      alt={article.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                );
+              })()}
 
               <p
                 className="mt-10"

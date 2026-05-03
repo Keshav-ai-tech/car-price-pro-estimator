@@ -7,6 +7,7 @@ import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { useReveal } from "@/hooks/useReveal";
 import { ArrowUpRight, Search, ArrowRight } from "lucide-react";
 import { sanityClient, urlFor, ARTICLES_LIST_QUERY, type ArticleListItem } from "@/lib/sanity";
+import { getArticleFallbackImage } from "@/lib/articleFallbacks";
 
 import blog1 from "@/assets/redesign/blog-1.webp";
 import blog2 from "@/assets/redesign/blog-2.webp";
@@ -125,7 +126,7 @@ const Articles = () => {
       img:
         a.mainImage && (a.mainImage as { asset?: unknown }).asset
           ? urlFor(a.mainImage).width(1000).height(1000).fit("crop").auto("format").url()
-          : blog1,
+          : getArticleFallbackImage(a.slug.current),
     }));
     const cmsSlugs = new Set(fromCms.map((a) => a.slug));
     const staticOnly = STATIC_ARTICLES.filter((a) => !cmsSlugs.has(a.slug));
