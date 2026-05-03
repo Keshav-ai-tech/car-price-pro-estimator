@@ -95,12 +95,66 @@ const ArticleDetail = () => {
     enabled: !!slug,
   });
 
-  // SEO
+  // SEO: title, description, OG/Twitter, canonical, JSON-LD
   useEffect(() => {
     if (!article) return;
-    document.title = `${article.title} | CarPricePro`;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute("content", article.excerpt.slice(0, 160));
+
+    const title = `${article.title} | CarPricePro`;
+    const description = article.excerpt.slice(0, 160);
+    const ogImage =
+      article.mainImage && (article.mainImage as { asset?: unknown }).asset
+        ? urlFor(article.mainImage).width(1200).height(630).fit("crop").url()
+        : `${window.location.origin}${getArticleFallbackImage(article.slug?.current)}`;
+    const url = window.location.href;
+
+    document.title = title;
+
+    const setMeta = (selector: string, attr: string, name: string, content: string) => {
+      let el = document.head.querySelector<HTMLMetaElement>(selector);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, name);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    };
+
+    setMeta('meta[name="description"]', "name", "description", description);
+    setMeta('meta[property="og:title"]', "property", "og:title", title);
+    setMeta('meta[property="og:description"]', "property", "og:description", description);
+    setMeta('meta[property="og:image"]', "property", "og:image", ogImage);
+    setMeta('meta[property="og:type"]', "property", "og:type", "article");
+    setMeta('meta[property="og:url"]', "property", "og:url", url);
+    setMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
+    setMeta('meta[name="twitter:title"]', "name", "twitter:title", title);
+    setMeta('meta[name="twitter:description"]', "name", "twitter:description", description);
+    setMeta('meta[name="twitter:image"]', "name", "twitter:image", ogImage);
+
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", url);
+
+    const ldId = "article-jsonld";
+    document.getElementById(ldId)?.remove();
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.id = ldId;
+    ld.text = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: article.title,
+      description,
+      image: [ogImage],
+      datePublished: article.publishedAt,
+      author: { "@type": "Person", name: article.author || "Keshav Sharma" },
+      publisher: { "@type": "Organization", name: "CarPricePro" },
+      mainEntityOfPage: url,
+    });
+    document.head.appendChild(ld);
   }, [article]);
 
   return (
