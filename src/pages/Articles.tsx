@@ -108,7 +108,7 @@ const Articles = () => {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState("All");
 
-  const { data: cmsArticles = [] } = useQuery({
+  const { data: cmsArticles = [], isLoading } = useQuery({
     queryKey: ["articles-list"],
     queryFn: () => sanityClient.fetch<ArticleListItem[]>(ARTICLES_LIST_QUERY),
   });
@@ -296,7 +296,36 @@ const Articles = () => {
         {/* Grid */}
         <section style={{ padding: "40px 0 100px" }}>
           <div className="car-container">
-            {rest.length === 0 && !featured ? (
+            <div
+              className="flex items-baseline justify-between mb-10"
+              style={{ borderTop: "1px solid #e8e4de", paddingTop: 30 }}
+            >
+              <span className="eyebrow">More articles</span>
+              <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#999" }}>
+                {isLoading
+                  ? "Loading…"
+                  : `${filtered.length} article${filtered.length === 1 ? "" : "s"}`}
+              </span>
+            </div>
+            {isLoading ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i}>
+                    <div
+                      style={{
+                        aspectRatio: "4/5",
+                        background: "#f3efe9",
+                        borderRadius: 8,
+                        animation: "pulse 1.5s ease-in-out infinite",
+                      }}
+                    />
+                    <div style={{ height: 14, width: "40%", background: "#f3efe9", marginTop: 22, borderRadius: 4 }} />
+                    <div style={{ height: 22, width: "85%", background: "#f3efe9", marginTop: 12, borderRadius: 4 }} />
+                    <div style={{ height: 14, width: "95%", background: "#f3efe9", marginTop: 10, borderRadius: 4 }} />
+                  </div>
+                ))}
+              </div>
+            ) : rest.length === 0 && !featured ? (
               <div
                 className="text-center py-20"
                 style={{ fontFamily: "'DM Sans', sans-serif", color: "#666" }}
