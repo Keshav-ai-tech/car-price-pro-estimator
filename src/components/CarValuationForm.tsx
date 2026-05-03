@@ -12,7 +12,7 @@ import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import ValuationResult from "./ValuationResult";
 import LeadGenerationModal from "./LeadGenerationModal";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase, SESSION_ID } from "@/integrations/supabase/client";
 import { 
   carMakes, 
   getModelsByMake, 
@@ -116,7 +116,8 @@ const CarValuationForm = () => {
   const leadModalTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const sessionIdRef = useRef<string>(crypto.randomUUID());
+  // Must match the x-session-id header on the supabase client (RLS enforced).
+  const sessionIdRef = useRef<string>(SESSION_ID);
   const autoSavePendingRef = useRef<boolean>(false);
   
   // Auto-save message fade out
@@ -725,7 +726,8 @@ const CarValuationForm = () => {
     if (leadModalTimerRef.current) {
       clearTimeout(leadModalTimerRef.current);
     }
-    sessionIdRef.current = crypto.randomUUID();
+    // Keep the same session id so the new draft remains writable under RLS.
+    sessionIdRef.current = SESSION_ID;
   };
 
   if (valuationResult && !isEditing) {
