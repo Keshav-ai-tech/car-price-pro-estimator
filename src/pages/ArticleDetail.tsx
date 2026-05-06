@@ -164,7 +164,7 @@ const ArticleDetail = () => {
         <article className="car-container" style={{ maxWidth: 760, paddingBottom: 100 }}>
           <Link
             to="/articles"
-            className="inline-flex items-center gap-2 mb-8"
+            className="flex items-center gap-2 mb-8 w-fit"
             style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#666" }}
           >
             <ArrowLeft className="w-4 h-4" /> All articles
@@ -232,6 +232,11 @@ const ArticleDetail = () => {
                       src={heroSrc}
                       alt={article.title}
                       className="w-full h-full object-cover"
+                      width={1400}
+                      height={788}
+                      decoding="async"
+                      // @ts-expect-error fetchpriority is valid
+                      fetchpriority="high"
                     />
                   </div>
                 );
