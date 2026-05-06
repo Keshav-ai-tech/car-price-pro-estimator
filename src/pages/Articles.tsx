@@ -112,6 +112,7 @@ const Articles = () => {
   const { data: cmsArticles = [], isLoading } = useQuery({
     queryKey: ["articles-list"],
     queryFn: () => sanityClient.fetch<ArticleListItem[]>(ARTICLES_LIST_QUERY),
+    staleTime: 5 * 60 * 1000,
   });
 
   // Merge: CMS articles first (newest), then static fallback (de-dup by title-slug).
