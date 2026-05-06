@@ -164,12 +164,11 @@ const ArticleDetail = () => {
         <article className="car-container" style={{ maxWidth: 760, paddingBottom: 100 }}>
           <Link
             to="/articles"
-            className="inline-flex items-center gap-2 mb-8 w-fit"
-            style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#666", display: "inline-flex" }}
+            className="flex items-center gap-2 mb-8 w-fit"
+            style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#666" }}
           >
             <ArrowLeft className="w-4 h-4" /> All articles
           </Link>
-          <div style={{ height: 1 }} aria-hidden />
 
           {isLoading && (
             <div style={{ fontFamily: "'DM Sans', sans-serif", color: "#666" }}>Loading…</div>
