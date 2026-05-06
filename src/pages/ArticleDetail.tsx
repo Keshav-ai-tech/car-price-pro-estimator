@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { sanityClient, urlFor, ARTICLE_BY_SLUG_QUERY, type ArticleFull } from "@/lib/sanity";
 import { getArticleFallbackImage } from "@/lib/articleFallbacks";
+import { resolveLegacySlug } from "@/lib/articleSlug";
 import { ArrowLeft } from "lucide-react";
 
 const formatDate = (iso?: string) =>
