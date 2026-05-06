@@ -8,6 +8,7 @@ import { useReveal } from "@/hooks/useReveal";
 import { ArrowUpRight, Search, ArrowRight } from "lucide-react";
 import { sanityClient, urlFor, ARTICLES_LIST_QUERY, type ArticleListItem } from "@/lib/sanity";
 import { getArticleFallbackImage } from "@/lib/articleFallbacks";
+import { toPublicSlug } from "@/lib/articleSlug";
 
 import blog1 from "@/assets/redesign/blog-1.webp";
 import blog2 from "@/assets/redesign/blog-2.webp";
