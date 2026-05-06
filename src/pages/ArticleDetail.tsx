@@ -191,7 +191,7 @@ const ArticleDetail = () => {
 
           {article && (
             <>
-              <span className="eyebrow">{article.category}</span>
+              <span className="eyebrow" style={{ display: "block", marginTop: 8 }}>{article.category}</span>
               <h1
                 className="serif-display mt-4"
                 style={{
