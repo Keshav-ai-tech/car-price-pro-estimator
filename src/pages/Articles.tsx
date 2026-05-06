@@ -348,6 +348,9 @@ const Articles = () => {
                         alt={a.title}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
+                        decoding="async"
+                        width={800}
+                        height={1000}
                       />
                     </div>
                     <p className="eyebrow" style={{ marginTop: 22, marginBottom: 10 }}>
