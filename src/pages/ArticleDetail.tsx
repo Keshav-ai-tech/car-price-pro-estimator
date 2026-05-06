@@ -232,6 +232,11 @@ const ArticleDetail = () => {
                       src={heroSrc}
                       alt={article.title}
                       className="w-full h-full object-cover"
+                      width={1400}
+                      height={788}
+                      decoding="async"
+                      // @ts-expect-error fetchpriority is valid
+                      fetchpriority="high"
                     />
                   </div>
                 );
