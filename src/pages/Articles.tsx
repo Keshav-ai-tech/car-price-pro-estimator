@@ -8,6 +8,7 @@ import { useReveal } from "@/hooks/useReveal";
 import { ArrowUpRight, Search, ArrowRight } from "lucide-react";
 import { sanityClient, urlFor, ARTICLES_LIST_QUERY, type ArticleListItem } from "@/lib/sanity";
 import { getArticleFallbackImage } from "@/lib/articleFallbacks";
+import { toPublicSlug } from "@/lib/articleSlug";
 
 import blog1 from "@/assets/redesign/blog-1.webp";
 import blog2 from "@/assets/redesign/blog-2.webp";
@@ -111,13 +112,14 @@ const Articles = () => {
   const { data: cmsArticles = [], isLoading } = useQuery({
     queryKey: ["articles-list"],
     queryFn: () => sanityClient.fetch<ArticleListItem[]>(ARTICLES_LIST_QUERY),
+    staleTime: 5 * 60 * 1000,
   });
 
-  // Merge: CMS articles first (newest), then static fallback (de-dup by slug).
+  // Merge: CMS articles first (newest), then static fallback (de-dup by title-slug).
   const merged: Article[] = useMemo(() => {
     const fromCms: Article[] = cmsArticles.map((a) => ({
       id: a._id,
-      slug: a.slug.current,
+      slug: toPublicSlug(a.slug.current, a.title),
       title: a.title,
       excerpt: a.excerpt,
       date: formatMonthYear(a.publishedAt),
@@ -125,11 +127,13 @@ const Articles = () => {
       category: a.category,
       img:
         a.mainImage && (a.mainImage as { asset?: unknown }).asset
-          ? urlFor(a.mainImage).width(1000).height(1000).fit("crop").auto("format").url()
+          ? urlFor(a.mainImage).width(800).height(1000).fit("crop").auto("format").quality(75).url()
           : getArticleFallbackImage(a.slug.current),
     }));
     const cmsSlugs = new Set(fromCms.map((a) => a.slug));
-    const staticOnly = STATIC_ARTICLES.filter((a) => !cmsSlugs.has(a.slug));
+    const staticOnly = STATIC_ARTICLES
+      .map((a) => ({ ...a, slug: toPublicSlug(a.slug, a.title) }))
+      .filter((a) => !cmsSlugs.has(a.slug));
     return [...fromCms, ...staticOnly];
   }, [cmsArticles]);
 
@@ -345,6 +349,9 @@ const Articles = () => {
                         alt={a.title}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
+                        decoding="async"
+                        width={800}
+                        height={1000}
                       />
                     </div>
                     <p className="eyebrow" style={{ marginTop: 22, marginBottom: 10 }}>

@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { sanityClient, urlFor, ARTICLE_BY_SLUG_QUERY, type ArticleFull } from "@/lib/sanity";
 import { getArticleFallbackImage } from "@/lib/articleFallbacks";
+import { resolveLegacySlug } from "@/lib/articleSlug";
 import { ArrowLeft } from "lucide-react";
 
 const formatDate = (iso?: string) =>
@@ -88,11 +89,13 @@ const ptComponents: PortableTextComponents = {
 const ArticleDetail = () => {
   useScrollToTop();
   const { slug } = useParams<{ slug: string }>();
+  const legacySlug = slug ? resolveLegacySlug(slug) : undefined;
 
   const { data: article, isLoading, error } = useQuery({
-    queryKey: ["article", slug],
-    queryFn: () => sanityClient.fetch<ArticleFull | null>(ARTICLE_BY_SLUG_QUERY, { slug }),
-    enabled: !!slug,
+    queryKey: ["article", legacySlug],
+    queryFn: () => sanityClient.fetch<ArticleFull | null>(ARTICLE_BY_SLUG_QUERY, { slug: legacySlug }),
+    enabled: !!legacySlug,
+    staleTime: 5 * 60 * 1000,
   });
 
   // SEO: title, description, OG/Twitter, canonical, JSON-LD
