@@ -114,11 +114,11 @@ const Articles = () => {
     queryFn: () => sanityClient.fetch<ArticleListItem[]>(ARTICLES_LIST_QUERY),
   });
 
-  // Merge: CMS articles first (newest), then static fallback (de-dup by slug).
+  // Merge: CMS articles first (newest), then static fallback (de-dup by title-slug).
   const merged: Article[] = useMemo(() => {
     const fromCms: Article[] = cmsArticles.map((a) => ({
       id: a._id,
-      slug: a.slug.current,
+      slug: toPublicSlug(a.slug.current, a.title),
       title: a.title,
       excerpt: a.excerpt,
       date: formatMonthYear(a.publishedAt),
@@ -126,11 +126,13 @@ const Articles = () => {
       category: a.category,
       img:
         a.mainImage && (a.mainImage as { asset?: unknown }).asset
-          ? urlFor(a.mainImage).width(1000).height(1000).fit("crop").auto("format").url()
+          ? urlFor(a.mainImage).width(800).height(1000).fit("crop").auto("format").quality(75).url()
           : getArticleFallbackImage(a.slug.current),
     }));
     const cmsSlugs = new Set(fromCms.map((a) => a.slug));
-    const staticOnly = STATIC_ARTICLES.filter((a) => !cmsSlugs.has(a.slug));
+    const staticOnly = STATIC_ARTICLES
+      .map((a) => ({ ...a, slug: toPublicSlug(a.slug, a.title) }))
+      .filter((a) => !cmsSlugs.has(a.slug));
     return [...fromCms, ...staticOnly];
   }, [cmsArticles]);
 
