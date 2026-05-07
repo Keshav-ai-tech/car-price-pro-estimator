@@ -270,6 +270,8 @@ const Articles = () => {
                 <div className="overflow-hidden" style={{ borderRadius: 12, aspectRatio: "4/3", background: "#f8f6f2" }}>
                   <img
                     src={featured.img}
+                    srcSet={featured.imgFeaturedSrcSet}
+                    sizes="(min-width: 1024px) 60vw, 100vw"
                     alt={featured.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     width={1200}
