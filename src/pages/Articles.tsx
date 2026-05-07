@@ -373,6 +373,8 @@ const Articles = () => {
                     >
                       <img
                         src={a.img}
+                        srcSet={a.imgSrcSet}
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                         alt={a.title}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
