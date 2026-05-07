@@ -228,10 +228,15 @@ const ArticleDetail = () => {
               </div>
 
               {(() => {
-                const heroSrc =
-                  article.mainImage && (article.mainImage as { asset?: unknown }).asset
-                    ? urlFor(article.mainImage).width(1400).auto("format").url()
-                    : getArticleFallbackImage(article.slug?.current);
+                const hasCms = article.mainImage && (article.mainImage as { asset?: unknown }).asset;
+                const heroSrc = hasCms
+                  ? urlFor(article.mainImage).width(1400).auto("format").quality(72).url()
+                  : getArticleFallbackImage(article.slug?.current);
+                const heroSrcSet = hasCms
+                  ? [600, 900, 1200, 1600, 2000]
+                      .map((w) => `${urlFor(article.mainImage).width(w).auto("format").quality(72).url()} ${w}w`)
+                      .join(", ")
+                  : undefined;
                 return (
                   <div
                     className="mt-10 overflow-hidden"
@@ -239,6 +244,8 @@ const ArticleDetail = () => {
                   >
                     <img
                       src={heroSrc}
+                      srcSet={heroSrcSet}
+                      sizes="(min-width: 1024px) 900px, 100vw"
                       alt={article.title}
                       className="w-full h-full object-cover"
                       width={1400}
