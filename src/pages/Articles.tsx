@@ -127,8 +127,26 @@ const Articles = () => {
       category: a.category,
       img:
         a.mainImage && (a.mainImage as { asset?: unknown }).asset
-          ? urlFor(a.mainImage).width(800).height(1000).fit("crop").auto("format").quality(75).url()
+          ? urlFor(a.mainImage).width(800).height(1000).fit("crop").auto("format").quality(70).url()
           : getArticleFallbackImage(a.slug.current),
+      imgSrcSet:
+        a.mainImage && (a.mainImage as { asset?: unknown }).asset
+          ? [400, 600, 800, 1200]
+              .map(
+                (w) =>
+                  `${urlFor(a.mainImage).width(w).height(Math.round(w * 1.25)).fit("crop").auto("format").quality(70).url()} ${w}w`,
+              )
+              .join(", ")
+          : undefined,
+      imgFeaturedSrcSet:
+        a.mainImage && (a.mainImage as { asset?: unknown }).asset
+          ? [600, 900, 1200, 1600]
+              .map(
+                (w) =>
+                  `${urlFor(a.mainImage).width(w).height(Math.round(w * 0.75)).fit("crop").auto("format").quality(72).url()} ${w}w`,
+              )
+              .join(", ")
+          : undefined,
     }));
     const cmsSlugs = new Set(fromCms.map((a) => a.slug));
     const staticOnly = STATIC_ARTICLES
