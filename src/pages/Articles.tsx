@@ -26,8 +26,6 @@ type Article = {
   readTime: string;
   category: string;
   img: string;
-  imgSrcSet?: string;
-  imgFeaturedSrcSet?: string;
   external?: boolean;
 };
 
@@ -129,26 +127,8 @@ const Articles = () => {
       category: a.category,
       img:
         a.mainImage && (a.mainImage as { asset?: unknown }).asset
-          ? urlFor(a.mainImage).width(800).height(1000).fit("crop").auto("format").quality(70).url()
+          ? urlFor(a.mainImage).width(800).height(1000).fit("crop").auto("format").quality(75).url()
           : getArticleFallbackImage(a.slug.current),
-      imgSrcSet:
-        a.mainImage && (a.mainImage as { asset?: unknown }).asset
-          ? [400, 600, 800, 1200]
-              .map(
-                (w) =>
-                  `${urlFor(a.mainImage).width(w).height(Math.round(w * 1.25)).fit("crop").auto("format").quality(70).url()} ${w}w`,
-              )
-              .join(", ")
-          : undefined,
-      imgFeaturedSrcSet:
-        a.mainImage && (a.mainImage as { asset?: unknown }).asset
-          ? [600, 900, 1200, 1600]
-              .map(
-                (w) =>
-                  `${urlFor(a.mainImage).width(w).height(Math.round(w * 0.75)).fit("crop").auto("format").quality(72).url()} ${w}w`,
-              )
-              .join(", ")
-          : undefined,
     }));
     const cmsSlugs = new Set(fromCms.map((a) => a.slug));
     const staticOnly = STATIC_ARTICLES
@@ -270,8 +250,6 @@ const Articles = () => {
                 <div className="overflow-hidden" style={{ borderRadius: 12, aspectRatio: "4/3", background: "#f8f6f2" }}>
                   <img
                     src={featured.img}
-                    srcSet={featured.imgFeaturedSrcSet}
-                    sizes="(min-width: 1024px) 60vw, 100vw"
                     alt={featured.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     width={1200}
@@ -373,8 +351,6 @@ const Articles = () => {
                     >
                       <img
                         src={a.img}
-                        srcSet={a.imgSrcSet}
-                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                         alt={a.title}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
