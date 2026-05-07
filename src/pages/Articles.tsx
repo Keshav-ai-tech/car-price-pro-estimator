@@ -26,6 +26,8 @@ type Article = {
   readTime: string;
   category: string;
   img: string;
+  imgSrcSet?: string;
+  imgFeaturedSrcSet?: string;
   external?: boolean;
 };
 
