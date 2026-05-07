@@ -252,7 +252,12 @@ const Articles = () => {
                     src={featured.img}
                     alt={featured.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
+                    width={1200}
+                    height={900}
+                    decoding="async"
+                    loading="eager"
+                    // @ts-expect-error fetchpriority is valid
+                    fetchpriority="high"
                   />
                 </div>
                 <div>
