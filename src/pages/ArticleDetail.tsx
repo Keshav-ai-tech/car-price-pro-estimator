@@ -19,12 +19,18 @@ const ptComponents: PortableTextComponents = {
   types: {
     image: ({ value }) => {
       if (!value?.asset) return null;
+      const srcSet = [600, 900, 1200, 1600]
+        .map((w) => `${urlFor(value).width(w).auto("format").quality(72).url()} ${w}w`)
+        .join(", ");
       return (
         <img
-          src={urlFor(value).width(1200).auto("format").url()}
+          src={urlFor(value).width(1200).auto("format").quality(75).url()}
+          srcSet={srcSet}
+          sizes="(min-width: 1024px) 800px, 100vw"
           alt={value.alt || ""}
           className="my-8 w-full rounded-lg"
           loading="lazy"
+          decoding="async"
         />
       );
     },
