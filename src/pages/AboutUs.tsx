@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
+import { useCanonical } from "@/hooks/useCanonical";
 import aboutHero from "@/assets/redesign/about-hero.webp";
 import { ArrowRight } from "lucide-react";
 

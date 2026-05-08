@@ -1,10 +1,11 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { useReveal } from "@/hooks/useReveal";
+import { useCanonical } from "@/hooks/useCanonical";
 import { ArrowUpRight, Search, ArrowRight } from "lucide-react";
 import { sanityClient, urlFor, ARTICLES_LIST_QUERY, type ArticleListItem } from "@/lib/sanity";
 import { getArticleFallbackImage } from "@/lib/articleFallbacks";

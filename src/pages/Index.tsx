@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CarValuationForm from "@/components/CarValuationForm";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
+import { useCanonical } from "@/hooks/useCanonical";
 import { useReveal, useCountUp } from "@/hooks/useReveal";
 import {
   ArrowRight,
