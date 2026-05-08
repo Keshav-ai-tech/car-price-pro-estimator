@@ -9,6 +9,7 @@ import { ArrowRight } from "lucide-react";
 
 const AboutUs = () => {
   useScrollToTop();
+  useCanonical("/about");
   return (
     <div className="min-h-screen flex flex-col" style={{ background: "#ffffff", color: "#0a0a0a" }}>
       <Navbar />

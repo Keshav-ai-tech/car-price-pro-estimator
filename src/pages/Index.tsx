@@ -725,6 +725,7 @@ const CTASection = () => {
 /* ───────── PAGE ───────── */
 const Index = () => {
   useScrollToTop();
+  useCanonical("/");
   return (
     <div className="min-h-screen" style={{ background: "#ffffff", color: "#0a0a0a" }}>
       <Navbar />

@@ -38,6 +38,7 @@ const logoMap: Record<string, string> = {
 
 const AllBrands = () => {
   useScrollToTop();
+  useCanonical("/brands");
   return (
     <div className="min-h-screen flex flex-col" style={{ background: "#ffffff", color: "#0a0a0a" }}>
       <Navbar />

@@ -106,6 +106,7 @@ const formatMonthYear = (iso: string) =>
 
 const Articles = () => {
   useScrollToTop();
+  useCanonical("/articles");
   const head = useReveal<HTMLDivElement>();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState("All");

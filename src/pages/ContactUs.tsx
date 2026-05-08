@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 const ContactUs = () => {
   useScrollToTop();
+  useCanonical("/contact");
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
