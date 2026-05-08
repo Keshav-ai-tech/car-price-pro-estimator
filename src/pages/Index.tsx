@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CarValuationForm from "@/components/CarValuationForm";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
+import { useCanonical } from "@/hooks/useCanonical";
 import { useReveal, useCountUp } from "@/hooks/useReveal";
 import {
   ArrowRight,
@@ -724,6 +725,7 @@ const CTASection = () => {
 /* ───────── PAGE ───────── */
 const Index = () => {
   useScrollToTop();
+  useCanonical("/");
   return (
     <div className="min-h-screen" style={{ background: "#ffffff", color: "#0a0a0a" }}>
       <Navbar />

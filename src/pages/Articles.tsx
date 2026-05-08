@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { useReveal } from "@/hooks/useReveal";
+import { useCanonical } from "@/hooks/useCanonical";
 import { ArrowUpRight, Search, ArrowRight } from "lucide-react";
 import { sanityClient, urlFor, ARTICLES_LIST_QUERY, type ArticleListItem } from "@/lib/sanity";
 import { getArticleFallbackImage } from "@/lib/articleFallbacks";
@@ -105,6 +106,7 @@ const formatMonthYear = (iso: string) =>
 
 const Articles = () => {
   useScrollToTop();
+  useCanonical("/articles");
   const head = useReveal<HTMLDivElement>();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState("All");

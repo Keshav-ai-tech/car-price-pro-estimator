@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { carMakes } from "@/utils/carData";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
+import { useCanonical } from "@/hooks/useCanonical";
 import { ArrowRight } from "lucide-react";
 
 import marutiLogo from "@/assets/logos/maruti-logo.png";
@@ -37,6 +38,7 @@ const logoMap: Record<string, string> = {
 
 const AllBrands = () => {
   useScrollToTop();
+  useCanonical("/brands");
   return (
     <div className="min-h-screen flex flex-col" style={{ background: "#ffffff", color: "#0a0a0a" }}>
       <Navbar />

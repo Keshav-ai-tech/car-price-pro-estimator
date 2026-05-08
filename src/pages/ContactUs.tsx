@@ -3,12 +3,14 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useToast } from "@/hooks/use-toast";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
+import { useCanonical } from "@/hooks/useCanonical";
 import expertPortrait from "@/assets/redesign/expert-portrait.webp";
 import { Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 const ContactUs = () => {
   useScrollToTop();
+  useCanonical("/contact");
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
