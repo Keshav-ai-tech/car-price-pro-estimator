@@ -203,7 +203,7 @@ const getDefaultBaseValue = (isLuxury: boolean): number => {
 
 // Check if a car is considered luxury
 const isLuxuryCar = (make: string): boolean => {
-  const luxuryMakes = ['mercedes', 'bmw', 'audi', 'lexus', 'jaguar', 'land-rover', 'porsche', 'volvo', 'maserati', 'bentley', 'ferrari', 'lamborghini', 'rolls-royce'];
+  const luxuryMakes = ['mercedes', 'bmw', 'audi', 'lexus', 'jaguar', 'land-rover', 'landrover', 'porsche', 'volvo', 'maserati', 'bentley', 'ferrari', 'lamborghini', 'rolls-royce'];
   return luxuryMakes.includes(make.toLowerCase());
 };
 
