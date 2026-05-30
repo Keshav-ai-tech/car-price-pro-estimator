@@ -136,6 +136,65 @@ const baseValues: Record<string, number> = {
   "mg-astor": 12.0,
   "mg-zs-ev": 20.0,
   "mg-gloster": 35.0,
+
+  // Additional mainstream models
+  "maruti-celerio": 6.0,
+  "maruti-eeco": 6.0,
+  "hyundai-santro": 5.5,
+  "hyundai-grandi10nios": 7.0,
+  "honda-civic": 18.0,
+  "honda-cityhybrid": 20.0,
+  "toyota-corolla": 20.0,
+  "ford-mustang": 75.0,
+
+  // Lexus
+  "lexus-es": 65.0,
+  "lexus-nx": 70.0,
+  "lexus-rx": 95.0,
+  "lexus-lx": 290.0,
+  "lexus-ls": 185.0,
+  "lexus-lm": 200.0,
+
+  // Jaguar
+  "jaguar-f-pace": 75.0,
+  "jaguar-xf": 75.0,
+  "jaguar-f-type": 120.0,
+
+  // Land Rover
+  "landrover-defender": 110.0,
+  "landrover-range-rover": 250.0,
+  "landrover-rr-sport": 165.0,
+  "landrover-velar": 95.0,
+  "landrover-evoque": 75.0,
+  "landrover-discovery": 110.0,
+  "landrover-discovery-sport": 75.0,
+
+  // Porsche
+  "porsche-porsche-911": 200.0,
+  "porsche-cayenne": 140.0,
+  "porsche-macan": 95.0,
+  "porsche-panamera": 170.0,
+  "porsche-taycan": 170.0,
+  "porsche-porsche-718": 130.0,
+
+  // MINI
+  "mini-cooper": 45.0,
+  "mini-cooper-se": 55.0,
+  "mini-countryman": 55.0,
+
+  // Maserati
+  "maserati-ghibli": 150.0,
+  "maserati-levante": 175.0,
+  "maserati-quattroporte": 220.0,
+  "maserati-grecale": 145.0,
+
+  // Isuzu
+  "isuzu-dmax": 25.0,
+  "isuzu-mux": 35.0,
+
+  // Force Motors
+  "force-gurkha": 18.0,
+  "force-urbania": 25.0,
 };
 
 // Default for models not in database
