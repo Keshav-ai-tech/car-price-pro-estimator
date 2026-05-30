@@ -42,6 +42,8 @@ const logoMap: Record<string, string> = {
   bmw: bmwLogo, audi: audiLogo, volkswagen: volkswagenLogo, skoda: skodaLogo,
   renault: renaultLogo, nissan: nissanLogo, mg: mgLogo, jeep: jeepLogo,
   ford: fordLogo, citroen: citroenLogo, byd: bydLogo, volvo: volvoLogo,
+  lexus: lexusLogo, jaguar: jaguarLogo, landrover: landroverLogo, porsche: porscheLogo,
+  mini: miniLogo, maserati: maseratiLogo, isuzu: isuzuLogo, force: forceLogo,
 };
 
 const AllBrands = () => {
