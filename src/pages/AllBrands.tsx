@@ -27,6 +27,14 @@ import fordLogo from "@/assets/logos/ford-logo.png";
 import citroenLogo from "@/assets/logos/citroen-logo.png";
 import bydLogo from "@/assets/logos/byd-logo.png";
 import volvoLogo from "@/assets/logos/volvo-logo.png";
+import lexusLogo from "@/assets/logos/lexus-logo.png";
+import jaguarLogo from "@/assets/logos/jaguar-logo.png";
+import landroverLogo from "@/assets/logos/landrover-logo.png";
+import porscheLogo from "@/assets/logos/porsche-logo.png";
+import miniLogo from "@/assets/logos/mini-logo.png";
+import maseratiLogo from "@/assets/logos/maserati-logo.png";
+import isuzuLogo from "@/assets/logos/isuzu-logo.png";
+import forceLogo from "@/assets/logos/force-logo.png";
 
 const logoMap: Record<string, string> = {
   maruti: marutiLogo, hyundai: hyundaiLogo, tata: tataLogo, mahindra: mahindraLogo,
@@ -34,6 +42,8 @@ const logoMap: Record<string, string> = {
   bmw: bmwLogo, audi: audiLogo, volkswagen: volkswagenLogo, skoda: skodaLogo,
   renault: renaultLogo, nissan: nissanLogo, mg: mgLogo, jeep: jeepLogo,
   ford: fordLogo, citroen: citroenLogo, byd: bydLogo, volvo: volvoLogo,
+  lexus: lexusLogo, jaguar: jaguarLogo, landrover: landroverLogo, porsche: porscheLogo,
+  mini: miniLogo, maserati: maseratiLogo, isuzu: isuzuLogo, force: forceLogo,
 };
 
 const AllBrands = () => {
