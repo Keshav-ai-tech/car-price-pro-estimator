@@ -142,7 +142,6 @@ const baseValues: Record<string, number> = {
   "maruti-eeco": 6.0,
   "hyundai-santro": 5.5,
   "hyundai-grandi10nios": 7.0,
-  "honda-civic": 18.0,
   "honda-cityhybrid": 20.0,
   "toyota-corolla": 20.0,
   "ford-mustang": 75.0,
