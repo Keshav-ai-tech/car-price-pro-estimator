@@ -3377,3 +3377,51 @@ export function getVariantsByTrim(trimId: string): CarVariant[] {
 export function getCitiesByState(stateId: string): City[] {
   return cities.filter(city => city.stateId === stateId);
 }
+
+// Derive fuel + transmission ids from a variant's display name.
+// Variant names encode engine + gearbox e.g. "1.2L CNG MT", "2.0L TDI DSG", "60 kWh Electric AWD".
+export function inferFuelAndTransmission(variantName: string): { fuelType: string; transmission: string } {
+  const n = (variantName || "").toLowerCase();
+
+  // --- Fuel type ---
+  let fuelType = "petrol";
+  if (/plug[-\s]?in|phev/.test(n)) {
+    fuelType = "plug-in-hybrid";
+  } else if (/hybrid|e:?hev|e-power|self[-\s]?charging|mild|strong/.test(n)) {
+    fuelType = "hybrid";
+  } else if (/\bcng\b/.test(n)) {
+    fuelType = "cng";
+  } else if (/electric|kwh|\bev\b|\bzev\b/.test(n)) {
+    fuelType = "electric";
+  } else if (/diesel|\btdi\b|crdi|dci|\bcdi\b/.test(n)) {
+    fuelType = "diesel";
+  }
+
+  // --- Transmission ---
+  let transmission = "manual";
+  if (/\bamt\b/.test(n)) {
+    transmission = "amt";
+  } else if (/\bdct\b|\bdsg\b|dual[-\s]?clutch|pdk/.test(n)) {
+    transmission = "dct";
+  } else if (/\bcvt\b|\bivt\b|e-?cvt/.test(n)) {
+    transmission = "cvt";
+  } else if (/torque[-\s]?converter|\btc\b/.test(n)) {
+    transmission = "torque-converter";
+  } else if (/\bat\b|automatic|tiptronic|steptronic|s[-\s]?tronic/.test(n)) {
+    transmission = "automatic";
+  } else if (/\bmt\b|manual/.test(n)) {
+    transmission = "manual";
+  }
+
+  return { fuelType, transmission };
+}
+
+// Distinct fuel types actually offered for a model (based on its variants).
+export function getFuelTypesByModel(modelId: string): string[] {
+  const trimIds = new Set(carTrims.filter(t => t.modelId === modelId).map(t => t.id));
+  const fuels = new Set<string>();
+  carVariants
+    .filter(v => trimIds.has(v.trimId))
+    .forEach(v => fuels.add(inferFuelAndTransmission(v.name).fuelType));
+  return [...fuels];
+}
