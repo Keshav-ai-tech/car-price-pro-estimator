@@ -2968,7 +2968,31 @@ export const carVariants: CarVariant[] = [
   { id: "urbania-vx-base", trimId: "urbania-vx", name: "2.6L Diesel AT" },
   { id: "urbania-premium-base", trimId: "urbania-premium", name: "2.6L Diesel AT" },
   { id: "xc40recharge-ultimate-ev", trimId: "xc40recharge-ultimate", name: "78 kWh Electric AWD" },
+
+  // ============ ADDITIONAL REAL-WORLD FUEL VARIANTS ============
+  // Hyundai Venue (1.5L Diesel)
+  { id: "venue-s-plus-diesel", trimId: "venue-s-plus", name: "1.5L Diesel MT" },
+  { id: "venue-sx-diesel", trimId: "venue-sx", name: "1.5L Diesel MT" },
+  { id: "venue-sx-o-diesel-mt", trimId: "venue-sx-o", name: "1.5L Diesel MT" },
+  { id: "venue-sx-o-diesel-at", trimId: "venue-sx-o", name: "1.5L Diesel AT" },
+
+  // Tata Punch (iCNG)
+  { id: "punch-adventure-cng", trimId: "punch-adventure", name: "1.2L CNG MT" },
+  { id: "punch-accomplished-cng", trimId: "punch-accomplished", name: "1.2L CNG MT" },
+  { id: "punch-creative-cng", trimId: "punch-creative", name: "1.2L CNG MT" },
+
+  // Tata Nexon (iCNG)
+  { id: "nexon-xm-cng", trimId: "nexon-xm", name: "1.2L Turbo CNG MT" },
+  { id: "nexon-xz-cng", trimId: "nexon-xz", name: "1.2L Turbo CNG MT" },
+  { id: "nexon-xz-plus-cng", trimId: "nexon-xz-plus", name: "1.2L Turbo CNG MT" },
+
+  // Tata Altroz (iCNG + Racer turbo)
+  { id: "altroz-xm-cng", trimId: "altroz-xm", name: "1.2L CNG MT" },
+  { id: "altroz-xz-cng", trimId: "altroz-xz", name: "1.2L CNG MT" },
+  { id: "altroz-xz-plus-cng", trimId: "altroz-xz-plus", name: "1.2L CNG MT" },
 ];
+
+
 
 // Define fuel types
 export const fuelTypes: FuelType[] = [
@@ -3376,4 +3400,52 @@ export function getVariantsByTrim(trimId: string): CarVariant[] {
 
 export function getCitiesByState(stateId: string): City[] {
   return cities.filter(city => city.stateId === stateId);
+}
+
+// Derive fuel + transmission ids from a variant's display name.
+// Variant names encode engine + gearbox e.g. "1.2L CNG MT", "2.0L TDI DSG", "60 kWh Electric AWD".
+export function inferFuelAndTransmission(variantName: string): { fuelType: string; transmission: string } {
+  const n = (variantName || "").toLowerCase();
+
+  // --- Fuel type ---
+  let fuelType = "petrol";
+  if (/plug[-\s]?in|phev/.test(n)) {
+    fuelType = "plug-in-hybrid";
+  } else if (/hybrid|e:?hev|e-power|self[-\s]?charging|mild|strong/.test(n)) {
+    fuelType = "hybrid";
+  } else if (/\bcng\b/.test(n)) {
+    fuelType = "cng";
+  } else if (/electric|kwh|\bev\b|\bzev\b/.test(n)) {
+    fuelType = "electric";
+  } else if (/diesel|\btdi\b|crdi|dci|\bcdi\b/.test(n)) {
+    fuelType = "diesel";
+  }
+
+  // --- Transmission ---
+  let transmission = "manual";
+  if (/\bamt\b/.test(n)) {
+    transmission = "amt";
+  } else if (/\bdct\b|\bdsg\b|dual[-\s]?clutch|pdk/.test(n)) {
+    transmission = "dct";
+  } else if (/\bcvt\b|\bivt\b|e-?cvt/.test(n)) {
+    transmission = "cvt";
+  } else if (/torque[-\s]?converter|\btc\b/.test(n)) {
+    transmission = "torque-converter";
+  } else if (/\bat\b|automatic|tiptronic|steptronic|s[-\s]?tronic/.test(n)) {
+    transmission = "automatic";
+  } else if (/\bmt\b|manual/.test(n)) {
+    transmission = "manual";
+  }
+
+  return { fuelType, transmission };
+}
+
+// Distinct fuel types actually offered for a model (based on its variants).
+export function getFuelTypesByModel(modelId: string): string[] {
+  const trimIds = new Set(carTrims.filter(t => t.modelId === modelId).map(t => t.id));
+  const fuels = new Set<string>();
+  carVariants
+    .filter(v => trimIds.has(v.trimId))
+    .forEach(v => fuels.add(inferFuelAndTransmission(v.name).fuelType));
+  return [...fuels];
 }

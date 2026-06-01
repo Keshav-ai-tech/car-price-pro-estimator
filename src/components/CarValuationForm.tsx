@@ -20,6 +20,7 @@ import {
   getCitiesByState, 
   getTrimsByModel,
   getVariantsByTrim,
+  inferFuelAndTransmission,
   fuelTypes,
   transmissionTypes,
   bodyTypes
@@ -917,6 +918,12 @@ const CarValuationForm = () => {
                     value={selectedVariant}
                     onValueChange={(value) => {
                       setSelectedVariant(value);
+                      const v = variantOptions.find((opt) => opt.id === value);
+                      if (v) {
+                        const { fuelType: f, transmission: t } = inferFuelAndTransmission(v.name);
+                        setFuelType(f);
+                        setTransmission(t);
+                      }
                     }}
                     disabled={!selectedTrim || variantOptions.length === 0}
                   >
