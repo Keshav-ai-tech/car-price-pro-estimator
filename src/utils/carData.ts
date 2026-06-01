@@ -2968,7 +2968,53 @@ export const carVariants: CarVariant[] = [
   { id: "urbania-vx-base", trimId: "urbania-vx", name: "2.6L Diesel AT" },
   { id: "urbania-premium-base", trimId: "urbania-premium", name: "2.6L Diesel AT" },
   { id: "xc40recharge-ultimate-ev", trimId: "xc40recharge-ultimate", name: "78 kWh Electric AWD" },
+
+  // ============ ADDITIONAL REAL-WORLD FUEL VARIANTS ============
+  // Hyundai Venue (1.5L Diesel)
+  { id: "venue-s-plus-diesel", trimId: "venue-s-plus", name: "1.5L Diesel MT" },
+  { id: "venue-sx-diesel", trimId: "venue-sx", name: "1.5L Diesel MT" },
+  { id: "venue-sx-o-diesel-mt", trimId: "venue-sx-o", name: "1.5L Diesel MT" },
+  { id: "venue-sx-o-diesel-at", trimId: "venue-sx-o", name: "1.5L Diesel AT" },
+
+  // Tata Punch (iCNG)
+  { id: "punch-adventure-cng", trimId: "punch-adventure", name: "1.2L CNG MT" },
+  { id: "punch-accomplished-cng", trimId: "punch-accomplished", name: "1.2L CNG MT" },
+  { id: "punch-creative-cng", trimId: "punch-creative", name: "1.2L CNG MT" },
+
+  // Tata Nexon (iCNG)
+  { id: "nexon-xm-cng", trimId: "nexon-xm", name: "1.2L Turbo CNG MT" },
+  { id: "nexon-xz-cng", trimId: "nexon-xz", name: "1.2L Turbo CNG MT" },
+  { id: "nexon-xz-plus-cng", trimId: "nexon-xz-plus", name: "1.2L Turbo CNG MT" },
+
+  // Tata Altroz (iCNG + Racer turbo)
+  { id: "altroz-xm-cng", trimId: "altroz-xm", name: "1.2L CNG MT" },
+  { id: "altroz-xz-cng", trimId: "altroz-xz", name: "1.2L CNG MT" },
+  { id: "altroz-xz-plus-cng", trimId: "altroz-xz-plus", name: "1.2L CNG MT" },
+
+  // Tata Tigor (iCNG already covered) / Tiago turbo skipped
+
+  // Hyundai Creta (1.5L Turbo Petrol DCT)
+  { id: "creta-sx-turbo-dct", trimId: "creta-sx", name: "1.5L Turbo Petrol DCT" },
+  { id: "creta-sx-o-turbo-dct", trimId: "creta-sx-o", name: "1.5L Turbo Petrol DCT" },
+
+  // Hyundai Verna (1.5L Turbo Petrol DCT)
+  { id: "verna-sx-turbo-dct", trimId: "verna-sx", name: "1.5L Turbo Petrol DCT" },
+  { id: "verna-sx-o-turbo-dct", trimId: "verna-sx-o", name: "1.5L Turbo Petrol DCT" },
+
+  // Kia Sonet (iMT turbo + diesel AT already; add turbo DCT)
+  { id: "sonet-gtx-plus-turbo-dct", trimId: "sonet-gtx-plus", name: "1.0L Turbo Petrol DCT" },
+
+  // Kia Seltos (1.5L Turbo Petrol DCT)
+  { id: "seltos-gtx-plus-turbo-dct", trimId: "seltos-gtx-plus", name: "1.5L Turbo Petrol DCT" },
+
+  // Toyota Hyryder / Glanza CNG already covered
+
+  // Maruti Brezza (CNG already) / Ertiga CNG already
+
+  // Honda Amaze (CVT)
+  { id: "amaze-vx-cvt", trimId: "amaze-vx", name: "1.2L Petrol CVT" },
 ];
+
 
 // Define fuel types
 export const fuelTypes: FuelType[] = [
