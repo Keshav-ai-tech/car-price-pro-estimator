@@ -2990,30 +2990,8 @@ export const carVariants: CarVariant[] = [
   { id: "altroz-xm-cng", trimId: "altroz-xm", name: "1.2L CNG MT" },
   { id: "altroz-xz-cng", trimId: "altroz-xz", name: "1.2L CNG MT" },
   { id: "altroz-xz-plus-cng", trimId: "altroz-xz-plus", name: "1.2L CNG MT" },
-
-  // Tata Tigor (iCNG already covered) / Tiago turbo skipped
-
-  // Hyundai Creta (1.5L Turbo Petrol DCT)
-  { id: "creta-sx-turbo-dct", trimId: "creta-sx", name: "1.5L Turbo Petrol DCT" },
-  { id: "creta-sx-o-turbo-dct", trimId: "creta-sx-o", name: "1.5L Turbo Petrol DCT" },
-
-  // Hyundai Verna (1.5L Turbo Petrol DCT)
-  { id: "verna-sx-turbo-dct", trimId: "verna-sx", name: "1.5L Turbo Petrol DCT" },
-  { id: "verna-sx-o-turbo-dct", trimId: "verna-sx-o", name: "1.5L Turbo Petrol DCT" },
-
-  // Kia Sonet (iMT turbo + diesel AT already; add turbo DCT)
-  { id: "sonet-gtx-plus-turbo-dct", trimId: "sonet-gtx-plus", name: "1.0L Turbo Petrol DCT" },
-
-  // Kia Seltos (1.5L Turbo Petrol DCT)
-  { id: "seltos-gtx-plus-turbo-dct", trimId: "seltos-gtx-plus", name: "1.5L Turbo Petrol DCT" },
-
-  // Toyota Hyryder / Glanza CNG already covered
-
-  // Maruti Brezza (CNG already) / Ertiga CNG already
-
-  // Honda Amaze (CVT)
-  { id: "amaze-vx-cvt", trimId: "amaze-vx", name: "1.2L Petrol CVT" },
 ];
+
 
 
 // Define fuel types
