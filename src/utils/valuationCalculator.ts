@@ -648,6 +648,18 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
       marketDemandImpact: fuelImpact,
       locationImpact,
     },
+    multiplierBreakdown: {
+      segment,
+      age,
+      ageResidualPct: residualPct,
+      kmMultiplier: kmMult,
+      kmBandLabel: getKmBandLabel(params.kilometers, age),
+      ownerMultiplier: ownerMult,
+      conditionMultiplier: condMult,
+      fuelMultiplier: fuelMult,
+      locationMultiplier: locMult,
+      finalValue: estimatedValue,
+    },
     comparables,
     insuranceEstimate,
   };
