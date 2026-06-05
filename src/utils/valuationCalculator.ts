@@ -49,6 +49,18 @@ interface ValuationResult {
     marketDemandImpact: number;
     locationImpact: number;
   };
+  multiplierBreakdown?: {
+    segment: number;
+    age: number;
+    ageResidualPct: number;
+    kmMultiplier: number;
+    kmBandLabel: string;
+    ownerMultiplier: number;
+    conditionMultiplier: number;
+    fuelMultiplier: number;
+    locationMultiplier: number;
+    finalValue: number;
+  };
   comparables?: Array<{
     description: string;
     price: number;
