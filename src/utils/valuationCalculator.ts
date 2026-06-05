@@ -49,6 +49,18 @@ interface ValuationResult {
     marketDemandImpact: number;
     locationImpact: number;
   };
+  multiplierBreakdown?: {
+    segment: number;
+    age: number;
+    ageResidualPct: number;
+    kmMultiplier: number;
+    kmBandLabel: string;
+    ownerMultiplier: number;
+    conditionMultiplier: number;
+    fuelMultiplier: number;
+    locationMultiplier: number;
+    finalValue: number;
+  };
   comparables?: Array<{
     description: string;
     price: number;
@@ -328,6 +340,17 @@ const getKmMultiplier = (kilometers: number, age: number, segment: number): numb
   if (ratio <= 1.20) return m[2];
   if (ratio <= 1.50) return m[3];
   return m[4];
+};
+
+const getKmBandLabel = (kilometers: number, age: number): string => {
+  const effectiveAge = Math.max(age, 1);
+  const expectedKm = 12000 * effectiveAge;
+  const ratio = kilometers / expectedKm;
+  if (ratio < 0.60) return "Very low usage (bonus)";
+  if (ratio < 0.80) return "Below average usage (bonus)";
+  if (ratio <= 1.20) return "Average usage (neutral)";
+  if (ratio <= 1.50) return "Above average usage (penalty)";
+  return "High usage (penalty)";
 };
 
 // ============================================================================
@@ -624,6 +647,18 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
       historyImpact: conditionImpact + ownerImpact,
       marketDemandImpact: fuelImpact,
       locationImpact,
+    },
+    multiplierBreakdown: {
+      segment,
+      age,
+      ageResidualPct: residualPct,
+      kmMultiplier: kmMult,
+      kmBandLabel: getKmBandLabel(params.kilometers, age),
+      ownerMultiplier: ownerMult,
+      conditionMultiplier: condMult,
+      fuelMultiplier: fuelMult,
+      locationMultiplier: locMult,
+      finalValue: estimatedValue,
     },
     comparables,
     insuranceEstimate,

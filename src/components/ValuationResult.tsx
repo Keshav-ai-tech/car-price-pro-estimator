@@ -42,6 +42,18 @@ interface ValuationResultProps {
     marketDemandImpact: number;
     locationImpact: number;
   };
+  multiplierBreakdown?: {
+    segment: number;
+    age: number;
+    ageResidualPct: number;
+    kmMultiplier: number;
+    kmBandLabel: string;
+    ownerMultiplier: number;
+    conditionMultiplier: number;
+    fuelMultiplier: number;
+    locationMultiplier: number;
+    finalValue: number;
+  };
   comparables?: Array<{
     description: string;
     price: number;
@@ -91,6 +103,7 @@ const ValuationResult = ({
   marketDemand,
   insuranceType,
   valuationBreakdown,
+  multiplierBreakdown,
   comparables,
   resetForm,
   onEditSection,
@@ -468,6 +481,89 @@ const ValuationResult = ({
                 <p className="text-foreground/80">{cityFactorDescription}</p>
               </div>
             )}
+
+            {multiplierBreakdown && (
+              <div className="bg-muted/40 border border-border p-4 rounded-lg">
+                <div className="flex items-center justify-between mb-1">
+                  <h3 className="text-lg font-semibold text-foreground">How We Got This Price</h3>
+                  <Badge variant="secondary" className="text-xs">
+                    Segment {multiplierBreakdown.segment}
+                  </Badge>
+                </div>
+                <p className="text-xs text-muted-foreground mb-4">
+                  Each factor below adjusts the base value to arrive at the final price.
+                </p>
+                <div className="space-y-2">
+                  {(() => {
+                    const pct = (m: number) => {
+                      const diff = Math.round((m - 1) * 1000) / 10;
+                      if (diff === 0) return "no change";
+                      return `${diff > 0 ? "+" : ""}${diff}%`;
+                    };
+                    const tone = (m: number) =>
+                      m > 1 ? "text-green-400" : m < 1 ? "text-red-400" : "text-muted-foreground";
+                    const rows = [
+                      {
+                        label: "Age residual",
+                        note: `${multiplierBreakdown.age} yr old`,
+                        value: `${multiplierBreakdown.ageResidualPct}% of base`,
+                        cls: "text-foreground",
+                      },
+                      {
+                        label: "Kilometers",
+                        note: multiplierBreakdown.kmBandLabel,
+                        value: `×${multiplierBreakdown.kmMultiplier.toFixed(2)} (${pct(multiplierBreakdown.kmMultiplier)})`,
+                        cls: tone(multiplierBreakdown.kmMultiplier),
+                      },
+                      {
+                        label: "Owners",
+                        note: "ownership history",
+                        value: `×${multiplierBreakdown.ownerMultiplier.toFixed(2)} (${pct(multiplierBreakdown.ownerMultiplier)})`,
+                        cls: tone(multiplierBreakdown.ownerMultiplier),
+                      },
+                      {
+                        label: "Condition",
+                        note: "service, accidents, wear",
+                        value: `×${multiplierBreakdown.conditionMultiplier.toFixed(2)} (${pct(multiplierBreakdown.conditionMultiplier)})`,
+                        cls: tone(multiplierBreakdown.conditionMultiplier),
+                      },
+                      {
+                        label: "Fuel type",
+                        note: "demand & regulations",
+                        value: `×${multiplierBreakdown.fuelMultiplier.toFixed(2)} (${pct(multiplierBreakdown.fuelMultiplier)})`,
+                        cls: tone(multiplierBreakdown.fuelMultiplier),
+                      },
+                      {
+                        label: "Location",
+                        note: "city market",
+                        value: `×${multiplierBreakdown.locationMultiplier.toFixed(2)} (${pct(multiplierBreakdown.locationMultiplier)})`,
+                        cls: tone(multiplierBreakdown.locationMultiplier),
+                      },
+                    ];
+                    return rows.map((r) => (
+                      <div
+                        key={r.label}
+                        className="flex items-center justify-between py-2 border-b border-border/60 last:border-0"
+                      >
+                        <div>
+                          <div className="text-sm font-medium text-foreground">{r.label}</div>
+                          <div className="text-xs text-muted-foreground">{r.note}</div>
+                        </div>
+                        <span className={`text-sm font-semibold ${r.cls}`}>{r.value}</span>
+                      </div>
+                    ));
+                  })()}
+                </div>
+                <Separator className="my-3" />
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-semibold text-foreground">Final price</span>
+                  <span className="text-lg font-bold text-primary">
+                    {formatCurrency(multiplierBreakdown.finalValue)}
+                  </span>
+                </div>
+              </div>
+            )}
+            
             
             {valuationBreakdown && (
               <div className="bg-muted/40 border border-border p-4 rounded-lg">
