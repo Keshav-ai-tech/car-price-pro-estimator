@@ -103,6 +103,7 @@ const ValuationResult = ({
   marketDemand,
   insuranceType,
   valuationBreakdown,
+  multiplierBreakdown,
   comparables,
   resetForm,
   onEditSection,
