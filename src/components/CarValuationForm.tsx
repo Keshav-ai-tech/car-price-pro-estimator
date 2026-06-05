@@ -747,6 +747,7 @@ const CarValuationForm = () => {
           marketDemand={valuationResult.marketDemand}
           insuranceType={insuranceType ? insuranceTypes.find(type => type.id === insuranceType)?.name : undefined}
           valuationBreakdown={valuationResult.valuationBreakdown}
+          multiplierBreakdown={valuationResult.multiplierBreakdown}
           comparables={valuationResult.comparables}
           resetForm={resetForm}
           onEditSection={handleEditSection}
