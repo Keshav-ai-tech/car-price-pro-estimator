@@ -5282,3 +5282,82 @@ export function getFuelTypesByModel(modelId: string): string[] {
     .forEach(v => fuels.add(inferFuelAndTransmission(v.name).fuelType));
   return [...fuels];
 }
+
+/* ------------------------------------------------------------------
+   Strict selection hierarchy:
+   Brand -> Model -> Variant/Trim -> Fuel Type -> Transmission
+   Every level below is derived from real variant data of the level
+   above, so no invalid combination can ever be shown.
+------------------------------------------------------------------ */
+
+// Fuel types actually offered for a given trim.
+export function getFuelTypesByTrim(trimId: string): FuelType[] {
+  const ids = new Set(
+    carVariants
+      .filter(v => v.trimId === trimId)
+      .map(v => inferFuelAndTransmission(v.name).fuelType)
+  );
+  return fuelTypes.filter(f => ids.has(f.id));
+}
+
+// Transmissions actually offered for a given trim + fuel type.
+export function getTransmissionsByTrimAndFuel(trimId: string, fuelTypeId: string): TransmissionType[] {
+  const ids = new Set(
+    carVariants
+      .filter(v => v.trimId === trimId)
+      .map(v => inferFuelAndTransmission(v.name))
+      .filter(x => x.fuelType === fuelTypeId)
+      .map(x => x.transmission)
+  );
+  return transmissionTypes.filter(t => ids.has(t.id));
+}
+
+// Engine variants matching a trim + fuel (+ optional transmission).
+export function getVariantsByTrimFuelTransmission(
+  trimId: string,
+  fuelTypeId?: string,
+  transmissionId?: string
+): CarVariant[] {
+  return carVariants.filter(v => {
+    if (v.trimId !== trimId) return false;
+    const x = inferFuelAndTransmission(v.name);
+    if (fuelTypeId && x.fuelType !== fuelTypeId) return false;
+    if (transmissionId && x.transmission !== transmissionId) return false;
+    return true;
+  });
+}
+
+// Nested, extensible view of the whole catalog (Brand -> Models -> Trims -> Fuels -> Transmissions).
+export interface CatalogTransmission { id: string; name: string; variants: CarVariant[] }
+export interface CatalogFuel { id: string; name: string; transmissions: CatalogTransmission[] }
+export interface CatalogTrim { id: string; name: string; fuels: CatalogFuel[] }
+export interface CatalogModel { id: string; name: string; trims: CatalogTrim[] }
+export interface CatalogBrand { id: string; name: string; models: CatalogModel[] }
+
+let _catalog: CatalogBrand[] | null = null;
+
+export function getCarCatalog(): CatalogBrand[] {
+  if (_catalog) return _catalog;
+  _catalog = carMakes.map(make => ({
+    id: make.id,
+    name: make.name,
+    models: getModelsByMake(make.id).map(model => ({
+      id: model.id,
+      name: model.name,
+      trims: getTrimsByModel(model.id).map(trim => ({
+        id: trim.id,
+        name: trim.name,
+        fuels: getFuelTypesByTrim(trim.id).map(fuel => ({
+          id: fuel.id,
+          name: fuel.name,
+          transmissions: getTransmissionsByTrimAndFuel(trim.id, fuel.id).map(tx => ({
+            id: tx.id,
+            name: tx.name,
+            variants: getVariantsByTrimFuelTransmission(trim.id, fuel.id, tx.id),
+          })),
+        })),
+      })),
+    })),
+  }));
+  return _catalog;
+}
