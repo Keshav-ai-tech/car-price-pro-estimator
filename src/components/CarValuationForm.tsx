@@ -282,6 +282,38 @@ const CarValuationForm = () => {
       setVariantOptions([]);
     }
   }, [selectedTrim]);
+
+  // Fuel types valid for the selected variant/trim (falls back to all when nothing selected)
+  const fuelTypeOptions = useMemo(() => {
+    if (!selectedTrim) return fuelTypes;
+    const list = getFuelTypesByTrim(selectedTrim);
+    return list.length > 0 ? list : fuelTypes;
+  }, [selectedTrim]);
+
+  // Transmissions valid for the selected variant/trim + fuel type
+  const transmissionOptions = useMemo(() => {
+    if (!selectedTrim || !fuelType) return transmissionTypes;
+    const list = getTransmissionsByTrimAndFuel(selectedTrim, fuelType);
+    return list.length > 0 ? list : transmissionTypes;
+  }, [selectedTrim, fuelType]);
+
+  // Keep fuel / transmission consistent with the available options
+  useEffect(() => {
+    if (isEditing) return;
+    if (fuelType && !fuelTypeOptions.some((f) => f.id === fuelType)) {
+      setFuelType("");
+      setTransmission("");
+    }
+  }, [fuelTypeOptions]);
+
+  useEffect(() => {
+    if (isEditing) return;
+    if (transmission && !transmissionOptions.some((t) => t.id === transmission)) {
+      setTransmission("");
+    }
+  }, [transmissionOptions]);
+
+  
   
   useEffect(() => {
     if (registrationState) {
