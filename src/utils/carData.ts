@@ -2880,17 +2880,14 @@ export const carVariants: CarVariant[] = [
   // Honda City
   { id: "city-v-petrol", trimId: "city-v", name: "1.5L Petrol MT" },
   { id: "city-v-cvt", trimId: "city-v", name: "1.5L Petrol CVT" },
-  { id: "city-v-1-5l-e-hev-hybrid", trimId: "city-v", name: "1.5L e:HEV Hybrid" },
   { id: "city-v-1-5l-diesel-mt", trimId: "city-v", name: "1.5L Diesel MT" },
   { id: "city-v-1-5l-diesel-at", trimId: "city-v", name: "1.5L Diesel AT" },
   { id: "city-vx-petrol", trimId: "city-vx", name: "1.5L Petrol MT" },
   { id: "city-vx-cvt", trimId: "city-vx", name: "1.5L Petrol CVT" },
-  { id: "city-vx-1-5l-e-hev-hybrid", trimId: "city-vx", name: "1.5L e:HEV Hybrid" },
   { id: "city-vx-1-5l-diesel-mt", trimId: "city-vx", name: "1.5L Diesel MT" },
   { id: "city-vx-1-5l-diesel-at", trimId: "city-vx", name: "1.5L Diesel AT" },
   { id: "city-zx-petrol", trimId: "city-zx", name: "1.5L Petrol MT" },
   { id: "city-zx-cvt", trimId: "city-zx", name: "1.5L Petrol CVT" },
-  { id: "city-zx-hybrid", trimId: "city-zx", name: "1.5L e:HEV Hybrid" },
   { id: "city-zx-1-5l-diesel-mt", trimId: "city-zx", name: "1.5L Diesel MT" },
   { id: "city-zx-1-5l-diesel-at", trimId: "city-zx", name: "1.5L Diesel AT" },
   // Honda Amaze
