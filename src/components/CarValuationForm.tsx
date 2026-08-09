@@ -1029,7 +1029,7 @@ const CarValuationForm = () => {
                       <SelectValue placeholder="Select Transmission" />
                     </SelectTrigger>
                     <SelectContent>
-                      {transmissionTypes.map((type) => (
+                      {transmissionOptions.map((type) => (
                         <SelectItem key={type.id} value={type.id}>
                           {type.name}
                         </SelectItem>
