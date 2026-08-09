@@ -1009,7 +1009,7 @@ const CarValuationForm = () => {
                       <SelectValue placeholder="Select Fuel Type" />
                     </SelectTrigger>
                     <SelectContent>
-                      {fuelTypes.map((type) => (
+                      {fuelTypeOptions.map((type) => (
                         <SelectItem key={type.id} value={type.id}>
                           {type.name}
                         </SelectItem>
