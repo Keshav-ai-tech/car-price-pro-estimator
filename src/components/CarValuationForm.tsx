@@ -20,6 +20,8 @@ import {
   getCitiesByState, 
   getTrimsByModel,
   getVariantsByTrim,
+  getFuelTypesByTrim,
+  getTransmissionsByTrimAndFuel,
   inferFuelAndTransmission,
   fuelTypes,
   transmissionTypes,
