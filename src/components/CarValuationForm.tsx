@@ -1281,49 +1281,39 @@ const CarValuationForm = () => {
               <div className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <Label htmlFor="registrationState">Registration State <span className="text-red-500">*</span></Label>
-                    <Select
+                    <Label htmlFor="registrationState">Registration State / UT <span className="text-red-500">*</span></Label>
+                    <SearchableSelect
+                      id="registrationState"
                       value={registrationState}
-                      onValueChange={setRegistrationState}
-                    >
-                      <SelectTrigger id="registrationState" className={errors.registrationState ? "border-red-500" : ""}>
-                        <SelectValue placeholder="Select Registration State" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {states.map((state) => (
-                          <SelectItem key={state.id} value={state.id}>
-                            {state.name} ({state.prefix})
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                      onChange={setRegistrationState}
+                      placeholder="Select State / UT"
+                      searchPlaceholder="Search state or UT..."
+                      emptyMessage="No state found"
+                      className={errors.registrationState ? "border-red-500" : ""}
+                      options={states.map((state) => ({
+                        value: state.id,
+                        label: `${state.name} (${state.prefix})`,
+                      }))}
+                    />
                     {errors.registrationState && <p className="text-xs text-red-500">{errors.registrationState}</p>}
                   </div>
                   
                   <div className="space-y-2">
                     <Label htmlFor="registrationCity">Registration City <span className="text-red-500">*</span></Label>
-                    <Select
+                    <SearchableSelect
+                      id="registrationCity"
                       value={registrationCity}
-                      onValueChange={setRegistrationCity}
+                      onChange={setRegistrationCity}
                       disabled={!registrationState}
-                    >
-                      <SelectTrigger id="registrationCity" className={errors.registrationCity ? "border-red-500" : ""}>
-                        <SelectValue placeholder={registrationState ? "Select Registration City" : "Select State first"} />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {cityOptions.length > 0 ? (
-                          cityOptions.map((city) => (
-                            <SelectItem key={city.id} value={city.id}>
-                              {city.name}
-                            </SelectItem>
-                          ))
-                        ) : (
-                          <SelectItem value="other">Other City</SelectItem>
-                        )}
-                      </SelectContent>
-                    </Select>
+                      placeholder={registrationState ? "Select City" : "Select State first"}
+                      searchPlaceholder="Search city..."
+                      emptyMessage="No city found"
+                      className={errors.registrationCity ? "border-red-500" : ""}
+                      options={cityOptions.map((city) => ({ value: city.id, label: city.name }))}
+                    />
                     {errors.registrationCity && <p className="text-xs text-red-500">{errors.registrationCity}</p>}
                   </div>
+                  
                   
                   <div className="space-y-2 md:col-span-2">
                     <Label htmlFor="registrationNumber">Registration Number <span className="text-red-500">*</span></Label>
