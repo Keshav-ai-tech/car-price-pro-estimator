@@ -11,6 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import ValuationResult from "./ValuationResult";
+import SearchableSelect from "./SearchableSelect";
 import LeadGenerationModal from "./LeadGenerationModal";
 import { supabase, SESSION_ID } from "@/integrations/supabase/client";
 import { 
