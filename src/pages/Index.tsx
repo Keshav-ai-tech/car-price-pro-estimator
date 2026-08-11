@@ -686,37 +686,41 @@ const CTASection = () => {
           </div>
         </div>
 
-        <div className="relative">
-          <div className="overflow-hidden" style={{ borderRadius: 12, aspectRatio: "3/4", maxWidth: 380, marginLeft: "auto" }}>
-            <img src={expertPortrait} alt="Valuation expert at CarPricePro" className="w-full h-full object-cover" loading="lazy" />
-            <div className="absolute inset-0" style={{ background: "rgba(255,140,60,0.05)" }} />
+        <div className="w-full max-w-[280px] sm:max-w-[320px] lg:max-w-[380px] mx-auto lg:mr-0 lg:ml-auto">
+          <div className="overflow-hidden w-full" style={{ borderRadius: 12, aspectRatio: "3/4" }}>
+            <img
+              src={expertPortrait}
+              alt="Valuation expert at CarPricePro"
+              className="w-full h-full object-cover object-center"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
-          <div style={{ marginTop: 18, maxWidth: 380, marginLeft: "auto" }}>
+          <div className="mt-4 sm:mt-5">
             <span
+              className="inline-block text-[9px] sm:text-[10px] mb-2"
               style={{
-                display: "inline-block",
                 padding: "4px 12px",
                 borderRadius: 50,
                 background: "rgba(255,87,34,0.15)",
                 color: "#FF8A65",
                 fontFamily: "'DM Sans', sans-serif",
-                fontSize: 10,
                 fontWeight: 500,
                 letterSpacing: 2,
                 textTransform: "uppercase",
-                marginBottom: 8,
               }}
             >
               Valuation Expert
             </span>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 16, color: "#ffffff", fontWeight: 500 }}>
+            <div className="text-[15px] sm:text-base" style={{ fontFamily: "'DM Sans', sans-serif", color: "#ffffff", fontWeight: 500 }}>
               Keshav Sharma
             </div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#888" }}>
+            <div className="text-xs sm:text-[13px]" style={{ fontFamily: "'DM Sans', sans-serif", color: "#888" }}>
               Founder & Lead Analyst
             </div>
           </div>
         </div>
+
       </div>
     </section>
   );
