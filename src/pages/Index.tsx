@@ -639,8 +639,8 @@ const BlogSection = () => {
 const CTASection = () => {
   const r = useReveal<HTMLDivElement>();
   return (
-    <section style={{ background: "#0f0f0d", padding: "100px 5%" }}>
-      <div ref={r.ref} className={`${r.className} car-container grid lg:grid-cols-[1.3fr_1fr] gap-14 items-center`}>
+    <section className="py-16 sm:py-20 lg:py-[100px] px-5 sm:px-8 lg:px-[5%]" style={{ background: "#0f0f0d" }}>
+      <div ref={r.ref} className={`${r.className} car-container grid lg:grid-cols-[1.3fr_1fr] gap-10 sm:gap-12 lg:gap-14 items-center`}>
         <div>
           <span
             style={{
