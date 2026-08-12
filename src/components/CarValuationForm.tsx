@@ -811,11 +811,14 @@ const CarValuationForm = () => {
           boxShadow: "none",
         }}
       >
-        <CardHeader style={{ borderBottom: "1px solid #e8e4de", padding: "32px 40px" }}>
-          <CardTitle className="serif-display" style={{ fontSize: 28, color: "#0a0a0a", letterSpacing: "-0.02em", fontWeight: 400 }}>
+        <CardHeader style={{ borderBottom: "1px solid #e8e4de", padding: "34px 40px" }}>
+          <span className="eyebrow" style={{ display: "inline-block", marginBottom: 12 }}>
+            {isEditing ? "Edit Mode" : "Instant Valuation"}
+          </span>
+          <CardTitle className="serif-display" style={{ fontSize: 30, color: "#0a0a0a", letterSpacing: "-0.02em", fontWeight: 400, lineHeight: 1.1 }}>
             {isEditing ? "Edit Car Details" : "Tell us about your car"}
           </CardTitle>
-          <CardDescription style={{ fontFamily: "'DM Sans', sans-serif", color: "#666", fontSize: 15, marginTop: 6 }}>
+          <CardDescription style={{ fontFamily: "'DM Sans', sans-serif", color: "#666", fontSize: 15, marginTop: 10, maxWidth: 540 }}>
             {isEditing
               ? "Update your car details below. Your valuation will be recalculated automatically."
               : "Three quick steps. Get an instant report with market comparisons."}
