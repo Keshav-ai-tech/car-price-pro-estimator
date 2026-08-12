@@ -832,14 +832,14 @@ const CarValuationForm = () => {
         </CardHeader>
         <CardContent style={{ padding: "32px 40px" }}>
           {/* Progress Indicator */}
-          <div className="mb-6">
-            <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
-              <span>Step {step} of 3</span>
-              <span>{Math.round((step / 3) * 100)}% Complete</span>
+          <div className="mb-7">
+            <div className="flex items-center justify-between text-sm mb-2.5">
+              <span className="font-medium text-foreground">Step {step} of 3</span>
+              <span className="text-muted-foreground">{Math.round((step / 3) * 100)}% Complete</span>
             </div>
-            <div className="w-full bg-muted rounded-full h-2">
-              <div 
-                className="bg-primary h-2 rounded-full transition-all duration-300" 
+            <div className="valuation-progress-track w-full">
+              <div
+                className="valuation-progress-fill"
                 style={{ width: `${(step / 3) * 100}%` }}
               />
             </div>
