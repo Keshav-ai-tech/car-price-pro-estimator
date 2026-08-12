@@ -811,11 +811,14 @@ const CarValuationForm = () => {
           boxShadow: "none",
         }}
       >
-        <CardHeader style={{ borderBottom: "1px solid #e8e4de", padding: "32px 40px" }}>
-          <CardTitle className="serif-display" style={{ fontSize: 28, color: "#0a0a0a", letterSpacing: "-0.02em", fontWeight: 400 }}>
+        <CardHeader style={{ borderBottom: "1px solid #e8e4de", padding: "34px 40px" }}>
+          <span className="eyebrow" style={{ display: "inline-block", marginBottom: 12 }}>
+            {isEditing ? "Edit Mode" : "Instant Valuation"}
+          </span>
+          <CardTitle className="serif-display" style={{ fontSize: 30, color: "#0a0a0a", letterSpacing: "-0.02em", fontWeight: 400, lineHeight: 1.1 }}>
             {isEditing ? "Edit Car Details" : "Tell us about your car"}
           </CardTitle>
-          <CardDescription style={{ fontFamily: "'DM Sans', sans-serif", color: "#666", fontSize: 15, marginTop: 6 }}>
+          <CardDescription style={{ fontFamily: "'DM Sans', sans-serif", color: "#666", fontSize: 15, marginTop: 10, maxWidth: 540 }}>
             {isEditing
               ? "Update your car details below. Your valuation will be recalculated automatically."
               : "Three quick steps. Get an instant report with market comparisons."}
@@ -829,21 +832,21 @@ const CarValuationForm = () => {
         </CardHeader>
         <CardContent style={{ padding: "32px 40px" }}>
           {/* Progress Indicator */}
-          <div className="mb-6">
-            <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
-              <span>Step {step} of 3</span>
-              <span>{Math.round((step / 3) * 100)}% Complete</span>
+          <div className="mb-7">
+            <div className="flex items-center justify-between text-sm mb-2.5">
+              <span className="font-medium text-foreground">Step {step} of 3</span>
+              <span className="text-muted-foreground">{Math.round((step / 3) * 100)}% Complete</span>
             </div>
-            <div className="w-full bg-muted rounded-full h-2">
-              <div 
-                className="bg-primary h-2 rounded-full transition-all duration-300" 
+            <div className="valuation-progress-track w-full">
+              <div
+                className="valuation-progress-fill"
                 style={{ width: `${(step / 3) * 100}%` }}
               />
             </div>
           </div>
 
           {/* Editing mode: allow clicking tabs to navigate */}
-          <Tabs value={`step-${step}`} className="w-full">
+          <Tabs value={`step-${step}`} className="w-full valuation-tabs">
             <TabsList className="grid w-full grid-cols-3 mb-8">
               <TabsTrigger 
                 value="step-1" 
@@ -871,7 +874,7 @@ const CarValuationForm = () => {
               </TabsTrigger>
             </TabsList>
             
-            <TabsContent value="step-1">
+            <TabsContent value="step-1" className="car-details-step">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="make">Car Make <span className="text-red-500">*</span></Label>
@@ -1073,7 +1076,7 @@ const CarValuationForm = () => {
                       Update Valuation
                     </Button>
                   ) : (
-                    <Button type="button" onClick={nextStep}>
+                    <Button type="button" onClick={nextStep} className="valuation-next-btn">
                       Next Step
                     </Button>
                   )}
