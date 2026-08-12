@@ -1270,10 +1270,10 @@ const CarValuationForm = () => {
                   </>
                 ) : (
                   <>
-                    <Button type="button" variant="outline" onClick={previousStep}>
+                    <Button type="button" onClick={previousStep} className="valuation-next-btn">
                       Previous Step
                     </Button>
-                    <Button type="button" onClick={nextStep}>
+                    <Button type="button" onClick={nextStep} className="valuation-next-btn">
                       Next Step
                     </Button>
                   </>
@@ -1388,10 +1388,10 @@ const CarValuationForm = () => {
                   </>
                 ) : (
                   <>
-                    <Button type="button" variant="outline" onClick={previousStep} className="px-6">
+                    <Button type="button" onClick={previousStep} className="valuation-next-btn">
                       Previous Step
                     </Button>
-                    <Button type="submit" className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-2.5 font-semibold">
+                    <Button type="submit" className="valuation-next-btn">
                       Get Valuation
                     </Button>
                   </>
