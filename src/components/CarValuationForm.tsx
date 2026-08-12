@@ -846,7 +846,7 @@ const CarValuationForm = () => {
           </div>
 
           {/* Editing mode: allow clicking tabs to navigate */}
-          <Tabs value={`step-${step}`} className="w-full">
+          <Tabs value={`step-${step}`} className="w-full valuation-tabs">
             <TabsList className="grid w-full grid-cols-3 mb-8">
               <TabsTrigger 
                 value="step-1" 
@@ -874,7 +874,7 @@ const CarValuationForm = () => {
               </TabsTrigger>
             </TabsList>
             
-            <TabsContent value="step-1">
+            <TabsContent value="step-1" className="car-details-step">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="make">Car Make <span className="text-red-500">*</span></Label>
@@ -1076,7 +1076,7 @@ const CarValuationForm = () => {
                       Update Valuation
                     </Button>
                   ) : (
-                    <Button type="button" onClick={nextStep}>
+                    <Button type="button" onClick={nextStep} className="valuation-next-btn">
                       Next Step
                     </Button>
                   )}
