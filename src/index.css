@@ -363,6 +363,136 @@
   outline: none !important;
 }
 
+/* ───────── Valuation form chrome (progress + tabs) ───────── */
+.valuation-tabs [role="tablist"] {
+  background: transparent !important;
+  border-bottom: 1px solid #e8e4de;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  gap: 0;
+  margin-bottom: 30px;
+}
+.valuation-tabs [role="tab"] {
+  background: transparent !important;
+  color: #b6b1a8 !important;
+  border-radius: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  padding: 15px 10px !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  box-shadow: none !important;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.valuation-tabs [role="tab"][data-state="active"] {
+  color: #0a0a0a !important;
+  border-bottom-color: #FF5722 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.valuation-tabs [role="tab"]:not([data-state="active"]):hover {
+  color: #0a0a0a !important;
+}
+.valuation-tabs [role="tab"][disabled] {
+  opacity: 0.45;
+}
+
+/* Premium progress track */
+.valuation-progress-track {
+  background: #efebe4;
+  height: 8px;
+  border-radius: 50px;
+  overflow: hidden;
+}
+.valuation-progress-fill {
+  background-image: linear-gradient(90deg, #FF5722 0%, #FFA726 100%);
+  height: 8px;
+  border-radius: 50px;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ───────── Step 1 (Car Details) — premium field polish ───────── */
+.car-details-step { padding-top: 4px; }
+.car-details-step > .grid { row-gap: 22px; column-gap: 28px; }
+
+.car-details-step label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  margin-bottom: 10px;
+}
+.car-details-step label .text-red-500 {
+  color: #FF5722;
+  font-size: 12px;
+  margin-left: 1px;
+}
+
+/* Select triggers — consistent, premium */
+.car-details-step [data-radix-select-trigger] {
+  height: 48px;
+  background: #ffffff;
+  border: 1.5px solid #e8e4de;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: #0a0a0a;
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.car-details-step [data-radix-select-trigger]:hover { border-color: #c9c2b6; }
+.car-details-step [data-radix-select-trigger]:focus,
+.car-details-step [data-radix-select-trigger][data-state="open"] {
+  border-color: #FF5722;
+  box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.12);
+  outline: none;
+}
+.car-details-step [data-radix-select-trigger].border-red-500 {
+  border-color: #dc2626 !important;
+}
+/* Disabled / waiting-on-prior dependent fields */
+.car-details-step [data-radix-select-trigger][disabled] {
+  background: #f8f6f2;
+  border-color: #efebe4;
+  border-style: dashed;
+  color: #b6b1a8;
+  opacity: 1;
+}
+.car-details-step [data-radix-select-trigger][disabled] span { color: #b6b1a8; }
+.car-details-step [data-radix-select-trigger][disabled] svg { opacity: 0.35; }
+/* Placeholder text in empty selects */
+.car-details-step [data-radix-select-trigger] [data-placeholder],
+.car-details-step [data-radix-select-trigger] span.text-muted-foreground {
+  color: #b6b1a8;
+  font-weight: 400;
+}
+
+/* Next Step button polish */
+.valuation-next-btn {
+  background-image: linear-gradient(135deg, #FF5722 0%, #FFA726 100%);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border-radius: 50px;
+  height: 48px;
+  padding: 0 34px;
+  box-shadow: 0 10px 28px -10px rgba(255, 87, 34, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.valuation-next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -10px rgba(255, 87, 34, 0.65);
+  filter: brightness(1.04);
+}
+.valuation-next-btn:active { transform: translateY(0); }
+
 /* ───────── Reveal-on-scroll ───────── */
 .reveal {
   opacity: 0;
