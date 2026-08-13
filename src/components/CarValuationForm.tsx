@@ -847,7 +847,7 @@ const CarValuationForm = () => {
 
           {/* Editing mode: allow clicking tabs to navigate */}
           <Tabs value={`step-${step}`} className="w-full valuation-tabs">
-            <TabsList className="grid w-full grid-cols-3 mb-8">
+            <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3 mb-8">
               <TabsTrigger 
                 value="step-1" 
                 disabled={!isEditing && step !== 1}
