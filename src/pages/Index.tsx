@@ -27,7 +27,7 @@ import carNexon from "@/assets/redesign/car-nexon.webp";
 import carCity from "@/assets/redesign/car-city.webp";
 import carInnova from "@/assets/redesign/car-innova.webp";
 import carScorpio from "@/assets/redesign/car-scorpio.webp";
-import expertPortrait from "@/assets/redesign/expert-portrait.webp";
+import expertPortrait from "@/assets/redesign/expert-portrait.jpg";
 import blog1 from "@/assets/redesign/blog-1.webp";
 import blog2 from "@/assets/redesign/blog-2.webp";
 import avatar1 from "@/assets/redesign/avatar-1.webp";
@@ -687,11 +687,20 @@ const CTASection = () => {
         </div>
 
         <div className="w-full max-w-[280px] sm:max-w-[320px] lg:max-w-[380px] mx-auto lg:mr-0 lg:ml-auto">
-          <div className="overflow-hidden w-full" style={{ borderRadius: 12, aspectRatio: "3/4" }}>
+          <div
+            className="overflow-hidden w-full"
+            style={{
+              borderRadius: 12,
+              aspectRatio: "3/4",
+              border: "1px solid rgba(255,255,255,0.08)",
+              boxShadow: "0 30px 60px -25px rgba(0,0,0,0.7)",
+              background: "linear-gradient(160deg, rgba(255,87,34,0.12), rgba(0,0,0,0))",
+            }}
+          >
             <img
               src={expertPortrait}
-              alt="Valuation expert at CarPricePro"
-              className="w-full h-full object-cover object-center"
+              alt="Keshav Sharma, valuation expert at CarPricePro"
+              className="w-full h-full object-cover object-top"
               loading="lazy"
               decoding="async"
             />
