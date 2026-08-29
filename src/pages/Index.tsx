@@ -27,7 +27,7 @@ import carNexon from "@/assets/redesign/car-nexon.webp";
 import carCity from "@/assets/redesign/car-city.webp";
 import carInnova from "@/assets/redesign/car-innova.webp";
 import carScorpio from "@/assets/redesign/car-scorpio.webp";
-import expertPortrait from "@/assets/redesign/expert-portrait.webp";
+import expertPortrait from "@/assets/redesign/expert-portrait.jpg";
 import blog1 from "@/assets/redesign/blog-1.webp";
 import blog2 from "@/assets/redesign/blog-2.webp";
 import avatar1 from "@/assets/redesign/avatar-1.webp";
