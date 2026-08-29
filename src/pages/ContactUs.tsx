@@ -82,7 +82,22 @@ const ContactUs = () => {
               </div>
               <div className="serif-display" style={{ fontSize: 22, color: "#0a0a0a", marginTop: 20 }}>Keshav Sharma</div>
               <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#999", marginTop: 4 }}>Founder & Lead Analyst</div>
-              <a href="tel:+919888246148" className="btn-dark mt-5" style={{ padding: "12px 24px", fontSize: 14 }}>
+              <a
+                href="https://www.linkedin.com/in/keshav-sharma-6aa33325b/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Keshav Sharma on LinkedIn"
+                className="inline-flex items-center justify-center mt-4"
+                style={{
+                  width: 36, height: 36, borderRadius: "50%", border: "1px solid #e8e4de",
+                  color: "#0a0a0a", transition: "all 0.3s ease",
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#FF5722"; e.currentTarget.style.color = "#FF5722"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.borderColor = "#e8e4de"; e.currentTarget.style.color = "#0a0a0a"; }}
+              >
+                <Linkedin size={18} />
+              </a>
+              <a href="tel:+919888246148" className="btn-dark mt-5 block w-fit" style={{ padding: "12px 24px", fontSize: 14 }}>
                 Contact Keshav
               </a>
 
