@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import { useToast } from "@/hooks/use-toast";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { useCanonical } from "@/hooks/useCanonical";
-import expertPortrait from "@/assets/redesign/expert-portrait.webp";
+import expertPortrait from "@/assets/redesign/expert-portrait.jpg";
 import { Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
