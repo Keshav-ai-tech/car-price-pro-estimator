@@ -18,6 +18,7 @@ import {
   Star,
   ChevronDown,
   Check,
+  Linkedin,
 } from "lucide-react";
 
 import heroCar from "@/assets/redesign/hero-car-portrait.webp";
@@ -727,6 +728,32 @@ const CTASection = () => {
             <div className="text-xs sm:text-[13px]" style={{ fontFamily: "'DM Sans', sans-serif", color: "#888" }}>
               Founder & Lead Analyst
             </div>
+            <a
+              href="https://www.linkedin.com/in/keshav-sharma-6aa33325b/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Keshav Sharma on LinkedIn"
+              className="inline-flex items-center justify-center mt-3 transition-colors"
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: "50%",
+                border: "1px solid rgba(255,255,255,0.12)",
+                color: "#aaa",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "#FF5722";
+                e.currentTarget.style.borderColor = "#FF5722";
+                e.currentTarget.style.color = "#fff";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)";
+                e.currentTarget.style.color = "#aaa";
+              }}
+            >
+              <Linkedin className="w-4 h-4" />
+            </a>
           </div>
         </div>
 
