@@ -5,7 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { useCanonical } from "@/hooks/useCanonical";
 import expertPortrait from "@/assets/redesign/expert-portrait.jpg";
-import { Loader2 } from "lucide-react";
+import { Loader2, Linkedin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 const ContactUs = () => {
