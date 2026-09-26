@@ -11,6 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import ValuationResult from "./ValuationResult";
+import NumberPlateInput, { PlateMeta, DEFAULT_PLATE_META, validatePlate, PLATE_INVALID_MESSAGE } from "./NumberPlateInput";
 import SearchableSelect from "./SearchableSelect";
 import LeadGenerationModal from "./LeadGenerationModal";
 import { supabase, SESSION_ID } from "@/integrations/supabase/client";
@@ -103,6 +104,7 @@ const CarValuationForm = () => {
   const [registrationState, setRegistrationState] = useState<string>("");
   const [registrationCity, setRegistrationCity] = useState<string>("");
   const [registrationNumber, setRegistrationNumber] = useState<string>("");
+  const [plateMeta, setPlateMeta] = useState<PlateMeta>(DEFAULT_PLATE_META);
   const [challanPending, setChallanPending] = useState<boolean>(false);
   const [insuranceType, setInsuranceType] = useState<string>("");
   
@@ -364,17 +366,11 @@ const CarValuationForm = () => {
     return `${num} km`;
   };
 
-  const handleRegistrationNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    let formattedValue = '';
-    if (value.length > 0) {
-      formattedValue = value.substring(0, 2);
-      if (value.length > 2) formattedValue += ' ' + value.substring(2, 4);
-      if (value.length > 4) formattedValue += ' ' + value.substring(4, 6);
-      if (value.length > 6) formattedValue += ' ' + value.substring(6, 10);
-    }
-    setRegistrationNumber(formattedValue);
+  const handleRegistrationNumberChange = (raw: string, meta: PlateMeta) => {
+    setRegistrationNumber(raw);
+    setPlateMeta(meta);
   };
+
   
   const validateStep = (currentStep: number): boolean => {
     const newErrors: Record<string, string> = {};
@@ -401,10 +397,12 @@ const CarValuationForm = () => {
     } else if (currentStep === 3) {
       if (!registrationState) newErrors.registrationState = "Please select registration state";
       if (!registrationCity) newErrors.registrationCity = "Please select registration city";
-      if (!registrationNumber) {
+      if (plateMeta.governmentBypass) {
+        // Government/VIP vehicles have no visible registration number — bypass.
+      } else if (!registrationNumber) {
         newErrors.registrationNumber = "Please enter registration number";
-      } else if (registrationNumber.length < 10) {
-        newErrors.registrationNumber = "Please enter a complete registration number";
+      } else if (!validatePlate(registrationNumber, plateMeta).valid) {
+        newErrors.registrationNumber = PLATE_INVALID_MESSAGE;
       }
     }
     setErrors(newErrors);
@@ -751,6 +749,7 @@ const CarValuationForm = () => {
     setRegistrationState("");
     setRegistrationCity("");
     setRegistrationNumber("");
+    setPlateMeta(DEFAULT_PLATE_META);
     setChallanPending(false);
     setInsuranceType("");
     
@@ -1321,18 +1320,13 @@ const CarValuationForm = () => {
                   
                   <div className="space-y-2 md:col-span-2">
                     <Label htmlFor="registrationNumber">Registration Number <span className="text-red-500">*</span></Label>
-                    <Input
+                    <NumberPlateInput
                       id="registrationNumber"
-                      placeholder="e.g. PB 91 AA 1234"
                       value={registrationNumber}
+                      meta={plateMeta}
                       onChange={handleRegistrationNumberChange}
-                      className={errors.registrationNumber ? "border-red-500" : ""}
+                      error={errors.registrationNumber}
                     />
-                    {errors.registrationNumber ? (
-                      <p className="text-xs text-red-500">{errors.registrationNumber}</p>
-                    ) : (
-                      <p className="text-xs text-gray-500">Format: State Code + District Number + Series + Vehicle Number (e.g., PB 91 AA 1234)</p>
-                    )}
                   </div>
                   
                   <div className="space-y-2">
