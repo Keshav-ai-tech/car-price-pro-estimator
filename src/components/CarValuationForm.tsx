@@ -460,14 +460,13 @@ const CarValuationForm = () => {
           depreciation_percentage: result.depreciationPercentage,
           confidence_score: result.confidenceScore,
           market_demand: result.marketDemand,
-        })
-        .eq('id', valuationId)
-        .eq('session_id', sessionIdRef.current)
-        .select();
+          },
+        },
+      });
 
       if (error) {
         console.error("Error updating valuation:", error);
-      } else if (!data || data.length === 0) {
+      } else if (!fnData || fnData.updated === 0) {
         console.warn("updateValuationInDatabase matched 0 rows for ID:", valuationId);
       } else {
         console.log("Valuation updated successfully - ID:", valuationId);
