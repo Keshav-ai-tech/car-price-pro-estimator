@@ -175,17 +175,15 @@ const CarValuationForm = () => {
 
       try {
         if (valuationId) {
-          // Update existing record
-          const { data, error } = await supabase
-            .from('car_valuations')
-            .update(formData)
-            .eq('id', valuationId)
-            .eq('session_id', sessionIdRef.current)
-            .select();
+          // Update existing record via the server-side function (session_id
+          // is verified there; direct table updates are not allowed by RLS).
+          const { data: fnData, error } = await supabase.functions.invoke('valuation-update', {
+            body: { id: valuationId, session_id: sessionIdRef.current, data: formData },
+          });
 
           if (error) {
             console.error("Auto-save update error:", error);
-          } else if (!data || data.length === 0) {
+          } else if (!fnData || fnData.updated === 0) {
             console.warn("Auto-save update matched 0 rows, re-inserting...");
             // Record may have been lost; re-insert
             const { error: reInsertError } = await supabase
@@ -426,9 +424,11 @@ const CarValuationForm = () => {
   const updateValuationInDatabase = useCallback(async (result: any) => {
     if (!valuationId) return;
     try {
-      const { data, error } = await supabase
-        .from('car_valuations')
-        .update({
+      const { data: fnData, error } = await supabase.functions.invoke('valuation-update', {
+        body: {
+          id: valuationId,
+          session_id: sessionIdRef.current,
+          data: {
           car_make: selectedMake,
           car_model: selectedModel,
           car_trim: selectedTrim || null,
