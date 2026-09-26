@@ -542,7 +542,7 @@ const CarValuationForm = () => {
           });
           return null;
         }
-        if (!data || data.length === 0) {
+        if (!fnData || fnData.updated === 0) {
           console.warn("saveValuation update matched 0 rows, inserting fresh record");
           const newId = crypto.randomUUID();
           const { error: insertError } = await supabase
