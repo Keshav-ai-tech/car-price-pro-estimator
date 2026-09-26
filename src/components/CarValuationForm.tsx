@@ -516,21 +516,22 @@ const CarValuationForm = () => {
     try {
       // If we already have a record from auto-save, update it with valuation results
       if (valuationId) {
-        const { data, error } = await supabase
-          .from('car_valuations')
-          .update({
-            ...formData,
-            estimated_value: result.estimatedValue,
-            value_range_min: result.valueRange?.min,
-            value_range_max: result.valueRange?.max,
-            depreciation: result.depreciation,
-            depreciation_percentage: result.depreciationPercentage,
-            confidence_score: result.confidenceScore,
-            market_demand: result.marketDemand,
-          })
-          .eq('id', valuationId)
-          .eq('session_id', sessionIdRef.current)
-          .select();
+        const { data: fnData, error } = await supabase.functions.invoke('valuation-update', {
+          body: {
+            id: valuationId,
+            session_id: sessionIdRef.current,
+            data: {
+              ...formData,
+              estimated_value: result.estimatedValue,
+              value_range_min: result.valueRange?.min,
+              value_range_max: result.valueRange?.max,
+              depreciation: result.depreciation,
+              depreciation_percentage: result.depreciationPercentage,
+              confidence_score: result.confidenceScore,
+              market_demand: result.marketDemand,
+            },
+          },
+        });
 
         if (error) {
           console.error("Error updating valuation with results:", error);
