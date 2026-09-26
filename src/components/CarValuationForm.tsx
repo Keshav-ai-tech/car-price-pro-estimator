@@ -175,17 +175,15 @@ const CarValuationForm = () => {
 
       try {
         if (valuationId) {
-          // Update existing record
-          const { data, error } = await supabase
-            .from('car_valuations')
-            .update(formData)
-            .eq('id', valuationId)
-            .eq('session_id', sessionIdRef.current)
-            .select();
+          // Update existing record via the server-side function (session_id
+          // is verified there; direct table updates are not allowed by RLS).
+          const { data: fnData, error } = await supabase.functions.invoke('valuation-update', {
+            body: { id: valuationId, session_id: sessionIdRef.current, data: formData },
+          });
 
           if (error) {
             console.error("Auto-save update error:", error);
-          } else if (!data || data.length === 0) {
+          } else if (!fnData || fnData.updated === 0) {
             console.warn("Auto-save update matched 0 rows, re-inserting...");
             // Record may have been lost; re-insert
             const { error: reInsertError } = await supabase
@@ -426,9 +424,11 @@ const CarValuationForm = () => {
   const updateValuationInDatabase = useCallback(async (result: any) => {
     if (!valuationId) return;
     try {
-      const { data, error } = await supabase
-        .from('car_valuations')
-        .update({
+      const { data: fnData, error } = await supabase.functions.invoke('valuation-update', {
+        body: {
+          id: valuationId,
+          session_id: sessionIdRef.current,
+          data: {
           car_make: selectedMake,
           car_model: selectedModel,
           car_trim: selectedTrim || null,
@@ -460,14 +460,13 @@ const CarValuationForm = () => {
           depreciation_percentage: result.depreciationPercentage,
           confidence_score: result.confidenceScore,
           market_demand: result.marketDemand,
-        })
-        .eq('id', valuationId)
-        .eq('session_id', sessionIdRef.current)
-        .select();
+          },
+        },
+      });
 
       if (error) {
         console.error("Error updating valuation:", error);
-      } else if (!data || data.length === 0) {
+      } else if (!fnData || fnData.updated === 0) {
         console.warn("updateValuationInDatabase matched 0 rows for ID:", valuationId);
       } else {
         console.log("Valuation updated successfully - ID:", valuationId);
@@ -517,21 +516,22 @@ const CarValuationForm = () => {
     try {
       // If we already have a record from auto-save, update it with valuation results
       if (valuationId) {
-        const { data, error } = await supabase
-          .from('car_valuations')
-          .update({
-            ...formData,
-            estimated_value: result.estimatedValue,
-            value_range_min: result.valueRange?.min,
-            value_range_max: result.valueRange?.max,
-            depreciation: result.depreciation,
-            depreciation_percentage: result.depreciationPercentage,
-            confidence_score: result.confidenceScore,
-            market_demand: result.marketDemand,
-          })
-          .eq('id', valuationId)
-          .eq('session_id', sessionIdRef.current)
-          .select();
+        const { data: fnData, error } = await supabase.functions.invoke('valuation-update', {
+          body: {
+            id: valuationId,
+            session_id: sessionIdRef.current,
+            data: {
+              ...formData,
+              estimated_value: result.estimatedValue,
+              value_range_min: result.valueRange?.min,
+              value_range_max: result.valueRange?.max,
+              depreciation: result.depreciation,
+              depreciation_percentage: result.depreciationPercentage,
+              confidence_score: result.confidenceScore,
+              market_demand: result.marketDemand,
+            },
+          },
+        });
 
         if (error) {
           console.error("Error updating valuation with results:", error);
@@ -542,7 +542,7 @@ const CarValuationForm = () => {
           });
           return null;
         }
-        if (!data || data.length === 0) {
+        if (!fnData || fnData.updated === 0) {
           console.warn("saveValuation update matched 0 rows, inserting fresh record");
           const newId = crypto.randomUUID();
           const { error: insertError } = await supabase
