@@ -68,13 +68,10 @@ export function normalizePlate(input: string): string {
 
 /**
  * Validate a raw normalized plate string.
- * Government/VIP bypass always validates; vintage mode accepts free-text
- * after a 2-letter state code prefix; everything else must match a strict format.
+ * Vintage mode accepts free-text after a 2-letter state code prefix;
+ * everything else must match a strict format.
  */
 export function validatePlate(raw: string, meta: PlateMeta): PlateValidationResult {
-  if (meta.governmentBypass) {
-    return { valid: true, category: "government", normalized: raw };
-  }
   if (!raw) {
     return { valid: false, category: null, normalized: raw };
   }
