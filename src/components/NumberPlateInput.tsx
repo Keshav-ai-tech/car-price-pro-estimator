@@ -17,7 +17,6 @@ import { cn } from "@/lib/utils";
  *  4. defense     — Ministry of Defence: ^[0-9]{2}[A-Z][0-9]{6}[A-Z]$  e.g. 05D123456H
  *  5. diplomatic  — ^[0-9]{1,3}(CD|CC|UN)[0-9]{1,4}$  e.g. 27CD45
  *  6. temporary   — ^[A-Z]{2}[0-9]{2}TR[0-9]{4}$  e.g. PB10TR1234
- *  7. government  — VIP/emblem plates with no visible number; bypasses the field
  */
 export type PlateCategory =
   | "standard"
@@ -25,13 +24,11 @@ export type PlateCategory =
   | "vintage"
   | "defense"
   | "diplomatic"
-  | "temporary"
-  | "government";
+  | "temporary";
 
 export interface PlateMeta {
   category: PlateCategory | null;
   vintageMode: boolean;
-  governmentBypass: boolean;
 }
 
 export interface PlateValidationResult {
@@ -48,7 +45,6 @@ export const PLATE_MAX_LENGTH = 13;
 export const DEFAULT_PLATE_META: PlateMeta = {
   category: null,
   vintageMode: false,
-  governmentBypass: false,
 };
 
 export const PLATE_INVALID_MESSAGE =
@@ -72,13 +68,10 @@ export function normalizePlate(input: string): string {
 
 /**
  * Validate a raw normalized plate string.
- * Government/VIP bypass always validates; vintage mode accepts free-text
- * after a 2-letter state code prefix; everything else must match a strict format.
+ * Vintage mode accepts free-text after a 2-letter state code prefix;
+ * everything else must match a strict format.
  */
 export function validatePlate(raw: string, meta: PlateMeta): PlateValidationResult {
-  if (meta.governmentBypass) {
-    return { valid: true, category: "government", normalized: raw };
-  }
   if (!raw) {
     return { valid: false, category: null, normalized: raw };
   }
@@ -160,13 +153,10 @@ export const NumberPlateInput = React.forwardRef<HTMLInputElement, NumberPlateIn
     const setVintageMode = (on: boolean) =>
       onChange(value, { ...meta, vintageMode: on, category: validatePlate(value, { ...meta, vintageMode: on }).category });
 
-    const setGovernmentBypass = (on: boolean) =>
-      onChange(value, { ...meta, governmentBypass: on, category: on ? "government" : validatePlate(value, { ...meta, governmentBypass: on }).category });
-
     // Only validate on blur or submit — a partial prefix mid-typing never errors.
     const internalError = blurred && !result.valid && value.length > 0 ? result.error : undefined;
     const effectiveError = error ?? internalError;
-    const showCheck = result.valid && result.category !== "government" && result.category !== "vintage" && !effectiveError;
+    const showCheck = result.valid && result.category !== "vintage" && !effectiveError;
 
     return (
       <div className={cn("space-y-2", className)}>
@@ -180,13 +170,12 @@ export const NumberPlateInput = React.forwardRef<HTMLInputElement, NumberPlateIn
             value={formatPlate(value)}
             onChange={handleChange}
             onBlur={() => setBlurred(true)}
-            disabled={disabled || meta.governmentBypass}
+            disabled={disabled}
             maxLength={PLATE_MAX_LENGTH + 3}
-            placeholder={meta.governmentBypass ? "No registration number required" : (placeholder ?? "e.g. PB 10 AB 1234")}
+            placeholder={placeholder ?? "e.g. PB 10 AB 1234"}
             className={cn(
               "uppercase tracking-wide pr-10 font-medium",
-              effectiveError && "border-red-500",
-              meta.governmentBypass && "opacity-60"
+              effectiveError && "border-red-500"
             )}
             ref={ref}
           />
@@ -197,8 +186,6 @@ export const NumberPlateInput = React.forwardRef<HTMLInputElement, NumberPlateIn
 
         {effectiveError ? (
           <p className="text-xs text-red-500">{effectiveError}</p>
-        ) : meta.governmentBypass ? (
-          <p className="text-xs text-gray-500">Registration number is not required for Government/VIP vehicles.</p>
         ) : (
           <p className="text-xs text-gray-500">
             {meta.vintageMode
@@ -216,21 +203,9 @@ export const NumberPlateInput = React.forwardRef<HTMLInputElement, NumberPlateIn
               id={id ? `${id}-vintage` : "plate-vintage"}
               checked={meta.vintageMode}
               onCheckedChange={(v) => setVintageMode(v === true)}
-              disabled={disabled || meta.governmentBypass}
-            />
-            Vintage/Old Format
-          </label>
-          <label
-            htmlFor={id ? `${id}-gov` : "plate-gov"}
-            className="flex cursor-pointer items-center gap-2 text-xs text-gray-700"
-          >
-            <Checkbox
-              id={id ? `${id}-gov` : "plate-gov"}
-              checked={meta.governmentBypass}
-              onCheckedChange={(v) => setGovernmentBypass(v === true)}
               disabled={disabled}
             />
-            Government/VIP Vehicle (no registration number)
+            Vintage/Old Format
           </label>
         </div>
       </div>

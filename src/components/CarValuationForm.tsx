@@ -397,9 +397,7 @@ const CarValuationForm = () => {
     } else if (currentStep === 3) {
       if (!registrationState) newErrors.registrationState = "Please select registration state";
       if (!registrationCity) newErrors.registrationCity = "Please select registration city";
-      if (plateMeta.governmentBypass) {
-        // Government/VIP vehicles have no visible registration number — bypass.
-      } else if (!registrationNumber) {
+      if (!registrationNumber) {
         newErrors.registrationNumber = "Please enter registration number";
       } else if (!validatePlate(registrationNumber, plateMeta).valid) {
         newErrors.registrationNumber = PLATE_INVALID_MESSAGE;
