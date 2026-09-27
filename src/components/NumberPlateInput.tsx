@@ -170,13 +170,12 @@ export const NumberPlateInput = React.forwardRef<HTMLInputElement, NumberPlateIn
             value={formatPlate(value)}
             onChange={handleChange}
             onBlur={() => setBlurred(true)}
-            disabled={disabled || meta.governmentBypass}
+            disabled={disabled}
             maxLength={PLATE_MAX_LENGTH + 3}
-            placeholder={meta.governmentBypass ? "No registration number required" : (placeholder ?? "e.g. PB 10 AB 1234")}
+            placeholder={placeholder ?? "e.g. PB 10 AB 1234"}
             className={cn(
               "uppercase tracking-wide pr-10 font-medium",
-              effectiveError && "border-red-500",
-              meta.governmentBypass && "opacity-60"
+              effectiveError && "border-red-500"
             )}
             ref={ref}
           />
