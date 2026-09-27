@@ -153,13 +153,10 @@ export const NumberPlateInput = React.forwardRef<HTMLInputElement, NumberPlateIn
     const setVintageMode = (on: boolean) =>
       onChange(value, { ...meta, vintageMode: on, category: validatePlate(value, { ...meta, vintageMode: on }).category });
 
-    const setGovernmentBypass = (on: boolean) =>
-      onChange(value, { ...meta, governmentBypass: on, category: on ? "government" : validatePlate(value, { ...meta, governmentBypass: on }).category });
-
     // Only validate on blur or submit — a partial prefix mid-typing never errors.
     const internalError = blurred && !result.valid && value.length > 0 ? result.error : undefined;
     const effectiveError = error ?? internalError;
-    const showCheck = result.valid && result.category !== "government" && result.category !== "vintage" && !effectiveError;
+    const showCheck = result.valid && result.category !== "vintage" && !effectiveError;
 
     return (
       <div className={cn("space-y-2", className)}>
