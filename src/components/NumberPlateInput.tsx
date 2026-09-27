@@ -186,8 +186,6 @@ export const NumberPlateInput = React.forwardRef<HTMLInputElement, NumberPlateIn
 
         {effectiveError ? (
           <p className="text-xs text-red-500">{effectiveError}</p>
-        ) : meta.governmentBypass ? (
-          <p className="text-xs text-gray-500">Registration number is not required for Government/VIP vehicles.</p>
         ) : (
           <p className="text-xs text-gray-500">
             {meta.vintageMode
@@ -205,21 +203,9 @@ export const NumberPlateInput = React.forwardRef<HTMLInputElement, NumberPlateIn
               id={id ? `${id}-vintage` : "plate-vintage"}
               checked={meta.vintageMode}
               onCheckedChange={(v) => setVintageMode(v === true)}
-              disabled={disabled || meta.governmentBypass}
-            />
-            Vintage/Old Format
-          </label>
-          <label
-            htmlFor={id ? `${id}-gov` : "plate-gov"}
-            className="flex cursor-pointer items-center gap-2 text-xs text-gray-700"
-          >
-            <Checkbox
-              id={id ? `${id}-gov` : "plate-gov"}
-              checked={meta.governmentBypass}
-              onCheckedChange={(v) => setGovernmentBypass(v === true)}
               disabled={disabled}
             />
-            Government/VIP Vehicle (no registration number)
+            Vintage/Old Format
           </label>
         </div>
       </div>
