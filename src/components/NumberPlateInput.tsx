@@ -17,7 +17,6 @@ import { cn } from "@/lib/utils";
  *  4. defense     — Ministry of Defence: ^[0-9]{2}[A-Z][0-9]{6}[A-Z]$  e.g. 05D123456H
  *  5. diplomatic  — ^[0-9]{1,3}(CD|CC|UN)[0-9]{1,4}$  e.g. 27CD45
  *  6. temporary   — ^[A-Z]{2}[0-9]{2}TR[0-9]{4}$  e.g. PB10TR1234
- *  7. government  — VIP/emblem plates with no visible number; bypasses the field
  */
 export type PlateCategory =
   | "standard"
@@ -25,13 +24,11 @@ export type PlateCategory =
   | "vintage"
   | "defense"
   | "diplomatic"
-  | "temporary"
-  | "government";
+  | "temporary";
 
 export interface PlateMeta {
   category: PlateCategory | null;
   vintageMode: boolean;
-  governmentBypass: boolean;
 }
 
 export interface PlateValidationResult {
@@ -48,7 +45,6 @@ export const PLATE_MAX_LENGTH = 13;
 export const DEFAULT_PLATE_META: PlateMeta = {
   category: null,
   vintageMode: false,
-  governmentBypass: false,
 };
 
 export const PLATE_INVALID_MESSAGE =
