@@ -11,7 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import ValuationResult from "./ValuationResult";
-import NumberPlateInput, { PlateMeta, DEFAULT_PLATE_META, validatePlate, PLATE_INVALID_MESSAGE } from "./NumberPlateInput";
+import NumberPlateInput, { PlateMeta, DEFAULT_PLATE_META, validatePlate, PLATE_INVALID_MESSAGE, formatPlate } from "./NumberPlateInput";
 import SearchableSelect from "./SearchableSelect";
 import LeadGenerationModal from "./LeadGenerationModal";
 import { supabase, SESSION_ID } from "@/integrations/supabase/client";
