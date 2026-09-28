@@ -11,7 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import ValuationResult from "./ValuationResult";
-import NumberPlateInput, { PlateMeta, DEFAULT_PLATE_META, validatePlate, PLATE_INVALID_MESSAGE } from "./NumberPlateInput";
+import NumberPlateInput, { PlateMeta, DEFAULT_PLATE_META, validatePlate, PLATE_INVALID_MESSAGE, formatPlate } from "./NumberPlateInput";
 import SearchableSelect from "./SearchableSelect";
 import LeadGenerationModal from "./LeadGenerationModal";
 import { supabase, SESSION_ID } from "@/integrations/supabase/client";
@@ -157,7 +157,7 @@ const CarValuationForm = () => {
     additional_notes: additionalNotes || null,
     registration_state: registrationState || 'NA',
     registration_city: registrationCity || 'NA',
-    registration_number: registrationNumber || 'NA',
+    registration_number: registrationNumber ? formatPlate(registrationNumber) : 'NA',
     challan_pending: challanPending,
     insurance_type: insuranceType || null,
     session_id: sessionIdRef.current,
@@ -446,7 +446,7 @@ const CarValuationForm = () => {
           additional_notes: additionalNotes || null,
           registration_state: registrationState,
           registration_city: registrationCity,
-          registration_number: registrationNumber,
+          registration_number: formatPlate(registrationNumber),
           challan_pending: challanPending,
           insurance_type: insuranceType || null,
           estimated_value: result.estimatedValue,
@@ -496,7 +496,7 @@ const CarValuationForm = () => {
       additional_notes: additionalNotes || null,
       registration_state: registrationState,
       registration_city: registrationCity,
-      registration_number: registrationNumber,
+      registration_number: formatPlate(registrationNumber),
       challan_pending: challanPending,
       insurance_type: insuranceType || null,
       estimated_value: result.estimatedValue,
