@@ -124,6 +124,7 @@ const CarValuationForm = () => {
   const autoSaveInFlightRef = useRef<Promise<void> | null>(null);
   const valuationIdRef = useRef<string | null>(null);
   const submittingRef = useRef(false);
+  useEffect(() => { valuationIdRef.current = valuationId; }, [valuationId]);
 
   // Must match the x-session-id header on the supabase client (RLS enforced).
   const sessionIdRef = useRef<string>(SESSION_ID);
@@ -625,6 +626,7 @@ const CarValuationForm = () => {
       
       setValuationResult(result);
       await updateValuationInDatabase(result);
+      submittingRef.current = false;
       
       toast({
         title: "Valuation updated!",
@@ -637,6 +639,7 @@ const CarValuationForm = () => {
         title: "Recalculation error",
         description: "There was an error recalculating. Please try again."
       });
+      submittingRef.current = false;
     }
   }, [selectedMake, selectedModel, selectedTrim, selectedVariant, year, kilometers, ownerNumber, fuelType, transmission, bodyType, condition, accidentHistory, serviceRecords, mechanicalIssues, paintWork, dents, registrationState, registrationCity, challanPending, insuranceType, purchasePrice, updateValuationInDatabase, toast]);
 
@@ -694,8 +697,10 @@ const CarValuationForm = () => {
       
       const savedId = await saveValuationToDatabase(result);
       if (savedId) {
+        valuationIdRef.current = savedId;
         setValuationId(savedId);
       }
+      submittingRef.current = false;
       
       toast({
         title: "Valuation completed!",
@@ -708,6 +713,7 @@ const CarValuationForm = () => {
         title: "Valuation error",
         description: "There was an error calculating your car's value. Please try again."
       });
+      submittingRef.current = false;
     }
   };
 
