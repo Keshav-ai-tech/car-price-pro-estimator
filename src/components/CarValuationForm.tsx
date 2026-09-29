@@ -121,6 +121,9 @@ const CarValuationForm = () => {
   const [showLeadModal, setShowLeadModal] = useState(false);
   const leadModalTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const autoSaveInFlightRef = useRef<Promise<void> | null>(null);
+  const valuationIdRef = useRef<string | null>(null);
+  const submittingRef = useRef(false);
 
   // Must match the x-session-id header on the supabase client (RLS enforced).
   const sessionIdRef = useRef<string>(SESSION_ID);
@@ -172,7 +175,9 @@ const CarValuationForm = () => {
       clearTimeout(autoSaveTimerRef.current);
     }
 
-    autoSaveTimerRef.current = setTimeout(async () => {
+    autoSaveTimerRef.current = setTimeout(() => {
+      if (submittingRef.current) return;
+      autoSaveInFlightRef.current = (async () => {
       const formData = buildFormData();
 
       try {
@@ -211,6 +216,7 @@ const CarValuationForm = () => {
           if (error) {
             console.error("Auto-save insert error:", error);
           } else {
+            valuationIdRef.current = newId;
             setValuationId(newId);
             console.log("Auto-saved (insert) - ID:", newId);
             setAutoSaveMessage("Draft saved automatically");
@@ -219,6 +225,7 @@ const CarValuationForm = () => {
       } catch (err) {
         console.error("Auto-save error:", err);
       }
+      })().finally(() => { autoSaveInFlightRef.current = null; });
     }, 1500); // 1.5s debounce
 
     return () => {
@@ -510,11 +517,12 @@ const CarValuationForm = () => {
     };
 
     try {
+      const currentId = valuationIdRef.current;
       // If we already have a record from auto-save, update it with valuation results
-      if (valuationId) {
+      if (currentId) {
         const { data: fnData, error } = await supabase.functions.invoke('valuation-update', {
           body: {
-            id: valuationId,
+            id: currentId,
             session_id: sessionIdRef.current,
             data: {
               ...formData,
@@ -551,8 +559,8 @@ const CarValuationForm = () => {
           setValuationId(newId);
           return newId;
         }
-        console.log("Valuation finalized (update) - ID:", valuationId);
-        return valuationId;
+        console.log("Valuation finalized (update) - ID:", currentId);
+        return currentId;
       }
 
       // Otherwise create new record
@@ -585,6 +593,12 @@ const CarValuationForm = () => {
 
   const recalculateAndUpdate = useCallback(async () => {
     try {
+      // Synchronize with auto-save: cancel pending draft save and wait for any
+      // in-flight one, so the first submit writes the full record to one row.
+      submittingRef.current = true;
+      if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current);
+      if (autoSaveInFlightRef.current) await autoSaveInFlightRef.current;
+
       const result = calculateValuation({
         make: selectedMake,
         model: selectedModel,
@@ -646,6 +660,12 @@ const CarValuationForm = () => {
     }
     
     try {
+      // Synchronize with auto-save: cancel pending draft save and wait for any
+      // in-flight one, so the first submit writes the full record to one row.
+      submittingRef.current = true;
+      if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current);
+      if (autoSaveInFlightRef.current) await autoSaveInFlightRef.current;
+
       const result = calculateValuation({
         make: selectedMake,
         model: selectedModel,
