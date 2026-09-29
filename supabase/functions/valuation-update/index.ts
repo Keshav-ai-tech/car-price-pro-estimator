@@ -60,6 +60,8 @@ Deno.serve(async (req) => {
   // Whitelist update fields; reject anything else.
   const update: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(data as Record<string, unknown>)) {
+    // Ownership token / id are never updatable; silently ignore them.
+    if (key === "session_id" || key === "id") continue;
     if (!ALLOWED_FIELDS.has(key)) {
       return json({ error: `Field not allowed: ${key}` }, 400);
     }
