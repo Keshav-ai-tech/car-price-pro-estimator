@@ -572,52 +572,15 @@ const CarValuationForm = () => {
     }
 
     // If editing, recalculate and update existing record
-    if (isEditing && valuationId) {
+    if (isEditing) {
       setIsEditing(false);
       await recalculateAndUpdate();
       return;
     }
     
     try {
-      // Synchronize with auto-save: cancel pending draft save and wait for any
-      // in-flight one, so the first submit writes the full record to one row.
-      submittingRef.current = true;
-      if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current);
-      if (autoSaveInFlightRef.current) await autoSaveInFlightRef.current;
-
-      const result = calculateValuation({
-        make: selectedMake,
-        model: selectedModel,
-        trim: selectedTrim,
-        variant: selectedVariant,
-        year: year || currentYear,
-        kilometers: Number(kilometers),
-        ownerNumber,
-        fuelType,
-        transmission,
-        bodyType,
-        condition,
-        accidentHistory,
-        serviceRecords,
-        hasMechanicalIssues: mechanicalIssues,
-        hasPaintWork: paintWork,
-        hasDents: dents,
-        registrationState,
-        registrationCity,
-        challanPending,
-        insuranceType,
-        purchasePrice: purchasePrice ? Number(purchasePrice) : undefined
-      });
-      
-      setValuationResult(result);
-      
-      const savedId = await saveValuationToDatabase(result);
-      if (savedId) {
-        valuationIdRef.current = savedId;
-        setValuationId(savedId);
-      }
-      submittingRef.current = false;
-      
+      // Same full-record save path as "Update Valuation".
+      await runValuationAndSave();
       toast({
         title: "Valuation completed!",
         description: "View your car's estimated value below."
@@ -629,7 +592,6 @@ const CarValuationForm = () => {
         title: "Valuation error",
         description: "There was an error calculating your car's value. Please try again."
       });
-      submittingRef.current = false;
     }
   };
 
