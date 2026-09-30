@@ -425,162 +425,64 @@ const CarValuationForm = () => {
     setStep(step - 1);
   };
 
-  const updateValuationInDatabase = useCallback(async (result: any) => {
-    if (!valuationId) return;
-    try {
-      const { data: fnData, error } = await supabase.functions.invoke('valuation-update', {
-        body: {
-          id: valuationId,
-          session_id: sessionIdRef.current,
-          data: {
-          car_make: selectedMake,
-          car_model: selectedModel,
-          car_trim: selectedTrim || null,
-          car_variant: selectedVariant || null,
-          manufacture_year: year || currentYear,
-          fuel_type: fuelType,
-          transmission: transmission,
-          body_type: bodyType,
-          kilometers_driven: Number(kilometers),
-          owner_number: ownerNumber,
-          vehicle_condition: condition,
-          usage_type: usageType || null,
-          purchase_price: purchasePrice ? Number(purchasePrice) : null,
-          accident_history: accidentHistory,
-          service_records: serviceRecords,
-          mechanical_issues: mechanicalIssues,
-          paint_work: paintWork,
-          dents: dents,
-          additional_notes: additionalNotes || null,
-          registration_state: registrationState,
-          registration_city: registrationCity,
-          registration_number: formatPlate(registrationNumber),
-          challan_pending: challanPending,
-          insurance_type: insuranceType || null,
-          estimated_value: result.estimatedValue,
-          value_range_min: result.valueRange?.min,
-          value_range_max: result.valueRange?.max,
-          depreciation: result.depreciation,
-          depreciation_percentage: result.depreciationPercentage,
-          confidence_score: result.confidenceScore,
-          market_demand: result.marketDemand,
-          },
-        },
-      });
-
-      if (error) {
-        console.error("Error updating valuation:", error);
-      } else if (!fnData || fnData.updated === 0) {
-        console.warn("updateValuationInDatabase matched 0 rows for ID:", valuationId);
-      } else {
-        console.log("Valuation updated successfully - ID:", valuationId);
-        setAutoSaveMessage("Changes saved automatically");
-      }
-    } catch (error) {
-      console.error("Error updating valuation in database:", error);
-    }
-  }, [valuationId, selectedMake, selectedModel, selectedTrim, selectedVariant, year, fuelType, transmission, bodyType, kilometers, ownerNumber, condition, usageType, purchasePrice, accidentHistory, serviceRecords, mechanicalIssues, paintWork, dents, additionalNotes, registrationState, registrationCity, registrationNumber, challanPending, insuranceType]);
-  
-  const saveValuationToDatabase = async (result: any) => {
-    const formData = {
-      car_make: selectedMake,
-      car_model: selectedModel,
-      car_trim: selectedTrim || null,
-      car_variant: selectedVariant || null,
-      manufacture_year: year || currentYear,
-      fuel_type: fuelType,
-      transmission: transmission,
-      body_type: bodyType,
-      kilometers_driven: Number(kilometers),
-      owner_number: ownerNumber,
-      vehicle_condition: condition,
-      usage_type: usageType || null,
-      purchase_price: purchasePrice ? Number(purchasePrice) : null,
-      accident_history: accidentHistory,
-      service_records: serviceRecords,
-      mechanical_issues: mechanicalIssues,
-      paint_work: paintWork,
-      dents: dents,
-      additional_notes: additionalNotes || null,
+  /**
+   * Single, shared persistence routine used by BOTH the first "Get Valuation"
+   * and every later "Update Valuation". It always writes the complete record
+   * (all form fields + full spaced registration number + valuation result)
+   * to the same row, so the first save is identical to an update.
+   */
+  const saveValuationToDatabase = async (result: any): Promise<string | null> => {
+    const fullData = {
+      ...buildFormData(),
       registration_state: registrationState,
       registration_city: registrationCity,
       registration_number: formatPlate(registrationNumber),
-      challan_pending: challanPending,
-      insurance_type: insuranceType || null,
       estimated_value: result.estimatedValue,
-      value_range_min: result.valueRange?.min,
-      value_range_max: result.valueRange?.max,
+      value_range_min: result.valueRange?.min ?? null,
+      value_range_max: result.valueRange?.max ?? null,
       depreciation: result.depreciation,
       depreciation_percentage: result.depreciationPercentage,
       confidence_score: result.confidenceScore,
       market_demand: result.marketDemand,
-      session_id: sessionIdRef.current
+    };
+
+    const insertRow = async (id: string) => {
+      const { error } = await supabase.from('car_valuations').insert({ id, ...fullData });
+      if (error) console.error("Valuation insert error:", error);
+      return !error;
     };
 
     try {
       const currentId = valuationIdRef.current;
-      // If we already have a record from auto-save, update it with valuation results
+
       if (currentId) {
         const { data: fnData, error } = await supabase.functions.invoke('valuation-update', {
-          body: {
-            id: currentId,
-            session_id: sessionIdRef.current,
-            data: {
-              ...formData,
-              estimated_value: result.estimatedValue,
-              value_range_min: result.valueRange?.min,
-              value_range_max: result.valueRange?.max,
-              depreciation: result.depreciation,
-              depreciation_percentage: result.depreciationPercentage,
-              confidence_score: result.confidenceScore,
-              market_demand: result.marketDemand,
-            },
-          },
+          body: { id: currentId, session_id: sessionIdRef.current, data: fullData },
         });
 
-        if (error) {
-          console.error("Error updating valuation with results:", error);
-          toast({
-            variant: "destructive",
-            title: "Failed to save valuation",
-            description: error.message || "Please try again."
-          });
-          return null;
+        if (!error && fnData && fnData.updated > 0) {
+          console.log("Valuation saved (full record) - ID:", currentId);
+          setAutoSaveMessage("Valuation saved");
+          return currentId;
         }
-        if (!fnData || fnData.updated === 0) {
-          console.warn("saveValuation update matched 0 rows, inserting fresh record");
-          const newId = crypto.randomUUID();
-          const { error: insertError } = await supabase
-            .from('car_valuations')
-            .insert({ id: newId, ...formData, estimated_value: result.estimatedValue, value_range_min: result.valueRange?.min, value_range_max: result.valueRange?.max, depreciation: result.depreciation, depreciation_percentage: result.depreciationPercentage, confidence_score: result.confidenceScore, market_demand: result.marketDemand });
-          if (insertError) {
-            console.error("Fallback insert error:", insertError);
-            return null;
-          }
-          setValuationId(newId);
-          return newId;
-        }
-        console.log("Valuation finalized (update) - ID:", currentId);
-        return currentId;
+
+        console.warn("Full update did not apply, falling back to insert:", error || fnData);
+        // Row missing: recreate it under the same ID so the record stays one row.
+        if (await insertRow(currentId)) return currentId;
       }
 
-      // Otherwise create new record
-      const newValuationId = crypto.randomUUID();
-      const { error } = await supabase
-        .from('car_valuations')
-        .insert({ id: newValuationId, ...formData });
-
-      if (error) {
-        console.error("Error saving valuation:", error);
-        toast({
-          variant: "destructive",
-          title: "Failed to save valuation",
-          description: error.message || "Please try again."
-        });
-        return null;
+      const newId = crypto.randomUUID();
+      if (await insertRow(newId)) {
+        console.log("Valuation saved (new full record) - ID:", newId);
+        return newId;
       }
-      console.log("Valuation saved successfully - ID:", newValuationId);
-      return newValuationId;
+
+      toast({
+        variant: "destructive",
+        title: "Failed to save valuation",
+        description: "Please try again."
+      });
+      return null;
     } catch (error: any) {
       console.error("Error saving valuation to database:", error);
       toast({
@@ -592,42 +494,57 @@ const CarValuationForm = () => {
     }
   };
 
-  const recalculateAndUpdate = useCallback(async () => {
-    try {
-      // Synchronize with auto-save: cancel pending draft save and wait for any
-      // in-flight one, so the first submit writes the full record to one row.
-      submittingRef.current = true;
-      if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current);
-      if (autoSaveInFlightRef.current) await autoSaveInFlightRef.current;
+  /** Cancel any pending draft save and wait for an in-flight one to finish. */
+  const syncWithAutoSave = async () => {
+    submittingRef.current = true;
+    if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current);
+    if (autoSaveInFlightRef.current) await autoSaveInFlightRef.current;
+  };
 
-      const result = calculateValuation({
-        make: selectedMake,
-        model: selectedModel,
-        trim: selectedTrim,
-        variant: selectedVariant,
-        year: year || currentYear,
-        kilometers: Number(kilometers),
-        ownerNumber,
-        fuelType,
-        transmission,
-        bodyType,
-        condition,
-        accidentHistory,
-        serviceRecords,
-        hasMechanicalIssues: mechanicalIssues,
-        hasPaintWork: paintWork,
-        hasDents: dents,
-        registrationState,
-        registrationCity,
-        challanPending,
-        insuranceType,
-        purchasePrice: purchasePrice ? Number(purchasePrice) : undefined
-      });
-      
+  const computeValuation = () => calculateValuation({
+    make: selectedMake,
+    model: selectedModel,
+    trim: selectedTrim,
+    variant: selectedVariant,
+    year: year || currentYear,
+    kilometers: Number(kilometers),
+    ownerNumber,
+    fuelType,
+    transmission,
+    bodyType,
+    condition,
+    accidentHistory,
+    serviceRecords,
+    hasMechanicalIssues: mechanicalIssues,
+    hasPaintWork: paintWork,
+    hasDents: dents,
+    registrationState,
+    registrationCity,
+    challanPending,
+    insuranceType,
+    purchasePrice: purchasePrice ? Number(purchasePrice) : undefined
+  });
+
+  /** Calculate + save full record. Same path for first submit and updates. */
+  const runValuationAndSave = async (): Promise<boolean> => {
+    await syncWithAutoSave();
+    try {
+      const result = computeValuation();
       setValuationResult(result);
-      await updateValuationInDatabase(result);
+      const savedId = await saveValuationToDatabase(result);
+      if (savedId) {
+        valuationIdRef.current = savedId;
+        setValuationId(savedId);
+      }
+      return true;
+    } finally {
       submittingRef.current = false;
-      
+    }
+  };
+
+  const recalculateAndUpdate = async () => {
+    try {
+      await runValuationAndSave();
       toast({
         title: "Valuation updated!",
         description: "Your car's valuation has been recalculated with the updated details."
@@ -639,9 +556,8 @@ const CarValuationForm = () => {
         title: "Recalculation error",
         description: "There was an error recalculating. Please try again."
       });
-      submittingRef.current = false;
     }
-  }, [selectedMake, selectedModel, selectedTrim, selectedVariant, year, kilometers, ownerNumber, fuelType, transmission, bodyType, condition, accidentHistory, serviceRecords, mechanicalIssues, paintWork, dents, registrationState, registrationCity, challanPending, insuranceType, purchasePrice, updateValuationInDatabase, toast]);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
