@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Mail, Phone, MapPin, Instagram, Facebook, Twitter, Linkedin, ArrowRight } from "lucide-react";
+import SponsorBadge from "@/components/SponsorBadge";
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -268,6 +269,13 @@ const Footer = () => {
               </li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      {/* Sponsor badge — centred, shown where the header has no room for it */}
+      <section className="lg:hidden" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+        <div className="car-container py-7 flex justify-center">
+          <SponsorBadge />
         </div>
       </section>
 
