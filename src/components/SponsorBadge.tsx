@@ -50,7 +50,7 @@ const SponsorBadge = ({ className = "" }: { className?: string }) => (
         flexShrink: 0,
       }}
     />
-    <span style={{ color: "#9a9a9a", fontWeight: 400 }}>Powered by</span>
+    <span style={{ color: "#9a9a9a", fontWeight: 400 }}>Powered by</span>{" "}
     <span style={{ color: "#ffffff", fontWeight: 600 }}>Keshav Motors</span>
   </span>
 );
