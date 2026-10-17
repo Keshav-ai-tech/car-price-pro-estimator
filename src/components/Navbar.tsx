@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ArrowRight } from "lucide-react";
-import SponsorBadge from "@/components/SponsorBadge";
 
 const navLinks = [
   { to: "/", label: "Home" },
