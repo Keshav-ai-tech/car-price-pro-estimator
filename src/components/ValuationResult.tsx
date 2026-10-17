@@ -397,6 +397,15 @@ const ValuationResult = ({
           <div className="grid gap-6">
             {/* Valuation Result Box */}
             <div className="text-center bg-gradient-to-br from-primary/10 to-primary/5 p-6 rounded-lg border-2 border-primary/30">
+              <div className="flex justify-center mb-4">
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-background px-3 py-1 text-[11px] font-medium text-muted-foreground shadow-sm"
+                  aria-label="Valuation Engine Powered by Keshav Motors"
+                >
+                  <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full bg-primary text-primary-foreground text-[8px] font-bold" aria-hidden="true">✓</span>
+                  Valuation Engine Powered by <span className="font-semibold text-foreground">Keshav Motors</span>
+                </span>
+              </div>
               <div className="text-sm text-muted-foreground mb-1">Final Calculated Price</div>
               <div className="text-4xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-2">
                 {formatCurrency(estimatedValue)}
