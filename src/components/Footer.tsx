@@ -271,6 +271,13 @@ const Footer = () => {
         </div>
       </section>
 
+      {/* Sponsor badge — centred, shown where the header has no room for it */}
+      <section className="lg:hidden" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+        <div className="car-container py-7 flex justify-center">
+          <SponsorBadge />
+        </div>
+      </section>
+
       {/* Bottom strip */}
       <section style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
         <div

@@ -25,6 +25,19 @@ const SponsorBadge = ({ className = "" }: { className?: string }) => (
       lineHeight: 1,
       whiteSpace: "nowrap",
       userSelect: "none",
+      transition: "border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease",
+    }}
+    onMouseEnter={(e) => {
+      const el = e.currentTarget;
+      el.style.borderColor = "rgba(255,87,34,0.55)";
+      el.style.boxShadow = "0 4px 14px rgba(0,0,0,0.26)";
+      el.style.transform = "translateY(-1px)";
+    }}
+    onMouseLeave={(e) => {
+      const el = e.currentTarget;
+      el.style.borderColor = "rgba(255,255,255,0.16)";
+      el.style.boxShadow = "0 2px 8px rgba(0,0,0,0.18)";
+      el.style.transform = "translateY(0)";
     }}
   >
     <span
