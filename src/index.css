@@ -588,3 +588,20 @@
 @media (max-width: 640px) {
   .car-container { padding-left: 1rem; padding-right: 1rem; }
 }
+
+/* ---------- Sponsor badge ("Powered by Keshav Motors") ---------- */
+.sponsor-badge {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Header variant: only shown once the header has room for it (desktop). */
+.sponsor-badge--header {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .sponsor-badge--header {
+    display: inline-flex;
+  }
+}

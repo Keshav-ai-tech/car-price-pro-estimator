@@ -3,14 +3,12 @@ import React from "react";
 /**
  * Compact sponsor-style badge: "Powered by Keshav Motors".
  * Dark pill, white text, subtle border + shadow. Rendered in the header
- * (desktop) or centred in the footer (tablet / mobile).
+ * (desktop, via .sponsor-badge--header) or centred in the footer.
  */
 const SponsorBadge = ({ className = "" }: { className?: string }) => (
   <span
     className={`sponsor-badge ${className}`}
     style={{
-      display: "inline-flex",
-      alignItems: "center",
       gap: 6,
       height: 30,
       padding: "0 12px",
@@ -50,8 +48,9 @@ const SponsorBadge = ({ className = "" }: { className?: string }) => (
         flexShrink: 0,
       }}
     />
-    <span style={{ color: "#9a9a9a", fontWeight: 400 }}>Powered by</span>{" "}
-    <span style={{ color: "#ffffff", fontWeight: 600 }}>Keshav Motors</span>
+    <span style={{ color: "#9a9a9a", fontWeight: 400 }}>
+      Powered by <span style={{ color: "#ffffff", fontWeight: 600 }}>Keshav Motors</span>
+    </span>
   </span>
 );
 

@@ -102,7 +102,7 @@ const Navbar = () => {
           </div>
 
           <div className="hidden md:flex items-center gap-4">
-            <SponsorBadge className="hidden lg:inline-flex" />
+            <SponsorBadge className="sponsor-badge--header" />
             <button
               onClick={scrollToValuation}
               className="btn-gradient"
