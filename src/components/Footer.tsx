@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Mail, Phone, MapPin, Instagram, Facebook, Twitter, Linkedin, ArrowRight } from "lucide-react";
+import SponsorBadge from "@/components/SponsorBadge";
 
 const Footer = () => {
   const year = new Date().getFullYear();
