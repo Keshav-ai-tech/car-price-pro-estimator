@@ -51,15 +51,6 @@
     --ring: 14 100% 57%;
 
     --radius: 0.75rem;
-
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 0 0% 4%;
-    --sidebar-primary: 14 100% 57%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 36 25% 96%;
-    --sidebar-accent-foreground: 0 0% 4%;
-    --sidebar-border: 33 22% 89%;
-    --sidebar-ring: 14 100% 57%;
   }
 
   /* Force-light for any leftover .dark / .light selectors */

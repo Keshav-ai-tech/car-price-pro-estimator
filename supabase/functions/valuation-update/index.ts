@@ -1,74 +1,124 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { validateUpdatePayload } from "./validation.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-session-id, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+const MAX_BODY_BYTES = 32_768;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX_REQUESTS = 60;
 
-// Only these columns may be updated through this endpoint.
-const ALLOWED_FIELDS = new Set([
-  "car_make", "car_model", "car_trim", "car_variant", "manufacture_year",
-  "fuel_type", "transmission", "body_type", "kilometers_driven",
-  "owner_number", "vehicle_condition", "usage_type", "purchase_price",
-  "accident_history", "service_records", "mechanical_issues", "paint_work",
-  "dents", "additional_notes", "registration_state", "registration_city",
-  "registration_number", "challan_pending", "insurance_type",
-  "estimated_value", "value_range_min", "value_range_max", "depreciation",
-  "depreciation_percentage", "confidence_score", "market_demand",
-]);
+const ALLOWED_ORIGINS = new Set(
+  (Deno.env.get("ALLOWED_ORIGINS") ||
+    "https://carpricepro.in,https://www.carpricepro.in,http://localhost:8080,http://127.0.0.1:8080")
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean),
+);
 
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function buildCorsHeaders(origin: string | null): Record<string, string> {
+  const headers: Record<string, string> = {
+    "Access-Control-Allow-Headers":
+      "authorization, x-client-info, apikey, content-type, x-session-id, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
+  }
+  return headers;
+}
 
-function json(body: unknown, status = 200) {
+// Per-instance sliding-window rate limit bucket (keyed by client IP / session)
+const rateBuckets = new Map<string, number[]>();
+
+function isRateLimited(key: string, now = Date.now()): boolean {
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
+  const timestamps = (rateBuckets.get(key) ?? []).filter((t) => t > windowStart);
+  if (timestamps.length >= RATE_LIMIT_MAX_REQUESTS) {
+    rateBuckets.set(key, timestamps);
+    return true;
+  }
+  timestamps.push(now);
+  rateBuckets.set(key, timestamps);
+  // Prevent unbounded map growth
+  if (rateBuckets.size > 5000) {
+    for (const [k, list] of rateBuckets.entries()) {
+      if (list.length === 0 || list[list.length - 1] <= windowStart) {
+        rateBuckets.delete(k);
+      }
+    }
+  }
+  return false;
+}
+
+function json(body: unknown, status: number, corsHeaders: Record<string, string>, extraHeaders?: Record<string, string>) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: {
+      ...corsHeaders,
+      "Content-Type": "application/json",
+      "X-Content-Type-Options": "nosniff",
+      ...(extraHeaders ?? {}),
+    },
   });
 }
 
 Deno.serve(async (req) => {
+  const origin = req.headers.get("origin");
+  const corsHeaders = buildCorsHeaders(origin);
+
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return json({ error: "Origin not allowed" }, 403, corsHeaders);
+  }
+
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
   if (req.method !== "POST") {
-    return json({ error: "Method not allowed" }, 405);
+    return json({ error: "Method not allowed" }, 405, corsHeaders);
   }
 
-  let payload: { id?: unknown; session_id?: unknown; data?: unknown };
+  const clientIp =
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    req.headers.get("cf-connecting-ip") ||
+    "unknown";
+  if (isRateLimited(`ip:${clientIp}`)) {
+    return json({ error: "Too many requests" }, 429, corsHeaders, { "Retry-After": "60" });
+  }
+
+  const contentLength = Number(req.headers.get("content-length") || "0");
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return json({ error: "Payload too large" }, 413, corsHeaders);
+  }
+
+  let rawBody: string;
   try {
-    payload = await req.json();
+    rawBody = await req.text();
   } catch {
-    return json({ error: "Invalid JSON body" }, 400);
+    return json({ error: "Failed to read request body" }, 400, corsHeaders);
+  }
+  if (new TextEncoder().encode(rawBody).length > MAX_BODY_BYTES) {
+    return json({ error: "Payload too large" }, 413, corsHeaders);
   }
 
-  const { id, session_id, data } = payload ?? {};
-
-  // The session_id is a per-browser UUID generated at insert time; it acts as
-  // the ownership token for the row. Both must be valid UUIDs.
-  if (typeof id !== "string" || !UUID_RE.test(id)) {
-    return json({ error: "Invalid id" }, 400);
-  }
-  if (typeof session_id !== "string" || !UUID_RE.test(session_id)) {
-    return json({ error: "Invalid session_id" }, 400);
-  }
-  if (!data || typeof data !== "object" || Array.isArray(data)) {
-    return json({ error: "Invalid data" }, 400);
+  let payload: unknown;
+  try {
+    payload = JSON.parse(rawBody);
+  } catch {
+    return json({ error: "Invalid JSON body" }, 400, corsHeaders);
   }
 
-  // Whitelist update fields; reject anything else.
-  const update: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(data as Record<string, unknown>)) {
-    // Ownership token / id are never updatable; silently ignore them.
-    if (key === "session_id" || key === "id") continue;
-    if (!ALLOWED_FIELDS.has(key)) {
-      return json({ error: `Field not allowed: ${key}` }, 400);
-    }
-    update[key] = value;
+  const validated = validateUpdatePayload(payload);
+  if (!validated.ok) {
+    return json({ error: validated.error }, validated.status, corsHeaders);
   }
-  if (Object.keys(update).length === 0) {
-    return json({ error: "Nothing to update" }, 400);
+
+  // If the client also sent x-session-id header, ensure it matches the body session_id
+  const headerSessionId = req.headers.get("x-session-id");
+  if (headerSessionId && headerSessionId !== validated.sessionId) {
+    return json({ error: "Session mismatch" }, 403, corsHeaders);
+  }
+
+  if (isRateLimited(`session:${validated.sessionId}`)) {
+    return json({ error: "Too many requests" }, 429, corsHeaders, { "Retry-After": "60" });
   }
 
   const supabase = createClient(
@@ -78,15 +128,15 @@ Deno.serve(async (req) => {
 
   const { data: rows, error } = await supabase
     .from("car_valuations")
-    .update(update)
-    .eq("id", id)
-    .eq("session_id", session_id)
+    .update(validated.update)
+    .eq("id", validated.id)
+    .eq("session_id", validated.sessionId)
     .select("id");
 
   if (error) {
     console.error("valuation-update error:", error.message);
-    return json({ error: "Update failed" }, 500);
+    return json({ error: "Update failed" }, 500, corsHeaders);
   }
 
-  return json({ updated: rows?.length ?? 0 });
+  return json({ updated: rows?.length ?? 0 }, 200, corsHeaders);
 });

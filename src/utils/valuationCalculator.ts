@@ -28,7 +28,7 @@ interface ValuationParams {
   purchasePrice?: number;
 }
 
-interface ValuationResult {
+export interface ValuationResultData {
   estimatedValue: number;
   valueRange: {
     min: number;
@@ -57,6 +57,7 @@ interface ValuationResult {
     kmBandLabel: string;
     ownerMultiplier: number;
     conditionMultiplier: number;
+    transmissionMultiplier?: number;
     fuelMultiplier: number;
     locationMultiplier: number;
     finalValue: number;
@@ -70,14 +71,16 @@ interface ValuationResult {
     min: number;
     max: number;
   };
+  validUntil?: Date;
+  cityFactorDescription?: string;
 }
+
+type ValuationResult = ValuationResultData;
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-// ============================================================================
 // BASE / ORIGINAL EX-SHOWROOM PRICES (in lakhs) - proxy for both original
 // price and current-new price (used for the max-valuation cap)
-// ============================================================================
 const baseValues: Record<string, number> = {
   // Maruti
   "maruti-swift": 8.5,
@@ -234,14 +237,197 @@ const baseValues: Record<string, number> = {
   // Isuzu / Force
   "isuzu-dmax": 25.0,
   "isuzu-mux": 35.0,
+  "isuzu-hilander": 21.0,
+  "isuzu-scab": 18.0,
   "force-gurkha": 18.0,
-  "force-urbania": 25.0,
+  "force-gurkha-5door": 19.5,
+  "force-urbania": 30.0,
+  "force-trax": 15.0,
+
+  // Additional Maruti models (legacy & current)
+  "maruti-alto-800": 4.2,
+  "maruti-alto-k10-old": 4.8,
+  "maruti-zen-estilo": 4.5,
+  "maruti-zen": 4.0,
+  "maruti-ritz": 6.0,
+  "maruti-a-star": 4.6,
+  "maruti-sx4": 9.0,
+  "maruti-omni": 3.5,
+  "maruti-gypsy": 6.5,
+  "maruti-vitara-brezza": 10.5,
+  "maruti-s-cross": 11.0,
+  "maruti-baleno-rs": 9.2,
+
+  // Additional Hyundai models
+  "hyundai-kona": 24.0,
+  "hyundai-aura": 8.0,
+  "hyundai-ioniq5": 46.0,
+  "hyundai-ioniq6": 52.0,
+  "hyundai-xcent": 7.5,
+  "hyundai-getz": 5.5,
+  "hyundai-accent": 7.0,
+  "hyundai-eon": 4.5,
+  "hyundai-elantra": 19.0,
+  "hyundai-i20-active": 9.0,
+  "hyundai-sonata": 21.0,
+
+  // Additional Tata models
+  "tata-nexonev": 16.5,
+  "tata-tigorzev": 13.0,
+  "tata-curvv": 14.5,
+  "tata-curvvev": 19.5,
+  "tata-punchev": 12.5,
+  "tata-tiago-ev": 10.0,
+  "tata-indica": 4.8,
+  "tata-indica-vista": 5.5,
+  "tata-indigo": 6.0,
+  "tata-bolt": 6.2,
+  "tata-zest": 7.2,
+  "tata-nano": 2.8,
+  "tata-sumo": 8.5,
+  "tata-hexa": 16.5,
+  "tata-aria": 14.0,
+  "tata-manza": 7.5,
+
+  // Additional Mahindra models
+  "mahindra-scorpion": 18.0,
+  "mahindra-xuv400ev": 16.5,
+  "mahindra-tharroxx": 17.5,
+  "mahindra-xev9e": 24.5,
+  "mahindra-be6e": 21.5,
+  "mahindra-xuv3xo": 11.0,
+  "mahindra-xuv500": 16.5,
+  "mahindra-xylo": 10.5,
+  "mahindra-quanto": 7.8,
+  "mahindra-kuv100": 6.8,
+  "mahindra-tuv300": 9.8,
+  "mahindra-verito": 7.2,
+  "mahindra-scorpio-classic": 15.0,
+  "mahindra-bolero-neo": 11.0,
+
+  // Additional Kia models
+  "kia-ev6": 62.0,
+  "kia-syros": 12.0,
+  "kia-ev9": 130.0,
+
+  // Additional Honda models (including carData IDs without hyphens)
+  "honda-elevate": 14.5,
+  "honda-jazz": 9.0,
+  "honda-wrv": 10.5,
+  "honda-crv": 29.0,
+  "honda-mobilio": 9.5,
+  "honda-brv": 12.5,
+  "honda-brio": 6.2,
+  "honda-accord": 32.0,
+
+  // Additional Toyota models
+  "toyota-urban_cruiser": 11.0,
+  "toyota-vellfire": 122.0,
+  "toyota-hilux": 35.0,
+  "toyota-hycross": 26.0,
+  "toyota-taisor": 10.5,
+  "toyota-rumion": 12.5,
+  "toyota-landcruiser": 210.0,
+  "toyota-yaris": 11.0,
+  "toyota-etios": 7.5,
+  "toyota-innova-crysta": 22.0,
+  "toyota-etios-liva": 6.5,
+  "toyota-qualis": 7.0,
+
+  // Additional MG models
+  "mg-comet": 8.5,
+  "mg-windsor": 15.0,
+  "mg-hectorplus": 20.0,
+  "mg-zs-ev-old": 22.0,
+
+  // Renault & Nissan
+  "renault-kwid": 5.5,
+  "renault-triber": 7.5,
+  "renault-kiger": 8.5,
+  "renault-duster": 12.0,
+  "renault-captur": 12.0,
+  "renault-lodgy": 10.5,
+  "renault-pulse": 6.0,
+  "renault-scala": 8.5,
+  "renault-fluence": 14.5,
+  "nissan-magnite": 8.5,
+  "nissan-kicks": 12.5,
+  "nissan-xtrail": 49.0,
+  "nissan-terrano": 12.0,
+  "nissan-sunny": 8.5,
+  "nissan-micra": 6.5,
+  "nissan-evalia": 10.5,
+
+  // Jeep, Citroen, BYD
+  "jeep-compass": 24.0,
+  "jeep-meridian": 33.0,
+  "jeep-wrangler": 68.0,
+  "jeep-grand-cherokee": 80.0,
+  "citroen-c3": 7.5,
+  "citroen-c5-aircross": 37.0,
+  "citroen-c3-aircross": 12.0,
+  "citroen-basalt": 11.0,
+  "citroen-ec3": 12.5,
+  "byd-seal": 45.0,
+  "byd-atto3": 34.0,
+  "byd-e6": 29.0,
+  "byd-sealion7": 50.0,
+  "byd-emax-7": 29.0,
+
+  // Additional VW / Skoda / Ford
+  "volkswagen-tiguan": 36.0,
+  "volkswagen-passat": 30.0,
+  "volkswagen-golfgti": 52.0,
+  "volkswagen-ameo": 7.5,
+  "volkswagen-jetta": 18.0,
+  "skoda-octavia": 28.0,
+  "skoda-superb": 38.0,
+  "skoda-kodiaq": 40.0,
+  "skoda-kylaq": 10.5,
+  "skoda-fabia": 6.5,
+  "skoda-laura": 16.0,
+  "skoda-yeti": 18.0,
+  "ford-freestyle": 7.5,
+  "ford-fiesta": 8.5,
+  "ford-ikon": 6.5,
+  "ford-classic": 7.0,
+
+  // Additional Mercedes / BMW / Audi / Volvo / MINI
+  "mercedes-a-class": 46.0,
+  "mercedes-gle": 98.0,
+  "mercedes-gls": 135.0,
+  "mercedes-amg-gt": 270.0,
+  "mercedes-eqc": 99.0,
+  "mercedes-eqs": 162.0,
+  "mercedes-eqa": 66.0,
+  "mercedes-eqb": 75.0,
+  "bmw-1-series": 34.0,
+  "bmw-2-series": 45.0,
+  "bmw-x1": 50.0,
+  "bmw-x7": 130.0,
+  "bmw-ix": 125.0,
+  "bmw-i4": 74.0,
+  "bmw-i7": 205.0,
+  "bmw-ix1": 67.0,
+  "audi-a3": 36.0,
+  "audi-a8": 135.0,
+  "audi-q2": 38.0,
+  "audi-q8": 115.0,
+  "audi-etron": 105.0,
+  "audi-etrongt": 175.0,
+  "audi-q8etron": 118.0,
+  "volvo-xc40": 46.0,
+  "volvo-xc60": 68.0,
+  "volvo-xc90": 100.0,
+  "volvo-s90": 68.0,
+  "volvo-c40recharge": 62.0,
+  "volvo-xc40recharge": 58.0,
+  "mini-mini-3door": 42.0,
+  "mini-mini-5door": 44.0,
 };
 
-// ============================================================================
 // STEP 1: SEGMENT CLASSIFICATION
 // 1 = High-demand mass market, 2 = Mid-demand, 3 = SUV/MUV, 4 = Luxury
-// ============================================================================
 const LUXURY_MAKES = [
   'mercedes', 'bmw', 'audi', 'jaguar', 'volvo', 'land-rover', 'landrover',
   'lexus', 'porsche', 'maserati', 'mini', 'bentley', 'ferrari',
@@ -289,10 +475,8 @@ const determineSegment = (make: string, model: string, bodyType: string): number
   return 2;
 };
 
-// ============================================================================
 // STEP 3: AGE-BASED RESIDUAL VALUE TABLE (% of original ex-showroom price)
 // rows = age 1..15, columns = segment 1..4
-// ============================================================================
 const RESIDUAL_TABLE: Record<number, [number, number, number, number]> = {
   1: [78, 75, 80, 72],
   2: [72, 68, 74, 65],
@@ -312,19 +496,20 @@ const RESIDUAL_TABLE: Record<number, [number, number, number, number]> = {
 };
 
 const getResidualPercentage = (age: number, segment: number): number => {
-  if (age < 1) return 90; // <1 year old: near-new
-  const clampedAge = Math.min(age, 15);
-  const row = RESIDUAL_TABLE[clampedAge];
-  return row[segment - 1];
+  const safeAge = Number.isFinite(age) ? Math.max(0, Math.round(age)) : 0;
+  if (safeAge < 1) return 90; // <1 year old: near-new
+  const clampedAge = Math.min(safeAge, 15);
+  const safeSegment = Math.min(Math.max(Math.round(segment) || 2, 1), 4);
+  const row = RESIDUAL_TABLE[clampedAge] ?? RESIDUAL_TABLE[15];
+  return row[safeSegment - 1];
 };
 
-// ============================================================================
 // STEP 4: KILOMETERS ADJUSTMENT (segment-specific)
-// ============================================================================
 const getKmMultiplier = (kilometers: number, age: number, segment: number): number => {
-  const effectiveAge = Math.max(age, 1);
+  const safeKm = Number.isFinite(kilometers) ? Math.max(0, kilometers) : 0;
+  const effectiveAge = Math.max(Number.isFinite(age) ? age : 1, 1);
   const expectedKm = 12000 * effectiveAge;
-  const ratio = kilometers / expectedKm;
+  const ratio = safeKm / expectedKm;
 
   // [<0.60, 0.60-0.80, 0.80-1.20, 1.20-1.50, >1.50]
   const table: Record<number, [number, number, number, number, number]> = {
@@ -333,7 +518,7 @@ const getKmMultiplier = (kilometers: number, age: number, segment: number): numb
     3: [1.09, 1.05, 1.00, 0.94, 0.89],
     4: [1.12, 1.08, 1.00, 0.93, 0.87],
   };
-  const m = table[segment];
+  const m = table[segment] ?? table[2];
 
   if (ratio < 0.60) return m[0];
   if (ratio < 0.80) return m[1];
@@ -343,9 +528,10 @@ const getKmMultiplier = (kilometers: number, age: number, segment: number): numb
 };
 
 const getKmBandLabel = (kilometers: number, age: number): string => {
-  const effectiveAge = Math.max(age, 1);
+  const safeKm = Number.isFinite(kilometers) ? Math.max(0, kilometers) : 0;
+  const effectiveAge = Math.max(Number.isFinite(age) ? age : 1, 1);
   const expectedKm = 12000 * effectiveAge;
-  const ratio = kilometers / expectedKm;
+  const ratio = safeKm / expectedKm;
   if (ratio < 0.60) return "Very low usage (bonus)";
   if (ratio < 0.80) return "Below average usage (bonus)";
   if (ratio <= 1.20) return "Average usage (neutral)";
@@ -353,11 +539,10 @@ const getKmBandLabel = (kilometers: number, age: number): string => {
   return "High usage (penalty)";
 };
 
-// ============================================================================
 // STEP 5: OWNERS MULTIPLIER
-// ============================================================================
 const getOwnerMultiplier = (ownerNumber: number): number => {
-  switch (ownerNumber) {
+  const safeOwner = Number.isFinite(ownerNumber) ? Math.max(1, Math.round(ownerNumber)) : 1;
+  switch (safeOwner) {
     case 1: return 1.00;
     case 2: return 0.95;
     case 3: return 0.90;
@@ -365,10 +550,16 @@ const getOwnerMultiplier = (ownerNumber: number): number => {
   }
 };
 
-// ============================================================================
-// STEP 6: CONDITION MULTIPLIER (product of all relevant factors)
-// ============================================================================
+// STEP 6: CONDITION & TRANSMISSION MULTIPLIERS
+const CONDITION_MULTIPLIERS: Record<VehicleCondition, number> = {
+  excellent: 1.05,
+  good: 1.00,
+  fair: 0.90,
+  poor: 0.78,
+};
+
 const getConditionMultiplier = (params: {
+  condition: VehicleCondition;
   serviceRecords: boolean;
   accidentHistory: boolean;
   hasPaintWork: boolean;
@@ -376,7 +567,7 @@ const getConditionMultiplier = (params: {
   hasMechanicalIssues: boolean;
   insuranceType?: string;
 }): number => {
-  let m = 1.0;
+  let m = CONDITION_MULTIPLIERS[params.condition] ?? 1.0;
 
   // Service records
   m *= params.serviceRecords ? 1.03 : 0.97;
@@ -400,9 +591,16 @@ const getConditionMultiplier = (params: {
   return m;
 };
 
-// ============================================================================
+const getTransmissionMultiplier = (transmission: string): number => {
+  const t = (transmission || '').toLowerCase();
+  if (t.includes('amt')) return 1.01;
+  if (t.includes('auto') || t.includes('cvt') || t.includes('dct') || t.includes('dsg') || t.includes('imt')) {
+    return 1.03;
+  }
+  return 1.00;
+};
+
 // STEP 7: FUEL MULTIPLIER (with NCR diesel rule)
-// ============================================================================
 const NCR_CITIES = [
   'delhi', 'new-delhi', 'gurugram', 'gurgaon', 'noida', 'greater-noida',
   'ghaziabad', 'faridabad', 'sonipat', 'sonepat', 'bahadurgarh',
@@ -427,9 +625,7 @@ const getFuelMultiplier = (fuelType: string, city: string, age: number): number 
   return 1.00; // petrol
 };
 
-// ============================================================================
 // STEP 8: LOCATION MULTIPLIER
-// ============================================================================
 const METRO_CITIES = [
   'mumbai', 'delhi', 'new-delhi', 'bangalore', 'bengaluru', 'chennai',
   'kolkata', 'hyderabad', 'pune', 'ahmedabad',
@@ -449,9 +645,7 @@ const getLocationMultiplier = (city: string): number => {
   return 0.98;
 };
 
-// ============================================================================
 // CONFIDENCE SCORE
-// ============================================================================
 const calculateConfidenceScore = (params: ValuationParams, hasPurchasePrice: boolean): number => {
   let score = 80;
 
@@ -468,42 +662,38 @@ const calculateConfidenceScore = (params: ValuationParams, hasPurchasePrice: boo
   return Math.min(Math.max(score, 60), 95);
 };
 
-// ============================================================================
-// COMPARABLES
-// ============================================================================
+// COMPARABLES (deterministic market band offsets)
 const generateComparables = (make: string, model: string, estimatedValue: number) => {
   return [
     {
       description: `${make} ${model} (similar age, lower kms)`,
-      price: Math.round(estimatedValue * (1 + (Math.random() * 0.06 + 0.03))),
+      price: roundToThousand(estimatedValue * 1.05),
       difference: "Higher"
     },
     {
       description: `${make} ${model} (similar age, higher kms)`,
-      price: Math.round(estimatedValue * (1 - (Math.random() * 0.05 + 0.02))),
+      price: roundToThousand(estimatedValue * 0.95),
       difference: "Lower"
     },
     {
       description: `${make} ${model} (certified pre-owned)`,
-      price: Math.round(estimatedValue * (1 + (Math.random() * 0.06 + 0.06))),
+      price: roundToThousand(estimatedValue * 1.09),
       difference: "Premium"
     },
     {
       description: `${make} ${model} (newer model)`,
-      price: Math.round(estimatedValue * (1 + (Math.random() * 0.08 + 0.12))),
+      price: roundToThousand(estimatedValue * 1.15),
       difference: "Higher"
     },
     {
       description: `${make} ${model} (older model)`,
-      price: Math.round(estimatedValue * (1 - (Math.random() * 0.07 + 0.09))),
+      price: roundToThousand(estimatedValue * 0.88),
       difference: "Lower"
     }
   ];
 };
 
-// ============================================================================
 // INSURANCE ESTIMATE
-// ============================================================================
 const calculateInsuranceEstimate = (value: number, fuelType: string, vehicleAge: number) => {
   const f = fuelType.toLowerCase();
   const fuelFactor = f.includes('diesel') ? 1.1 :
@@ -523,34 +713,33 @@ const calculateInsuranceEstimate = (value: number, fuelType: string, vehicleAge:
 // Round to nearest 1000
 const roundToThousand = (value: number): number => Math.round(value / 1000) * 1000;
 
-// ============================================================================
 // MAIN VALUATION FUNCTION
-// ============================================================================
 export const calculateValuation = (params: ValuationParams): ValuationResult => {
-  const age = Math.max(CURRENT_YEAR - params.year, 0);
+  const safeYear = Number.isFinite(params.year)
+    ? Math.min(Math.max(Math.round(params.year), 1980), CURRENT_YEAR + 1)
+    : CURRENT_YEAR;
+  const safeKm = Number.isFinite(params.kilometers)
+    ? Math.min(Math.max(Math.round(params.kilometers), 0), 9999999)
+    : 0;
+  const safeOwner = Number.isFinite(params.ownerNumber)
+    ? Math.min(Math.max(Math.round(params.ownerNumber), 1), 10)
+    : 1;
+  const age = Math.max(CURRENT_YEAR - safeYear, 0);
 
   // STEP 1: Segment
   const segment = determineSegment(params.make, params.model, params.bodyType);
 
   // STEP 2: Original ex-showroom price (P0)
-  const carKey = `${params.make.toLowerCase()}-${params.model.toLowerCase()}`;
+  const carKey = `${(params.make || '').toLowerCase()}-${(params.model || '').toLowerCase()}`;
   const tableValue = baseValues[carKey]; // in lakhs
   const fallbackLakhs = segment === 4 ? 55.0 : 11.5;
   const tablePrice = (tableValue ?? fallbackLakhs) * 100000;
 
+  const ABSOLUTE_MIN = 50000;
   let originalValue: number;
   let hasPurchasePrice = false;
-  if (params.purchasePrice && params.purchasePrice > 0) {
-    // Use purchase price if plausible (within ±20% of table price when known)
-    if (tableValue !== undefined) {
-      const lower = tablePrice * 0.8;
-      const upper = tablePrice * 1.2;
-      originalValue = (params.purchasePrice >= lower && params.purchasePrice <= upper)
-        ? params.purchasePrice
-        : params.purchasePrice; // still honor user input, but cross-check happens via caps
-    } else {
-      originalValue = params.purchasePrice;
-    }
+  if (typeof params.purchasePrice === 'number' && Number.isFinite(params.purchasePrice) && params.purchasePrice >= ABSOLUTE_MIN) {
+    originalValue = Math.min(params.purchasePrice, 1000000000);
     hasPurchasePrice = true;
   } else {
     originalValue = tablePrice;
@@ -563,19 +752,20 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
   const ageImpact = valueAfterAge - originalValue;
 
   // STEP 4: Kilometers adjustment
-  const kmMult = getKmMultiplier(params.kilometers, age, segment);
+  const kmMult = getKmMultiplier(safeKm, age, segment);
   const beforeKm = value;
   value *= kmMult;
   const kilometersImpact = value - beforeKm;
 
   // STEP 5: Owners multiplier
-  const ownerMult = getOwnerMultiplier(params.ownerNumber);
+  const ownerMult = getOwnerMultiplier(safeOwner);
   const beforeOwner = value;
   value *= ownerMult;
   const ownerImpact = value - beforeOwner;
 
-  // STEP 6: Condition multiplier
+  // STEP 6: Condition & transmission multipliers
   const condMult = getConditionMultiplier({
+    condition: params.condition,
     serviceRecords: params.serviceRecords,
     accidentHistory: params.accidentHistory,
     hasPaintWork: params.hasPaintWork,
@@ -586,6 +776,9 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
   const beforeCond = value;
   value *= condMult;
   const conditionImpact = value - beforeCond;
+
+  const transMult = getTransmissionMultiplier(params.transmission);
+  value *= transMult;
 
   // STEP 7: Fuel multiplier
   const fuelMult = getFuelMultiplier(params.fuelType, params.registrationCity, age);
@@ -600,7 +793,6 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
   const locationImpact = value - beforeLoc;
 
   // STEP 9: Caps
-  const ABSOLUTE_MIN = 50000;
   const depreciationFloor = originalValue * 0.20;
   const maxCap = tablePrice * 0.80; // 80% of current-new price proxy
 
@@ -614,7 +806,7 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
   // STEP 10: Range, confidence
   const min = roundToThousand(estimatedValue * 0.93);
   const max = roundToThousand(estimatedValue * 1.07);
-  const confidenceScore = calculateConfidenceScore(params, hasPurchasePrice);
+  const confidenceScore = calculateConfidenceScore({ ...params, kilometers: safeKm, ownerNumber: safeOwner }, hasPurchasePrice);
 
   // Market demand label by segment
   const marketDemand =
@@ -622,9 +814,9 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
     segment === 3 ? "High" :
     segment === 4 ? "Premium" : "Average";
 
-  const depreciationAmount = originalValue - estimatedValue;
+  const depreciationAmount = Math.max(0, originalValue - estimatedValue);
   const depreciationPercentage = originalValue > 0
-    ? Math.round(((originalValue - estimatedValue) / originalValue) * 1000) / 10
+    ? Math.min(100, Math.max(0, Math.round((depreciationAmount / originalValue) * 1000) / 10))
     : 0;
 
   const comparables = generateComparables(params.make, params.model, estimatedValue);
@@ -653,9 +845,10 @@ export const calculateValuation = (params: ValuationParams): ValuationResult => 
       age,
       ageResidualPct: residualPct,
       kmMultiplier: kmMult,
-      kmBandLabel: getKmBandLabel(params.kilometers, age),
+      kmBandLabel: getKmBandLabel(safeKm, age),
       ownerMultiplier: ownerMult,
       conditionMultiplier: condMult,
+      transmissionMultiplier: transMult,
       fuelMultiplier: fuelMult,
       locationMultiplier: locMult,
       finalValue: estimatedValue,

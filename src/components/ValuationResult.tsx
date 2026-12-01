@@ -13,10 +13,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { format, addDays } from "date-fns";
-import { useToast } from "@/components/ui/use-toast";
-import html2canvas from "html2canvas";
-import { jsPDF } from "jspdf";
-import { Download, FileText, FileImage, Pencil } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { escapeHtml } from "@/lib/sanitize";
+import { FileText, FileImage, Pencil } from "lucide-react";
 
 interface ValuationResultProps {
   make: string;
@@ -159,8 +158,8 @@ const ValuationResult = ({
 
     const row = (label: string, value: string, color = "#0f172a") =>
       `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;">
-        <span style="color:#64748b;">${label}</span>
-        <span style="color:${color};font-weight:600;">${value}</span>
+        <span style="color:#64748b;">${escapeHtml(label)}</span>
+        <span style="color:${color};font-weight:600;">${escapeHtml(value)}</span>
       </div>`;
 
     const breakdownHTML = valuationBreakdown ? `
@@ -179,12 +178,12 @@ const ValuationResult = ({
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;">
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;">
           <div style="color:#64748b;font-size:12px;margin-bottom:6px;">Purchase Price</div>
-          <div style="font-size:22px;font-weight:700;color:#0f172a;">${formatINR(purchasePrice)}</div>
+          <div style="font-size:22px;font-weight:700;color:#0f172a;">${escapeHtml(formatINR(purchasePrice))}</div>
         </div>
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;">
           <div style="color:#64748b;font-size:12px;margin-bottom:6px;">${purchasePrice > estimatedValue ? "Depreciation" : "Appreciation"}</div>
           <div style="font-size:22px;font-weight:700;color:${purchasePrice > estimatedValue ? "#dc2626" : "#16a34a"};">
-            ${purchasePrice > estimatedValue ? "-" : "+"}${formatINR(Math.abs(estimatedValue - purchasePrice))}
+            ${purchasePrice > estimatedValue ? "-" : "+"}${escapeHtml(formatINR(Math.abs(estimatedValue - purchasePrice)))}
           </div>
         </div>
       </div>` : "";
@@ -200,9 +199,9 @@ const ValuationResult = ({
           </tr></thead>
           <tbody>
             ${comparables.map(c => `<tr style="border-top:1px solid #e2e8f0;">
-              <td style="padding:8px;color:#0f172a;">${c.description}</td>
-              <td style="padding:8px;color:#0f172a;">${formatINR(c.price)}</td>
-              <td style="padding:8px;color:#0f172a;">${c.difference}</td>
+              <td style="padding:8px;color:#0f172a;">${escapeHtml(c.description)}</td>
+              <td style="padding:8px;color:#0f172a;">${escapeHtml(formatINR(c.price))}</td>
+              <td style="padding:8px;color:#0f172a;">${escapeHtml(c.difference)}</td>
             </tr>`).join("")}
           </tbody>
         </table>
@@ -213,39 +212,39 @@ const ValuationResult = ({
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <div>
             <h1 style="margin:0;font-family:'Syne',sans-serif;font-size:26px;color:#0f172a;letter-spacing:-0.5px;">Car Valuation Report</h1>
-            <p style="margin:6px 0 0;color:#64748b;font-size:14px;">${make} ${model}, ${year}</p>
+            <p style="margin:6px 0 0;color:#64748b;font-size:14px;">${escapeHtml(make)} ${escapeHtml(model)}, ${escapeHtml(year)}</p>
           </div>
           ${confidenceScore ? `<div style="text-align:right;">
             <div style="color:#64748b;font-size:12px;">Confidence</div>
-            <div style="font-size:22px;font-weight:700;color:#FF5722;">${confidenceScore}%</div>
+            <div style="font-size:22px;font-weight:700;color:#FF5722;">${escapeHtml(confidenceScore)}%</div>
           </div>` : ""}
         </div>
       </div>
 
       <div style="background:linear-gradient(135deg,#FFF7ED,#FFEDD5);border:2px solid #FF5722;border-radius:16px;padding:28px;text-align:center;">
         <div style="color:#92400e;font-size:13px;margin-bottom:6px;">Final Calculated Price</div>
-        <div style="font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:#c2410c;letter-spacing:-1px;">${formatINR(estimatedValue)}</div>
-        <div style="color:#78350f;font-size:13px;margin-top:6px;">Range: ${formatINR(valueRange.min)} - ${formatINR(valueRange.max)}</div>
-        <div style="color:#9a3412;font-size:12px;margin-top:10px;font-style:italic;">Valid until ${format(validityDate, "dd MMM yyyy")} (5 days)</div>
+        <div style="font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:#c2410c;letter-spacing:-1px;">${escapeHtml(formatINR(estimatedValue))}</div>
+        <div style="color:#78350f;font-size:13px;margin-top:6px;">Range: ${escapeHtml(formatINR(valueRange.min))} - ${escapeHtml(formatINR(valueRange.max))}</div>
+        <div style="color:#9a3412;font-size:12px;margin-top:10px;font-style:italic;">Valid until ${escapeHtml(format(validityDate, "dd MMM yyyy"))} (5 days)</div>
       </div>
 
       ${purchaseHTML}
       ${cityFactorDescription ? `<div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:14px;margin-top:20px;">
         <div style="color:#c2410c;font-weight:600;font-size:13px;margin-bottom:4px;">Location Impact</div>
-        <div style="color:#0f172a;font-size:13px;">${cityFactorDescription}</div>
+        <div style="color:#0f172a;font-size:13px;">${escapeHtml(cityFactorDescription)}</div>
       </div>` : ""}
       ${breakdownHTML}
       ${comparablesHTML}
       ${insuranceType ? `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-top:20px;">
         <div style="color:#64748b;font-size:12px;">Current Insurance Type</div>
-        <div style="color:#0f172a;font-weight:600;">${insuranceType}</div>
+        <div style="color:#0f172a;font-weight:600;">${escapeHtml(insuranceType)}</div>
       </div>` : ""}
 
       <div style="margin-top:24px;padding:14px;background:#f1f5f9;border-radius:10px;font-size:11px;color:#64748b;line-height:1.5;">
         This valuation is based on the information provided and current market data. Actual selling prices may vary depending on negotiations and additional factors not captured in this assessment.
       </div>
       <div style="margin-top:16px;text-align:center;font-size:11px;color:#94a3b8;">
-        Generated on ${format(new Date(), "dd MMM yyyy, HH:mm")} · CarPricePro · Created by Keshav Sharma
+        Generated on ${escapeHtml(format(new Date(), "dd MMM yyyy, HH:mm"))} · CarPricePro · Created by Keshav Sharma
       </div>
     `;
 
@@ -257,6 +256,10 @@ const ValuationResult = ({
     const { wrapper, cleanup } = buildPrintableClone();
     try {
       toast({ title: "Preparing PDF...", description: "Please wait while we generate your report." });
+      const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+        import("html2canvas"),
+        import("jspdf"),
+      ]);
       const canvas = await html2canvas(wrapper, { scale: 2, backgroundColor: "#ffffff", logging: false, useCORS: true });
       const imgData = canvas.toDataURL("image/jpeg", 0.95);
       const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
@@ -289,6 +292,7 @@ const ValuationResult = ({
     const { wrapper, cleanup } = buildPrintableClone();
     try {
       toast({ title: "Preparing Image...", description: "Please wait while we generate your report." });
+      const { default: html2canvas } = await import("html2canvas");
       const canvas = await html2canvas(wrapper, { scale: 2, backgroundColor: "#ffffff", logging: false, useCORS: true });
       const link = document.createElement("a");
       link.download = `${make}-${model}-valuation-${format(new Date(), "yyyy-MM-dd")}.png`;
@@ -324,7 +328,7 @@ const ValuationResult = ({
       }
 
       doc.open();
-      doc.write(`<!DOCTYPE html><html><head><title>${make} ${model} - Valuation Report</title>
+      doc.write(`<!DOCTYPE html><html><head><title>${escapeHtml(make)} ${escapeHtml(model)} - Valuation Report</title>
         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
         <style>
           body{margin:0;padding:24px;background:#fff;font-family:'Outfit',sans-serif;color:#0f172a;}

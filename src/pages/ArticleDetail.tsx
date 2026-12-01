@@ -8,6 +8,7 @@ import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { sanityClient, urlFor, ARTICLE_BY_SLUG_QUERY, type ArticleFull } from "@/lib/sanity";
 import { getArticleFallbackImage } from "@/lib/articleFallbacks";
 import { resolveLegacySlug } from "@/lib/articleSlug";
+import { sanitizeHref } from "@/lib/sanitize";
 import { ArrowLeft } from "lucide-react";
 
 const formatDate = (iso?: string) =>
@@ -72,16 +73,20 @@ const ptComponents: PortableTextComponents = {
     ),
   },
   marks: {
-    link: ({ children, value }) => (
-      <a
-        href={value?.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{ color: "#FF5722", textDecoration: "underline" }}
-      >
-        {children}
-      </a>
-    ),
+    link: ({ children, value }) => {
+      const safeHref = sanitizeHref(value?.href);
+      if (!safeHref) return <span>{children}</span>;
+      return (
+        <a
+          href={safeHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ color: "#FF5722", textDecoration: "underline" }}
+        >
+          {children}
+        </a>
+      );
+    },
     strong: ({ children }) => <strong style={{ color: "#0a0a0a" }}>{children}</strong>,
   },
 };

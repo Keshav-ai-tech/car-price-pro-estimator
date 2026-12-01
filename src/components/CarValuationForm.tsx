@@ -9,9 +9,16 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
-import { useToast } from "@/components/ui/use-toast";
+import { useToast } from "@/hooks/use-toast";
 import ValuationResult from "./ValuationResult";
-import NumberPlateInput, { PlateMeta, DEFAULT_PLATE_META, validatePlate, PLATE_INVALID_MESSAGE, formatPlate } from "./NumberPlateInput";
+import NumberPlateInput from "./NumberPlateInput";
+import {
+  DEFAULT_PLATE_META,
+  formatPlate,
+  PLATE_INVALID_MESSAGE,
+  validatePlate,
+  type PlateMeta,
+} from "@/lib/plate";
 import SearchableSelect from "./SearchableSelect";
 import LeadGenerationModal from "./LeadGenerationModal";
 import { supabase, SESSION_ID } from "@/integrations/supabase/client";
@@ -27,9 +34,13 @@ import {
   inferFuelAndTransmission,
   fuelTypes,
   transmissionTypes,
-  bodyTypes
+  bodyTypes,
+  type CarModel,
+  type CarTrim,
+  type CarVariant,
+  type City,
 } from "@/utils/carData";
-import { calculateValuation, VehicleCondition } from "@/utils/valuationCalculator";
+import { calculateValuation, type VehicleCondition, type ValuationResultData } from "@/utils/valuationCalculator";
 
 const currentYear = new Date().getFullYear();
 const years = Array.from({ length: 25 }, (_, i) => currentYear - i);
@@ -108,14 +119,14 @@ const CarValuationForm = () => {
   const [challanPending, setChallanPending] = useState<boolean>(false);
   const [insuranceType, setInsuranceType] = useState<string>("");
   
-  const [modelOptions, setModelOptions] = useState<any[]>([]);
-  const [trimOptions, setTrimOptions] = useState<any[]>([]);
-  const [variantOptions, setVariantOptions] = useState<any[]>([]);
-  const [cityOptions, setCityOptions] = useState<any[]>([]);
+  const [modelOptions, setModelOptions] = useState<CarModel[]>([]);
+  const [trimOptions, setTrimOptions] = useState<CarTrim[]>([]);
+  const [variantOptions, setVariantOptions] = useState<CarVariant[]>([]);
+  const [cityOptions, setCityOptions] = useState<City[]>([]);
   
   const [errors, setErrors] = useState<Record<string, string>>({});
   
-  const [valuationResult, setValuationResult] = useState<any>(null);
+  const [valuationResult, setValuationResult] = useState<ValuationResultData | null>(null);
   const [valuationId, setValuationId] = useState<string | null>(null);
   
   const [showLeadModal, setShowLeadModal] = useState(false);
@@ -124,11 +135,12 @@ const CarValuationForm = () => {
   const autoSaveInFlightRef = useRef<Promise<void> | null>(null);
   const valuationIdRef = useRef<string | null>(null);
   const submittingRef = useRef(false);
+  const isEditingRef = useRef(false);
   useEffect(() => { valuationIdRef.current = valuationId; }, [valuationId]);
+  useEffect(() => { isEditingRef.current = isEditing; }, [isEditing]);
 
   // Must match the x-session-id header on the supabase client (RLS enforced).
   const sessionIdRef = useRef<string>(SESSION_ID);
-  const autoSavePendingRef = useRef<boolean>(false);
   
   // Auto-save message fade out
   useEffect(() => {
@@ -167,10 +179,10 @@ const CarValuationForm = () => {
     session_id: sessionIdRef.current,
   }), [selectedMake, selectedModel, selectedTrim, selectedVariant, year, fuelType, transmission, bodyType, kilometers, ownerNumber, condition, usageType, purchasePrice, accidentHistory, serviceRecords, mechanicalIssues, paintWork, dents, additionalNotes, registrationState, registrationCity, registrationNumber, challanPending, insuranceType]);
 
-  // Auto-save: debounced effect that persists every field change to Supabase
+  // Auto-save: debounced effect that persists to Supabase once required DB fields exist
   useEffect(() => {
-    // Only auto-save if user has started filling the form (at least a make selected)
-    if (!selectedMake) return;
+    const formattedPlate = registrationNumber ? formatPlate(registrationNumber) : "";
+    if (!selectedMake || !selectedModel || formattedPlate.length < 4) return;
 
     if (autoSaveTimerRef.current) {
       clearTimeout(autoSaveTimerRef.current);
@@ -200,15 +212,12 @@ const CarValuationForm = () => {
             if (reInsertError) {
               console.error("Auto-save re-insert error:", reInsertError);
             } else {
-              console.log("Auto-save re-inserted - ID:", valuationId);
               setAutoSaveMessage("Changes saved automatically");
             }
           } else {
-            console.log("Auto-saved (update) - ID:", valuationId);
             setAutoSaveMessage("Changes saved automatically");
           }
         } else {
-          // Create new record on first meaningful interaction
           const newId = crypto.randomUUID();
           const { error } = await supabase
             .from('car_valuations')
@@ -219,7 +228,6 @@ const CarValuationForm = () => {
           } else {
             valuationIdRef.current = newId;
             setValuationId(newId);
-            console.log("Auto-saved (insert) - ID:", newId);
             setAutoSaveMessage("Draft saved automatically");
           }
         }
@@ -257,7 +265,7 @@ const CarValuationForm = () => {
     if (selectedMake) {
       const models = getModelsByMake(selectedMake);
       setModelOptions(models);
-      if (!isEditing) {
+      if (!isEditingRef.current) {
         setSelectedModel("");
         setSelectedTrim("");
         setSelectedVariant("");
@@ -271,7 +279,7 @@ const CarValuationForm = () => {
     if (selectedModel) {
       const trims = getTrimsByModel(selectedModel);
       setTrimOptions(trims);
-      if (!isEditing) {
+      if (!isEditingRef.current) {
         setSelectedTrim("");
         setSelectedVariant("");
       }
@@ -284,7 +292,7 @@ const CarValuationForm = () => {
     if (selectedTrim) {
       const variants = getVariantsByTrim(selectedTrim);
       setVariantOptions(variants);
-      if (!isEditing) {
+      if (!isEditingRef.current) {
         setSelectedVariant("");
       }
     } else {
@@ -308,26 +316,30 @@ const CarValuationForm = () => {
 
   // Keep fuel / transmission consistent with the available options
   useEffect(() => {
-    if (isEditing) return;
-    if (fuelType && !fuelTypeOptions.some((f) => f.id === fuelType)) {
-      setFuelType("");
-      setTransmission("");
-    }
+    if (isEditingRef.current) return;
+    setFuelType((prev) => {
+      if (prev && !fuelTypeOptions.some((f) => f.id === prev)) {
+        setTransmission("");
+        return "";
+      }
+      return prev;
+    });
   }, [fuelTypeOptions]);
 
   useEffect(() => {
-    if (isEditing) return;
-    if (transmission && !transmissionOptions.some((t) => t.id === transmission)) {
-      setTransmission("");
-    }
+    if (isEditingRef.current) return;
+    setTransmission((prev) => {
+      if (prev && !transmissionOptions.some((t) => t.id === prev)) {
+        return "";
+      }
+      return prev;
+    });
   }, [transmissionOptions]);
 
-  
-  
   useEffect(() => {
     if (registrationState) {
       setCityOptions(getCitiesByState(registrationState));
-      if (!isEditing) {
+      if (!isEditingRef.current) {
         setRegistrationCity("");
       }
     } else {
@@ -390,17 +402,19 @@ const CarValuationForm = () => {
       if (!transmission) newErrors.transmission = "Please select transmission type";
       if (!bodyType) newErrors.bodyType = "Please select body type";
     } else if (currentStep === 2) {
+      const kmNum = Number(kilometers);
       if (!kilometers) {
         newErrors.kilometers = "Please enter kilometers driven";
-      } else if (isNaN(Number(kilometers)) || Number(kilometers) < 0) {
-        newErrors.kilometers = "Please enter a valid number for kilometers";
+      } else if (!Number.isFinite(kmNum) || kmNum < 0 || kmNum > 9999999) {
+        newErrors.kilometers = "Please enter kilometers between 0 and 99,99,999";
       }
       if (!ownerNumber) newErrors.ownerNumber = "Please select number of owners";
       if (!condition) newErrors.condition = "Please select vehicle condition";
+      const priceNum = Number(purchasePrice);
       if (!purchasePrice) {
         newErrors.purchasePrice = "Please enter the purchase price";
-      } else if (isNaN(Number(purchasePrice)) || Number(purchasePrice) < 0) {
-        newErrors.purchasePrice = "Please enter a valid purchase price";
+      } else if (!Number.isFinite(priceNum) || priceNum < 50000 || priceNum > 1000000000) {
+        newErrors.purchasePrice = "Please enter a valid purchase price (min ₹50,000)";
       }
     } else if (currentStep === 3) {
       if (!registrationState) newErrors.registrationState = "Please select registration state";
@@ -431,7 +445,7 @@ const CarValuationForm = () => {
    * (all form fields + full spaced registration number + valuation result)
    * to the same row, so the first save is identical to an update.
    */
-  const saveValuationToDatabase = async (result: any): Promise<string | null> => {
+  const saveValuationToDatabase = async (result: ValuationResultData): Promise<string | null> => {
     const fullData = {
       ...buildFormData(),
       registration_state: registrationState,
@@ -461,19 +475,16 @@ const CarValuationForm = () => {
         });
 
         if (!error && fnData && fnData.updated > 0) {
-          console.log("Valuation saved (full record) - ID:", currentId);
           setAutoSaveMessage("Valuation saved");
           return currentId;
         }
 
         console.warn("Full update did not apply, falling back to insert:", error || fnData);
-        // Row missing: recreate it under the same ID so the record stays one row.
         if (await insertRow(currentId)) return currentId;
       }
 
       const newId = crypto.randomUUID();
       if (await insertRow(newId)) {
-        console.log("Valuation saved (new full record) - ID:", newId);
         return newId;
       }
 
@@ -483,12 +494,13 @@ const CarValuationForm = () => {
         description: "Please try again."
       });
       return null;
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Could not save valuation. Please try again.";
       console.error("Error saving valuation to database:", error);
       toast({
         variant: "destructive",
         title: "Database error",
-        description: error?.message || "Could not save valuation. Please try again."
+        description: message
       });
       return null;
     }
@@ -1151,6 +1163,7 @@ const CarValuationForm = () => {
                     <Textarea
                       id="additionalNotes"
                       placeholder="Any other details about your vehicle condition or history..."
+                      maxLength={2000}
                       value={additionalNotes}
                       onChange={(e) => setAdditionalNotes(e.target.value)}
                       rows={3}

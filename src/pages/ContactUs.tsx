@@ -7,6 +7,7 @@ import { useCanonical } from "@/hooks/useCanonical";
 import expertPortrait from "@/assets/redesign/expert-portrait.jpg";
 import { Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { validateContactSubmission, CONTACT_LIMITS } from "@/lib/formValidation";
 
 const ContactUs = () => {
   useScrollToTop();
@@ -22,28 +23,22 @@ const ContactUs = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim() || !formData.message.trim()) {
-      toast({ title: "Missing information", description: "Please fill all required fields.", variant: "destructive" });
-      return;
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
-      toast({ title: "Invalid email", description: "Please enter a valid email.", variant: "destructive" });
-      return;
-    }
-    const phoneRegex = /^[6-9]\d{9}$/;
-    const phoneDigits = formData.phone.replace(/\D/g, "").slice(-10);
-    if (!phoneRegex.test(phoneDigits)) {
-      toast({ title: "Invalid phone", description: "Please enter a valid 10-digit mobile number.", variant: "destructive" });
+    const validation = validateContactSubmission(formData);
+    if (!validation.ok || !validation.data) {
+      toast({
+        title: validation.errorTitle || "Invalid input",
+        description: validation.errorDescription || "Please check your details.",
+        variant: "destructive",
+      });
       return;
     }
     setIsSubmitting(true);
     try {
       const { error } = await supabase.from("contact_messages").insert({
-        name: formData.name.trim(),
-        email: formData.email.trim(),
-        phone: formData.phone.trim() || null,
-        message: formData.message.trim(),
+        name: validation.data.name,
+        email: validation.data.email,
+        phone: validation.data.phone,
+        message: validation.data.message,
         status: "new",
       });
       if (error) throw error;
@@ -106,19 +101,19 @@ const ContactUs = () => {
               <div className="space-y-7">
                 <div>
                   <label className="editorial-label">Your Name</label>
-                  <input name="name" value={formData.name} onChange={handleChange} placeholder="John Doe" required disabled={isSubmitting} style={inputStyle} />
+                  <input name="name" maxLength={CONTACT_LIMITS.NAME_MAX} value={formData.name} onChange={handleChange} placeholder="John Doe" required disabled={isSubmitting} style={inputStyle} />
                 </div>
                 <div>
                   <label className="editorial-label">Email Address</label>
-                  <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="john@example.com" required disabled={isSubmitting} style={inputStyle} />
+                  <input type="email" name="email" maxLength={CONTACT_LIMITS.EMAIL_MAX} value={formData.email} onChange={handleChange} placeholder="john@example.com" required disabled={isSubmitting} style={inputStyle} />
                 </div>
                 <div>
                   <label className="editorial-label">Your Phone</label>
-                  <input name="phone" value={formData.phone} onChange={handleChange} placeholder="+91 98765 43210" required disabled={isSubmitting} style={inputStyle} />
+                  <input name="phone" maxLength={CONTACT_LIMITS.PHONE_MAX} value={formData.phone} onChange={handleChange} placeholder="+91 98765 43210" required disabled={isSubmitting} style={inputStyle} />
                 </div>
                 <div>
                   <label className="editorial-label">Your Message</label>
-                  <textarea name="message" value={formData.message} onChange={handleChange} placeholder="How can we help?" rows={4} required disabled={isSubmitting} style={{ ...inputStyle, resize: "vertical" }} />
+                  <textarea name="message" maxLength={CONTACT_LIMITS.MESSAGE_MAX} value={formData.message} onChange={handleChange} placeholder="How can we help?" rows={4} required disabled={isSubmitting} style={{ ...inputStyle, resize: "vertical" }} />
                 </div>
                 <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#999" }}>
                   Your information stays private. We'll only use it to respond to your inquiry.

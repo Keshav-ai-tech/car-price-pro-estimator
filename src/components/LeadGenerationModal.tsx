@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { X, Phone, Mail, Car } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { validateLeadSubmission, CONTACT_LIMITS } from "@/lib/formValidation";
 
 interface LeadGenerationModalProps {
   isOpen: boolean;
@@ -22,33 +23,15 @@ const LeadGenerationModal: React.FC<LeadGenerationModalProps> = ({ isOpen, onClo
   const [contactMethod, setContactMethod] = useState<"phone" | "email">("phone");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const validatePhone = (value: string): boolean => {
-    const phoneRegex = /^[6-9]\d{9}$/;
-    return phoneRegex.test(value);
-  };
-
-  const validateEmail = (value: string): boolean => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(value);
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (contactMethod === "phone" && !validatePhone(phone)) {
-      toast({
-        variant: "destructive",
-        title: "Invalid phone number",
-        description: "Please enter a valid 10-digit mobile number"
-      });
-      return;
-    }
 
-    if (contactMethod === "email" && !validateEmail(email)) {
+    const validation = validateLeadSubmission({ contactMethod, name, phone, email });
+    if (!validation.ok || !validation.data) {
       toast({
         variant: "destructive",
-        title: "Invalid email",
-        description: "Please enter a valid email address"
+        title: validation.errorTitle || "Invalid input",
+        description: validation.errorDescription || "Please check your details.",
       });
       return;
     }
@@ -60,9 +43,9 @@ const LeadGenerationModal: React.FC<LeadGenerationModalProps> = ({ isOpen, onClo
         .from('lead_submissions')
         .insert({
           valuation_id: valuationId || null,
-          name: name.trim() || null,
-          phone: contactMethod === "phone" ? phone : null,
-          email: contactMethod === "email" ? email : null,
+          name: validation.data.name,
+          phone: validation.data.phone,
+          email: validation.data.email,
           contact_method: contactMethod,
           status: 'new'
         });
@@ -155,6 +138,7 @@ const LeadGenerationModal: React.FC<LeadGenerationModalProps> = ({ isOpen, onClo
                 id="lead-name"
                 type="text"
                 placeholder="Your name"
+                maxLength={CONTACT_LIMITS.NAME_MAX}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="h-11"
@@ -203,6 +187,7 @@ const LeadGenerationModal: React.FC<LeadGenerationModalProps> = ({ isOpen, onClo
                     id="lead-email"
                     type="email"
                     placeholder="your@email.com"
+                    maxLength={CONTACT_LIMITS.EMAIL_MAX}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="h-11"
