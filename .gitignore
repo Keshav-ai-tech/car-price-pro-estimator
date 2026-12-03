@@ -27,6 +27,8 @@ dist-ssr
 .secrets/
 supabase/.temp/
 supabase/.branches/
+supabase/config.toml
+studio/sanity.cli.ts
 
 # Editor directories and files
 .vscode/*

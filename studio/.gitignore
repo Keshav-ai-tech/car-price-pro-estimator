@@ -3,3 +3,4 @@ dist
 .env
 .env.*
 .sanity
+sanity.cli.ts
