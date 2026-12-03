@@ -7,7 +7,7 @@ const RATE_LIMIT_MAX_REQUESTS = 60;
 
 const ALLOWED_ORIGINS = new Set(
   (Deno.env.get("ALLOWED_ORIGINS") ||
-    "https://carpricepro.in,https://www.carpricepro.in,http://localhost:8080,http://127.0.0.1:8080")
+    "https://carpricepro.in,https://www.carpricepro.in,http://localhost:8080,http://127.0.0.1:8080,http://localhost:4173,http://127.0.0.1:4173,http://localhost:5173,http://127.0.0.1:5173")
     .split(",")
     .map((o) => o.trim())
     .filter(Boolean),

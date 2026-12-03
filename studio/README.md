@@ -7,7 +7,7 @@ Hosted CMS for editing articles on CarPricePro.
 ```bash
 cd studio
 npm install
-npx sanity login          # log in with the same account that owns project qbly955y
+npx sanity login          # log in with the account that owns your Sanity project
 ```
 
 ## Run locally
@@ -29,6 +29,5 @@ That hosted URL is your CMS — log in from any browser, create/edit articles, h
 
 ## Notes
 
-- Project ID `qbly955y`, dataset `production` — already wired to the live site.
+- Configured via `sanity.config.ts` (`production` dataset) — already wired to the live site.
 - Schema lives in `studio/schemas/`. Edit + redeploy with `npm run deploy`.
-- Do NOT also deploy the schema via the Lovable agent's `deploy_schema` tool once this local Studio exists — keep schema changes here and deploy with the CLI to avoid drift.
