@@ -11,9 +11,22 @@ node_modules
 dist
 dist-ssr
 *.local
+
+# Sensitive credentials, environment files & secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*service-account*.json
+*credentials*.json
+.secrets/
+supabase/.temp/
+supabase/.branches/
 
 # Editor directories and files
 .vscode/*
