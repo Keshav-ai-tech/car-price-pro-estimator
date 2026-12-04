@@ -107,7 +107,7 @@ Deno.serve(async (req) => {
   }
 
   const validated = validateUpdatePayload(payload);
-  if (!validated.ok) {
+  if (validated.ok === false) {
     return json({ error: validated.error }, validated.status, corsHeaders);
   }
 
